@@ -1,0 +1,20 @@
+{
+  "mode": "checked_replay_with_live_fallback",
+  "policy": "literal_argument_overwrite_v1",
+  "evaluation_role": "Targeted regression on previously inspected format-variation cases",
+  "study_run": "/Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/failure_study/20261122T234152228231Z",
+  "model_alias": "baseline",
+  "model": "openai/nvidia/nemotron-3-ultra-550b-a55b",
+  "python_version": "3.12.16",
+  "dataset_sha256": "2818e24451941e3c3185c7df7f424493bb2c180aa766fdde1c384c29b0858f65",
+  "frozen_programs_sha256": "35a8ae52a0e91544464dec61fe5be7fa94b7d6c1b4546988bfcc908baabf1ccb",
+  "historical_evaluation_sha256": "9d52fc8d19df3c72a55a77b5bbafbdb80aaab6d2fd1ba27f6191cb2265b99305",
+  "admissions_sha256": "1f08a35ff2333b5a330a20d63eaa28d8a0efacb57f7ed3318dba23cdaaf0bde9",
+  "source_sha256": {
+    "admission.py": "cfeebc0d699d54fb46d96c67e7b50f9cb6d8810a910ff2d8e170bc12ca16c0f3",
+    "checked_replay.py": "90203eed50a314b4daf6b8af2cf59f0babe0cb687dd9cd50cab68973c7866eac"
+  },
+  "admission_seconds": 0.0005127079784870148,
+  "admission_frozen_at": "2026-11-23T01:22:02.789764+00:00",
+  "fallback_outputs_recached": false
+}

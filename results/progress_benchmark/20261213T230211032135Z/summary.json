@@ -1,0 +1,674 @@
+{
+  "capture_correct": 12,
+  "capture_model_requests": 14,
+  "capture_runs": 12,
+  "confirmed_false_reuses": 0,
+  "dataset_cases": 252,
+  "development_cases": 12,
+  "evaluation_cases": 240,
+  "live": {
+    "guarded": {
+      "cases": 48,
+      "correct": 48,
+      "errors": 0,
+      "median_seconds": 1.1158340835099807,
+      "model_requests": 31,
+      "p95_seconds": 14.44465437499457,
+      "replay_cases": 24,
+      "total_seconds": 199.1419768359774,
+      "total_tokens": 83411
+    },
+    "plain": {
+      "cases": 48,
+      "correct": 48,
+      "errors": 0,
+      "median_seconds": 5.315469354492961,
+      "model_requests": 55,
+      "p95_seconds": 14.64846112500527,
+      "replay_cases": 0,
+      "total_seconds": 320.80202325106075,
+      "total_tokens": 145443
+    }
+  },
+  "live_by_family": {
+    "aggregation": {
+      "guarded": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 0.0751813124952605,
+        "model_requests": 2,
+        "p95_seconds": 3.855870374987717,
+        "replay_cases": 10,
+        "total_seconds": 7.766314082982717,
+        "total_tokens": 5165
+      },
+      "plain": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 2.598307708503853,
+        "model_requests": 12,
+        "p95_seconds": 3.635987749992637,
+        "replay_cases": 0,
+        "total_seconds": 32.14933458599262,
+        "total_tokens": 30175
+      }
+    },
+    "date_formats": {
+      "guarded": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 3.9368436874938197,
+        "model_requests": 8,
+        "p95_seconds": 19.105975667000166,
+        "replay_cases": 4,
+        "total_seconds": 52.07307758498064,
+        "total_tokens": 19323
+      },
+      "plain": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 4.944165083492408,
+        "model_requests": 12,
+        "p95_seconds": 10.02250666701002,
+        "replay_cases": 0,
+        "total_seconds": 62.11254199799441,
+        "total_tokens": 29584
+      }
+    },
+    "invoice_text": {
+      "guarded": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 11.213469520997023,
+        "model_requests": 19,
+        "p95_seconds": 15.967329500010237,
+        "replay_cases": 0,
+        "total_seconds": 130.49918121102382,
+        "total_tokens": 53962
+      },
+      "plain": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 11.584321270507644,
+        "model_requests": 19,
+        "p95_seconds": 19.791773042001296,
+        "replay_cases": 0,
+        "total_seconds": 147.73072241505724,
+        "total_tokens": 54385
+      }
+    },
+    "length_units": {
+      "guarded": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 0.08238785399589688,
+        "model_requests": 2,
+        "p95_seconds": 5.969184375004261,
+        "replay_cases": 10,
+        "total_seconds": 8.803403956990223,
+        "total_tokens": 4961
+      },
+      "plain": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 6.241734729504969,
+        "model_requests": 12,
+        "p95_seconds": 11.877114874994732,
+        "replay_cases": 0,
+        "total_seconds": 78.80942425201647,
+        "total_tokens": 31299
+      }
+    }
+  },
+  "live_cases": 48,
+  "live_complete": true,
+  "live_route_disagreements": 0,
+  "live_service_error_pairs": 0,
+  "live_wrong_replays": 0,
+  "matched_naive": {
+    "cases": 48,
+    "confirmed_false_reuses": 0,
+    "correct": 28,
+    "model_requests": 0,
+    "not_accepted": 20,
+    "replay_exceptions": 8,
+    "source_ineligible": 12,
+    "timing_note": "Offline cached-program execution; not a separately randomized live latency measurement.",
+    "type_failures": 0
+  },
+  "offline": {
+    "naive": {
+      "accepted": 475,
+      "accepted_correct": 475,
+      "accepted_wrong": 0,
+      "admitted": 600,
+      "attempted": 720,
+      "fallback_needed": 245,
+      "runtime_or_type_failures_after_admission": 125
+    },
+    "schema_only": {
+      "accepted": 420,
+      "accepted_correct": 420,
+      "accepted_wrong": 0,
+      "admitted": 540,
+      "attempted": 720,
+      "fallback_needed": 300,
+      "runtime_or_type_failures_after_admission": 120
+    },
+    "v1": {
+      "accepted": 475,
+      "accepted_correct": 475,
+      "accepted_wrong": 0,
+      "admitted": 600,
+      "attempted": 720,
+      "fallback_needed": 245,
+      "runtime_or_type_failures_after_admission": 125
+    },
+    "v2": {
+      "accepted": 370,
+      "accepted_correct": 370,
+      "accepted_wrong": 0,
+      "admitted": 490,
+      "attempted": 720,
+      "fallback_needed": 350,
+      "runtime_or_type_failures_after_admission": 120
+    },
+    "v3": {
+      "accepted": 420,
+      "accepted_correct": 420,
+      "accepted_wrong": 0,
+      "admitted": 540,
+      "attempted": 720,
+      "fallback_needed": 300,
+      "runtime_or_type_failures_after_admission": 120
+    },
+    "v3_lineage_only": {
+      "accepted": 475,
+      "accepted_correct": 475,
+      "accepted_wrong": 0,
+      "admitted": 600,
+      "attempted": 720,
+      "fallback_needed": 245,
+      "runtime_or_type_failures_after_admission": 125
+    },
+    "v3_no_numeric": {
+      "accepted": 420,
+      "accepted_correct": 420,
+      "accepted_wrong": 0,
+      "admitted": 540,
+      "attempted": 720,
+      "fallback_needed": 300,
+      "runtime_or_type_failures_after_admission": 120
+    }
+  },
+  "offline_attempts": 720,
+  "offline_by_capture": {
+    "1": {
+      "naive": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 100,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "schema_only": {
+        "accepted": 120,
+        "accepted_correct": 120,
+        "accepted_wrong": 0,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v1": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 100,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v2": {
+        "accepted": 120,
+        "accepted_correct": 120,
+        "accepted_wrong": 0,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3": {
+        "accepted": 120,
+        "accepted_correct": 120,
+        "accepted_wrong": 0,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3_lineage_only": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 100,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3_no_numeric": {
+        "accepted": 120,
+        "accepted_correct": 120,
+        "accepted_wrong": 0,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      }
+    },
+    "2": {
+      "naive": {
+        "accepted": 195,
+        "accepted_correct": 195,
+        "accepted_wrong": 0,
+        "admitted": 240,
+        "attempted": 240,
+        "fallback_needed": 45,
+        "runtime_or_type_failures_after_admission": 45
+      },
+      "schema_only": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 220,
+        "attempted": 240,
+        "fallback_needed": 60,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v1": {
+        "accepted": 195,
+        "accepted_correct": 195,
+        "accepted_wrong": 0,
+        "admitted": 240,
+        "attempted": 240,
+        "fallback_needed": 45,
+        "runtime_or_type_failures_after_admission": 45
+      },
+      "v2": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 220,
+        "attempted": 240,
+        "fallback_needed": 60,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 220,
+        "attempted": 240,
+        "fallback_needed": 60,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3_lineage_only": {
+        "accepted": 195,
+        "accepted_correct": 195,
+        "accepted_wrong": 0,
+        "admitted": 240,
+        "attempted": 240,
+        "fallback_needed": 45,
+        "runtime_or_type_failures_after_admission": 45
+      },
+      "v3_no_numeric": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 220,
+        "attempted": 240,
+        "fallback_needed": 60,
+        "runtime_or_type_failures_after_admission": 40
+      }
+    },
+    "3": {
+      "naive": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 100,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "schema_only": {
+        "accepted": 120,
+        "accepted_correct": 120,
+        "accepted_wrong": 0,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v1": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 100,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v2": {
+        "accepted": 70,
+        "accepted_correct": 70,
+        "accepted_wrong": 0,
+        "admitted": 110,
+        "attempted": 240,
+        "fallback_needed": 170,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3": {
+        "accepted": 120,
+        "accepted_correct": 120,
+        "accepted_wrong": 0,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3_lineage_only": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 100,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3_no_numeric": {
+        "accepted": 120,
+        "accepted_correct": 120,
+        "accepted_wrong": 0,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      }
+    }
+  },
+  "offline_by_family": {
+    "aggregation": {
+      "naive": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 0,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "schema_only": {
+        "accepted": 150,
+        "accepted_correct": 150,
+        "accepted_wrong": 0,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 30,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v1": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 0,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v2": {
+        "accepted": 150,
+        "accepted_correct": 150,
+        "accepted_wrong": 0,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 30,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v3": {
+        "accepted": 150,
+        "accepted_correct": 150,
+        "accepted_wrong": 0,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 30,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v3_lineage_only": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 0,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v3_no_numeric": {
+        "accepted": 150,
+        "accepted_correct": 150,
+        "accepted_wrong": 0,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 30,
+        "runtime_or_type_failures_after_admission": 0
+      }
+    },
+    "date_formats": {
+      "naive": {
+        "accepted": 100,
+        "accepted_correct": 100,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 80
+      },
+      "schema_only": {
+        "accepted": 100,
+        "accepted_correct": 100,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 80
+      },
+      "v1": {
+        "accepted": 100,
+        "accepted_correct": 100,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 80
+      },
+      "v2": {
+        "accepted": 100,
+        "accepted_correct": 100,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 80
+      },
+      "v3": {
+        "accepted": 100,
+        "accepted_correct": 100,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 80
+      },
+      "v3_lineage_only": {
+        "accepted": 100,
+        "accepted_correct": 100,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 80
+      },
+      "v3_no_numeric": {
+        "accepted": 100,
+        "accepted_correct": 100,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 80
+      }
+    },
+    "invoice_text": {
+      "naive": {
+        "accepted": 60,
+        "accepted_correct": 60,
+        "accepted_wrong": 0,
+        "admitted": 60,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "schema_only": {
+        "accepted": 60,
+        "accepted_correct": 60,
+        "accepted_wrong": 0,
+        "admitted": 60,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v1": {
+        "accepted": 60,
+        "accepted_correct": 60,
+        "accepted_wrong": 0,
+        "admitted": 60,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v2": {
+        "accepted": 60,
+        "accepted_correct": 60,
+        "accepted_wrong": 0,
+        "admitted": 60,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v3": {
+        "accepted": 60,
+        "accepted_correct": 60,
+        "accepted_wrong": 0,
+        "admitted": 60,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v3_lineage_only": {
+        "accepted": 60,
+        "accepted_correct": 60,
+        "accepted_wrong": 0,
+        "admitted": 60,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "v3_no_numeric": {
+        "accepted": 60,
+        "accepted_correct": 60,
+        "accepted_wrong": 0,
+        "admitted": 60,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 0
+      }
+    },
+    "length_units": {
+      "naive": {
+        "accepted": 135,
+        "accepted_correct": 135,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 45,
+        "runtime_or_type_failures_after_admission": 45
+      },
+      "schema_only": {
+        "accepted": 110,
+        "accepted_correct": 110,
+        "accepted_wrong": 0,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 70,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v1": {
+        "accepted": 135,
+        "accepted_correct": 135,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 45,
+        "runtime_or_type_failures_after_admission": 45
+      },
+      "v2": {
+        "accepted": 60,
+        "accepted_correct": 60,
+        "accepted_wrong": 0,
+        "admitted": 100,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3": {
+        "accepted": 110,
+        "accepted_correct": 110,
+        "accepted_wrong": 0,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 70,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "v3_lineage_only": {
+        "accepted": 135,
+        "accepted_correct": 135,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 45,
+        "runtime_or_type_failures_after_admission": 45
+      },
+      "v3_no_numeric": {
+        "accepted": 110,
+        "accepted_correct": 110,
+        "accepted_wrong": 0,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 70,
+        "runtime_or_type_failures_after_admission": 40
+      }
+    }
+  },
+  "output_directory": "/Users/truth/uofm/cse583/nooa-guarded-replay/results/progress_benchmark/20261213T230211032135Z",
+  "scope": "Synthetic stress suite with new exact inputs and previously explored task formats. Frozen before execution; not a blind task-generalization or production-distribution benchmark."
+}

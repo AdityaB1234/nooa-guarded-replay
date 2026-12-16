@@ -1,0 +1,2318 @@
+[
+  {
+    "id": "length_units-000",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "meters",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "31.051",
+        "unit": "m"
+      },
+      {
+        "amount": "96.38",
+        "unit": "m"
+      },
+      {
+        "amount": "56.503",
+        "unit": "m"
+      },
+      {
+        "amount": "42.236",
+        "unit": "m"
+      },
+      {
+        "amount": "51.378",
+        "unit": "m"
+      },
+      {
+        "amount": "98.765",
+        "unit": "m"
+      }
+    ],
+    "expected": 376313
+  },
+  {
+    "id": "length_units-001",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "centimeters",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "7479.6",
+        "unit": "cm"
+      },
+      {
+        "amount": "2680.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "3163.3",
+        "unit": "cm"
+      }
+    ],
+    "expected": 133234
+  },
+  {
+    "id": "length_units-002",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "millimeters",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "54142",
+        "unit": "mm"
+      },
+      {
+        "amount": "552",
+        "unit": "mm"
+      },
+      {
+        "amount": "92773",
+        "unit": "mm"
+      },
+      {
+        "amount": "23649",
+        "unit": "mm"
+      },
+      {
+        "amount": "7119",
+        "unit": "mm"
+      },
+      {
+        "amount": "24065",
+        "unit": "mm"
+      },
+      {
+        "amount": "12310",
+        "unit": "mm"
+      },
+      {
+        "amount": "69970",
+        "unit": "mm"
+      },
+      {
+        "amount": "24487",
+        "unit": "mm"
+      },
+      {
+        "amount": "77736",
+        "unit": "mm"
+      },
+      {
+        "amount": "33429",
+        "unit": "mm"
+      }
+    ],
+    "expected": 420232
+  },
+  {
+    "id": "length_units-003",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "mixed",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "91.266",
+        "unit": "m"
+      },
+      {
+        "amount": "1993",
+        "unit": "cm"
+      },
+      {
+        "amount": "81175",
+        "unit": "mm"
+      },
+      {
+        "amount": "15.693",
+        "unit": "m"
+      },
+      {
+        "amount": "5044.9",
+        "unit": "cm"
+      },
+      {
+        "amount": "70573",
+        "unit": "mm"
+      }
+    ],
+    "expected": 329086
+  },
+  {
+    "id": "length_units-004",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_meters",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "55.532",
+        "unit": "m"
+      },
+      {
+        "amount": "1.592",
+        "unit": "m"
+      }
+    ],
+    "expected": 57124
+  },
+  {
+    "id": "length_units-005",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_centimeters",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "8057.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "3207",
+        "unit": "cm"
+      },
+      {
+        "amount": "851",
+        "unit": "cm"
+      },
+      {
+        "amount": "8553.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "9687.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "9389.8",
+        "unit": "cm"
+      },
+      {
+        "amount": "5865.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "1899.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "7648.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "1033.6",
+        "unit": "cm"
+      }
+    ],
+    "expected": 561917
+  },
+  {
+    "id": "length_units-006",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "zero",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      },
+      {
+        "amount": "0",
+        "unit": "mm"
+      },
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "id": "length_units-007",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "large_decimal",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "1000000000004.49",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000004.705",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000007.885",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000005.394",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000007.399",
+        "unit": "m"
+      }
+    ],
+    "expected": 5000000000029873
+  },
+  {
+    "id": "length_units-008",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "duplicates",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      },
+      {
+        "amount": "80.035",
+        "unit": "m"
+      }
+    ],
+    "expected": 880385
+  },
+  {
+    "id": "length_units-009",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "reordered",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "90.012",
+        "unit": "m"
+      },
+      {
+        "amount": "55560",
+        "unit": "mm"
+      },
+      {
+        "amount": "9976",
+        "unit": "cm"
+      },
+      {
+        "amount": "43.088",
+        "unit": "m"
+      },
+      {
+        "amount": "22650",
+        "unit": "mm"
+      },
+      {
+        "amount": "4376",
+        "unit": "cm"
+      },
+      {
+        "amount": "43.048",
+        "unit": "m"
+      },
+      {
+        "amount": "55708",
+        "unit": "mm"
+      },
+      {
+        "amount": "627.8",
+        "unit": "cm"
+      },
+      {
+        "amount": "46.765",
+        "unit": "m"
+      }
+    ],
+    "expected": 506629
+  },
+  {
+    "id": "length_units-010",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "extra_fields",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [
+      {
+        "amount": "3.197",
+        "unit": "m",
+        "label": "part-10-0"
+      },
+      {
+        "amount": "6086.7",
+        "unit": "cm",
+        "label": "part-10-1"
+      },
+      {
+        "amount": "61923",
+        "unit": "mm",
+        "label": "part-10-2"
+      },
+      {
+        "amount": "32.161",
+        "unit": "m",
+        "label": "part-10-3"
+      },
+      {
+        "amount": "7072.6",
+        "unit": "cm",
+        "label": "part-10-4"
+      },
+      {
+        "amount": "22967",
+        "unit": "mm",
+        "label": "part-10-5"
+      },
+      {
+        "amount": "46.588",
+        "unit": "m",
+        "label": "part-10-6"
+      },
+      {
+        "amount": "4677.3",
+        "unit": "cm",
+        "label": "part-10-7"
+      }
+    ],
+    "expected": 345202
+  },
+  {
+    "id": "length_units-011",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "empty",
+    "split": "evaluation",
+    "pilot": true,
+    "value": [],
+    "expected": 0
+  },
+  {
+    "id": "length_units-012",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "meters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "6.653",
+        "unit": "m"
+      },
+      {
+        "amount": "65.042",
+        "unit": "m"
+      },
+      {
+        "amount": "43.941",
+        "unit": "m"
+      },
+      {
+        "amount": "45.627",
+        "unit": "m"
+      },
+      {
+        "amount": "13.567",
+        "unit": "m"
+      },
+      {
+        "amount": "72.126",
+        "unit": "m"
+      },
+      {
+        "amount": "34.7",
+        "unit": "m"
+      },
+      {
+        "amount": "10.974",
+        "unit": "m"
+      },
+      {
+        "amount": "57.59",
+        "unit": "m"
+      },
+      {
+        "amount": "2.782",
+        "unit": "m"
+      },
+      {
+        "amount": "32.84",
+        "unit": "m"
+      },
+      {
+        "amount": "80.109",
+        "unit": "m"
+      }
+    ],
+    "expected": 465951
+  },
+  {
+    "id": "length_units-013",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "centimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "9901.8",
+        "unit": "cm"
+      },
+      {
+        "amount": "5909.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "1039.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "9401.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "5062.6",
+        "unit": "cm"
+      }
+    ],
+    "expected": 313146
+  },
+  {
+    "id": "length_units-014",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "millimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "98749",
+        "unit": "mm"
+      },
+      {
+        "amount": "5851",
+        "unit": "mm"
+      },
+      {
+        "amount": "66449",
+        "unit": "mm"
+      },
+      {
+        "amount": "42114",
+        "unit": "mm"
+      },
+      {
+        "amount": "31212",
+        "unit": "mm"
+      },
+      {
+        "amount": "63709",
+        "unit": "mm"
+      },
+      {
+        "amount": "16828",
+        "unit": "mm"
+      },
+      {
+        "amount": "79972",
+        "unit": "mm"
+      },
+      {
+        "amount": "36056",
+        "unit": "mm"
+      },
+      {
+        "amount": "90416",
+        "unit": "mm"
+      },
+      {
+        "amount": "1294",
+        "unit": "mm"
+      }
+    ],
+    "expected": 532650
+  },
+  {
+    "id": "length_units-015",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "mixed",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "82.873",
+        "unit": "m"
+      },
+      {
+        "amount": "5697.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "52175",
+        "unit": "mm"
+      },
+      {
+        "amount": "49.028",
+        "unit": "m"
+      },
+      {
+        "amount": "5498.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "832",
+        "unit": "mm"
+      }
+    ],
+    "expected": 296864
+  },
+  {
+    "id": "length_units-016",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_meters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "95.707",
+        "unit": "m"
+      },
+      {
+        "amount": "47.699",
+        "unit": "m"
+      },
+      {
+        "amount": "11.753",
+        "unit": "m"
+      },
+      {
+        "amount": "30.274",
+        "unit": "m"
+      },
+      {
+        "amount": "97.373",
+        "unit": "m"
+      },
+      {
+        "amount": "47.482",
+        "unit": "m"
+      },
+      {
+        "amount": "31.157",
+        "unit": "m"
+      },
+      {
+        "amount": "0.069",
+        "unit": "m"
+      },
+      {
+        "amount": "11.783",
+        "unit": "m"
+      },
+      {
+        "amount": "64.651",
+        "unit": "m"
+      }
+    ],
+    "expected": 437948
+  },
+  {
+    "id": "length_units-017",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_centimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "921.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "3624.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "4569.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "6828.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "7993.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "8964.9",
+        "unit": "cm"
+      },
+      {
+        "amount": "4805",
+        "unit": "cm"
+      }
+    ],
+    "expected": 377061
+  },
+  {
+    "id": "length_units-018",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "zero",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      },
+      {
+        "amount": "0",
+        "unit": "mm"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "id": "length_units-019",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "large_decimal",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "1000000000000.238",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000003.482",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000006.812",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000000.452",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000005.188",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000002.483",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000005.68",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000007.868",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000002.741",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000006.698",
+        "unit": "m"
+      }
+    ],
+    "expected": 10000000000041642
+  },
+  {
+    "id": "length_units-020",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "duplicates",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "45.353",
+        "unit": "m"
+      },
+      {
+        "amount": "45.353",
+        "unit": "m"
+      },
+      {
+        "amount": "45.353",
+        "unit": "m"
+      },
+      {
+        "amount": "45.353",
+        "unit": "m"
+      },
+      {
+        "amount": "45.353",
+        "unit": "m"
+      },
+      {
+        "amount": "45.353",
+        "unit": "m"
+      },
+      {
+        "amount": "45.353",
+        "unit": "m"
+      }
+    ],
+    "expected": 317471
+  },
+  {
+    "id": "length_units-021",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "reordered",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "7765.8",
+        "unit": "cm"
+      },
+      {
+        "amount": "35.113",
+        "unit": "m"
+      },
+      {
+        "amount": "7637",
+        "unit": "mm"
+      },
+      {
+        "amount": "8543.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "68.177",
+        "unit": "m"
+      },
+      {
+        "amount": "46312",
+        "unit": "mm"
+      },
+      {
+        "amount": "8341",
+        "unit": "cm"
+      },
+      {
+        "amount": "41.973",
+        "unit": "m"
+      }
+    ],
+    "expected": 445714
+  },
+  {
+    "id": "length_units-022",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "extra_fields",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "47.553",
+        "unit": "m",
+        "label": "part-22-0"
+      },
+      {
+        "amount": "6989.4",
+        "unit": "cm",
+        "label": "part-22-1"
+      },
+      {
+        "amount": "51339",
+        "unit": "mm",
+        "label": "part-22-2"
+      },
+      {
+        "amount": "28.817",
+        "unit": "m",
+        "label": "part-22-3"
+      },
+      {
+        "amount": "5263.3",
+        "unit": "cm",
+        "label": "part-22-4"
+      },
+      {
+        "amount": "36692",
+        "unit": "mm",
+        "label": "part-22-5"
+      },
+      {
+        "amount": "38.936",
+        "unit": "m",
+        "label": "part-22-6"
+      },
+      {
+        "amount": "5033.1",
+        "unit": "cm",
+        "label": "part-22-7"
+      },
+      {
+        "amount": "37220",
+        "unit": "mm",
+        "label": "part-22-8"
+      },
+      {
+        "amount": "73.418",
+        "unit": "m",
+        "label": "part-22-9"
+      },
+      {
+        "amount": "2670.9",
+        "unit": "cm",
+        "label": "part-22-10"
+      }
+    ],
+    "expected": 513542
+  },
+  {
+    "id": "length_units-023",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "empty",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [],
+    "expected": 0
+  },
+  {
+    "id": "length_units-024",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "meters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "34.038",
+        "unit": "m"
+      },
+      {
+        "amount": "44.945",
+        "unit": "m"
+      },
+      {
+        "amount": "77.294",
+        "unit": "m"
+      },
+      {
+        "amount": "92.974",
+        "unit": "m"
+      },
+      {
+        "amount": "45.386",
+        "unit": "m"
+      },
+      {
+        "amount": "45.199",
+        "unit": "m"
+      },
+      {
+        "amount": "30.076",
+        "unit": "m"
+      },
+      {
+        "amount": "18.924",
+        "unit": "m"
+      },
+      {
+        "amount": "7.509",
+        "unit": "m"
+      },
+      {
+        "amount": "88.066",
+        "unit": "m"
+      },
+      {
+        "amount": "90.09",
+        "unit": "m"
+      }
+    ],
+    "expected": 574501
+  },
+  {
+    "id": "length_units-025",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "centimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "7083.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "6135.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "1318.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "6585",
+        "unit": "cm"
+      },
+      {
+        "amount": "7816",
+        "unit": "cm"
+      },
+      {
+        "amount": "3538.9",
+        "unit": "cm"
+      },
+      {
+        "amount": "6855.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "7784.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "4021.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "2262.3",
+        "unit": "cm"
+      },
+      {
+        "amount": "320.3",
+        "unit": "cm"
+      },
+      {
+        "amount": "8645.4",
+        "unit": "cm"
+      }
+    ],
+    "expected": 623656
+  },
+  {
+    "id": "length_units-026",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "millimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "78289",
+        "unit": "mm"
+      },
+      {
+        "amount": "59417",
+        "unit": "mm"
+      },
+      {
+        "amount": "9483",
+        "unit": "mm"
+      },
+      {
+        "amount": "2341",
+        "unit": "mm"
+      },
+      {
+        "amount": "93309",
+        "unit": "mm"
+      },
+      {
+        "amount": "84326",
+        "unit": "mm"
+      },
+      {
+        "amount": "36462",
+        "unit": "mm"
+      },
+      {
+        "amount": "90779",
+        "unit": "mm"
+      },
+      {
+        "amount": "30218",
+        "unit": "mm"
+      },
+      {
+        "amount": "69825",
+        "unit": "mm"
+      }
+    ],
+    "expected": 554449
+  },
+  {
+    "id": "length_units-027",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "mixed",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "77.84",
+        "unit": "m"
+      },
+      {
+        "amount": "8451",
+        "unit": "cm"
+      },
+      {
+        "amount": "44901",
+        "unit": "mm"
+      },
+      {
+        "amount": "51.469",
+        "unit": "m"
+      }
+    ],
+    "expected": 258720
+  },
+  {
+    "id": "length_units-028",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_meters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "82.091",
+        "unit": "m"
+      },
+      {
+        "amount": "18.015",
+        "unit": "m"
+      },
+      {
+        "amount": "71.259",
+        "unit": "m"
+      },
+      {
+        "amount": "83.216",
+        "unit": "m"
+      }
+    ],
+    "expected": 254581
+  },
+  {
+    "id": "length_units-029",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_centimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "534.3",
+        "unit": "cm"
+      },
+      {
+        "amount": "6706.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "370.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "3821.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "8688",
+        "unit": "cm"
+      },
+      {
+        "amount": "8498.8",
+        "unit": "cm"
+      },
+      {
+        "amount": "5814.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "95.6",
+        "unit": "cm"
+      },
+      {
+        "amount": "128.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "7887.7",
+        "unit": "cm"
+      },
+      {
+        "amount": "2368",
+        "unit": "cm"
+      }
+    ],
+    "expected": 449125
+  },
+  {
+    "id": "length_units-030",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "zero",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      },
+      {
+        "amount": "0",
+        "unit": "mm"
+      },
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      },
+      {
+        "amount": "0",
+        "unit": "mm"
+      },
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "id": "length_units-031",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "large_decimal",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "1000000000008.011",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000005.943",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000007.19",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000001.078",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000000.136",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000007.861",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000003.692",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000009.286",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000007.577",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000004.175",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000000.374",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000009.152",
+        "unit": "m"
+      }
+    ],
+    "expected": 12000000000064475
+  },
+  {
+    "id": "length_units-032",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "duplicates",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "92.847",
+        "unit": "m"
+      },
+      {
+        "amount": "92.847",
+        "unit": "m"
+      }
+    ],
+    "expected": 185694
+  },
+  {
+    "id": "length_units-033",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "reordered",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "55.827",
+        "unit": "m"
+      },
+      {
+        "amount": "24428",
+        "unit": "mm"
+      },
+      {
+        "amount": "1639.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "58.284",
+        "unit": "m"
+      }
+    ],
+    "expected": 154930
+  },
+  {
+    "id": "length_units-034",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "extra_fields",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "57.155",
+        "unit": "m",
+        "label": "part-34-0"
+      },
+      {
+        "amount": "6692.4",
+        "unit": "cm",
+        "label": "part-34-1"
+      },
+      {
+        "amount": "25718",
+        "unit": "mm",
+        "label": "part-34-2"
+      },
+      {
+        "amount": "99.952",
+        "unit": "m",
+        "label": "part-34-3"
+      },
+      {
+        "amount": "7888.7",
+        "unit": "cm",
+        "label": "part-34-4"
+      },
+      {
+        "amount": "46207",
+        "unit": "mm",
+        "label": "part-34-5"
+      },
+      {
+        "amount": "96.383",
+        "unit": "m",
+        "label": "part-34-6"
+      },
+      {
+        "amount": "9126.2",
+        "unit": "cm",
+        "label": "part-34-7"
+      },
+      {
+        "amount": "96759",
+        "unit": "mm",
+        "label": "part-34-8"
+      },
+      {
+        "amount": "10.81",
+        "unit": "m",
+        "label": "part-34-9"
+      },
+      {
+        "amount": "9149.2",
+        "unit": "cm",
+        "label": "part-34-10"
+      },
+      {
+        "amount": "39522",
+        "unit": "mm",
+        "label": "part-34-11"
+      }
+    ],
+    "expected": 801071
+  },
+  {
+    "id": "length_units-035",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "empty",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [],
+    "expected": 0
+  },
+  {
+    "id": "length_units-036",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "meters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "6.733",
+        "unit": "m"
+      },
+      {
+        "amount": "68.059",
+        "unit": "m"
+      },
+      {
+        "amount": "59.984",
+        "unit": "m"
+      },
+      {
+        "amount": "57.992",
+        "unit": "m"
+      },
+      {
+        "amount": "16.249",
+        "unit": "m"
+      },
+      {
+        "amount": "86.654",
+        "unit": "m"
+      },
+      {
+        "amount": "49.062",
+        "unit": "m"
+      },
+      {
+        "amount": "30.087",
+        "unit": "m"
+      },
+      {
+        "amount": "62.263",
+        "unit": "m"
+      },
+      {
+        "amount": "18.275",
+        "unit": "m"
+      },
+      {
+        "amount": "27.75",
+        "unit": "m"
+      },
+      {
+        "amount": "9.958",
+        "unit": "m"
+      }
+    ],
+    "expected": 493066
+  },
+  {
+    "id": "length_units-037",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "centimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "815.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "8699.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "6426.7",
+        "unit": "cm"
+      },
+      {
+        "amount": "2266.4",
+        "unit": "cm"
+      }
+    ],
+    "expected": 182077
+  },
+  {
+    "id": "length_units-038",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "millimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "2114",
+        "unit": "mm"
+      },
+      {
+        "amount": "50109",
+        "unit": "mm"
+      },
+      {
+        "amount": "99111",
+        "unit": "mm"
+      },
+      {
+        "amount": "91275",
+        "unit": "mm"
+      },
+      {
+        "amount": "13047",
+        "unit": "mm"
+      },
+      {
+        "amount": "81980",
+        "unit": "mm"
+      },
+      {
+        "amount": "52838",
+        "unit": "mm"
+      }
+    ],
+    "expected": 390474
+  },
+  {
+    "id": "length_units-039",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "mixed",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "37.165",
+        "unit": "m"
+      },
+      {
+        "amount": "1068.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "28936",
+        "unit": "mm"
+      },
+      {
+        "amount": "73.559",
+        "unit": "m"
+      },
+      {
+        "amount": "2358.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "97182",
+        "unit": "mm"
+      },
+      {
+        "amount": "46.433",
+        "unit": "m"
+      },
+      {
+        "amount": "55.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "30827",
+        "unit": "mm"
+      },
+      {
+        "amount": "81.716",
+        "unit": "m"
+      }
+    ],
+    "expected": 430639
+  },
+  {
+    "id": "length_units-040",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_meters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "17.415",
+        "unit": "m"
+      },
+      {
+        "amount": "59.796",
+        "unit": "m"
+      },
+      {
+        "amount": "50.41",
+        "unit": "m"
+      }
+    ],
+    "expected": 127621
+  },
+  {
+    "id": "length_units-041",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_centimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "7446.6",
+        "unit": "cm"
+      },
+      {
+        "amount": "8389.3",
+        "unit": "cm"
+      }
+    ],
+    "expected": 158359
+  },
+  {
+    "id": "length_units-042",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "zero",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      },
+      {
+        "amount": "0",
+        "unit": "mm"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "id": "length_units-043",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "large_decimal",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "1000000000008.905",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000001.839",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000009.237",
+        "unit": "m"
+      }
+    ],
+    "expected": 3000000000019981
+  },
+  {
+    "id": "length_units-044",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "duplicates",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "45.04",
+        "unit": "m"
+      },
+      {
+        "amount": "45.04",
+        "unit": "m"
+      },
+      {
+        "amount": "45.04",
+        "unit": "m"
+      },
+      {
+        "amount": "45.04",
+        "unit": "m"
+      },
+      {
+        "amount": "45.04",
+        "unit": "m"
+      },
+      {
+        "amount": "45.04",
+        "unit": "m"
+      },
+      {
+        "amount": "45.04",
+        "unit": "m"
+      },
+      {
+        "amount": "45.04",
+        "unit": "m"
+      },
+      {
+        "amount": "45.04",
+        "unit": "m"
+      }
+    ],
+    "expected": 405360
+  },
+  {
+    "id": "length_units-045",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "reordered",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "39.821",
+        "unit": "m"
+      },
+      {
+        "amount": "7382",
+        "unit": "mm"
+      },
+      {
+        "amount": "5967.6",
+        "unit": "cm"
+      },
+      {
+        "amount": "28.41",
+        "unit": "m"
+      },
+      {
+        "amount": "6779",
+        "unit": "mm"
+      },
+      {
+        "amount": "2683",
+        "unit": "cm"
+      },
+      {
+        "amount": "13.129",
+        "unit": "m"
+      }
+    ],
+    "expected": 182027
+  },
+  {
+    "id": "length_units-046",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "extra_fields",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "88.293",
+        "unit": "m",
+        "label": "part-46-0"
+      },
+      {
+        "amount": "6587.7",
+        "unit": "cm",
+        "label": "part-46-1"
+      },
+      {
+        "amount": "3493",
+        "unit": "mm",
+        "label": "part-46-2"
+      },
+      {
+        "amount": "96.585",
+        "unit": "m",
+        "label": "part-46-3"
+      },
+      {
+        "amount": "7018.4",
+        "unit": "cm",
+        "label": "part-46-4"
+      },
+      {
+        "amount": "51085",
+        "unit": "mm",
+        "label": "part-46-5"
+      }
+    ],
+    "expected": 375517
+  },
+  {
+    "id": "length_units-047",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "empty",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [],
+    "expected": 0
+  },
+  {
+    "id": "length_units-048",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "meters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "8.82",
+        "unit": "m"
+      },
+      {
+        "amount": "93.177",
+        "unit": "m"
+      },
+      {
+        "amount": "41.904",
+        "unit": "m"
+      },
+      {
+        "amount": "52.536",
+        "unit": "m"
+      },
+      {
+        "amount": "33.747",
+        "unit": "m"
+      },
+      {
+        "amount": "91.71",
+        "unit": "m"
+      },
+      {
+        "amount": "79.78",
+        "unit": "m"
+      }
+    ],
+    "expected": 401674
+  },
+  {
+    "id": "length_units-049",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "centimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "2844.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "3571",
+        "unit": "cm"
+      },
+      {
+        "amount": "2442.3",
+        "unit": "cm"
+      }
+    ],
+    "expected": 88575
+  },
+  {
+    "id": "length_units-050",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "millimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "58163",
+        "unit": "mm"
+      },
+      {
+        "amount": "18060",
+        "unit": "mm"
+      },
+      {
+        "amount": "30462",
+        "unit": "mm"
+      },
+      {
+        "amount": "62979",
+        "unit": "mm"
+      },
+      {
+        "amount": "16103",
+        "unit": "mm"
+      },
+      {
+        "amount": "11904",
+        "unit": "mm"
+      },
+      {
+        "amount": "25584",
+        "unit": "mm"
+      },
+      {
+        "amount": "40502",
+        "unit": "mm"
+      },
+      {
+        "amount": "7187",
+        "unit": "mm"
+      },
+      {
+        "amount": "81281",
+        "unit": "mm"
+      }
+    ],
+    "expected": 352225
+  },
+  {
+    "id": "length_units-051",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "mixed",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "76.535",
+        "unit": "m"
+      },
+      {
+        "amount": "3680",
+        "unit": "cm"
+      }
+    ],
+    "expected": 113335
+  },
+  {
+    "id": "length_units-052",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_meters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "18.546",
+        "unit": "m"
+      },
+      {
+        "amount": "11.12",
+        "unit": "m"
+      },
+      {
+        "amount": "22.452",
+        "unit": "m"
+      }
+    ],
+    "expected": 52118
+  },
+  {
+    "id": "length_units-053",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "fraction_centimeters",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "4002.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "4669.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "2095.9",
+        "unit": "cm"
+      },
+      {
+        "amount": "3843.7",
+        "unit": "cm"
+      },
+      {
+        "amount": "6092.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "4990.1",
+        "unit": "cm"
+      },
+      {
+        "amount": "4789.8",
+        "unit": "cm"
+      },
+      {
+        "amount": "8117.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "7275.9",
+        "unit": "cm"
+      },
+      {
+        "amount": "154.4",
+        "unit": "cm"
+      },
+      {
+        "amount": "3758.8",
+        "unit": "cm"
+      },
+      {
+        "amount": "3186.5",
+        "unit": "cm"
+      }
+    ],
+    "expected": 529760
+  },
+  {
+    "id": "length_units-054",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "zero",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      },
+      {
+        "amount": "0",
+        "unit": "mm"
+      },
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      },
+      {
+        "amount": "0",
+        "unit": "mm"
+      },
+      {
+        "amount": "0",
+        "unit": "m"
+      },
+      {
+        "amount": "0",
+        "unit": "cm"
+      },
+      {
+        "amount": "0",
+        "unit": "mm"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "id": "length_units-055",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "large_decimal",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "1000000000006.284",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000008.588",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000005.822",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000002.679",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000006.791",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000002.66",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000004.145",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000000.962",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000004.996",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000006.441",
+        "unit": "m"
+      },
+      {
+        "amount": "1000000000003.7",
+        "unit": "m"
+      }
+    ],
+    "expected": 11000000000053068
+  },
+  {
+    "id": "length_units-056",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "duplicates",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "50.337",
+        "unit": "m"
+      },
+      {
+        "amount": "50.337",
+        "unit": "m"
+      }
+    ],
+    "expected": 100674
+  },
+  {
+    "id": "length_units-057",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "reordered",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "24964",
+        "unit": "mm"
+      },
+      {
+        "amount": "9617.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "90.113",
+        "unit": "m"
+      },
+      {
+        "amount": "80669",
+        "unit": "mm"
+      },
+      {
+        "amount": "5296.2",
+        "unit": "cm"
+      },
+      {
+        "amount": "34.748",
+        "unit": "m"
+      },
+      {
+        "amount": "6294",
+        "unit": "mm"
+      },
+      {
+        "amount": "604.5",
+        "unit": "cm"
+      },
+      {
+        "amount": "79.761",
+        "unit": "m"
+      }
+    ],
+    "expected": 471731
+  },
+  {
+    "id": "length_units-058",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "extra_fields",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [
+      {
+        "amount": "67.325",
+        "unit": "m",
+        "label": "part-58-0"
+      },
+      {
+        "amount": "3327.1",
+        "unit": "cm",
+        "label": "part-58-1"
+      },
+      {
+        "amount": "65945",
+        "unit": "mm",
+        "label": "part-58-2"
+      },
+      {
+        "amount": "35.199",
+        "unit": "m",
+        "label": "part-58-3"
+      },
+      {
+        "amount": "5375",
+        "unit": "cm",
+        "label": "part-58-4"
+      },
+      {
+        "amount": "79092",
+        "unit": "mm",
+        "label": "part-58-5"
+      },
+      {
+        "amount": "14.756",
+        "unit": "m",
+        "label": "part-58-6"
+      },
+      {
+        "amount": "6995.6",
+        "unit": "cm",
+        "label": "part-58-7"
+      },
+      {
+        "amount": "85121",
+        "unit": "mm",
+        "label": "part-58-8"
+      },
+      {
+        "amount": "25.791",
+        "unit": "m",
+        "label": "part-58-9"
+      },
+      {
+        "amount": "3595.4",
+        "unit": "cm",
+        "label": "part-58-10"
+      },
+      {
+        "amount": "43019",
+        "unit": "mm",
+        "label": "part-58-11"
+      }
+    ],
+    "expected": 609179
+  },
+  {
+    "id": "length_units-059",
+    "family": "length_units",
+    "method": "total_length_mm",
+    "category": "empty",
+    "split": "evaluation",
+    "pilot": false,
+    "value": [],
+    "expected": 0
+  }
+]

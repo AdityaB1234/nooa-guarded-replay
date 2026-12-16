@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "mode": "naive_single_program_replay",
+  "source_case_id": "dev_mixed",
+  "source_repeat": 1,
+  "source_split": "development",
+  "original_code": "# Calculate total paid amount\ntotal = sum(invoice['amount_cents'] for invoice in invoices if invoice['paid'])\nprint(f\"Total paid: {total} cents\")\nreturn_result(total)",
+  "source_trace_file": "/Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/baseline/20261122T231902337184Z/traces/20261122T231902337184Z-dev_mixed-r1.nooa.jsonl",
+  "source_trace_sha256": "fef5c3296e265ac8e50ca9e5b933519ce73cdc608de461a0020daf16e8c1756f",
+  "source_code_sha256": "30bed8e552012646a1dce1752482483a60f4d2812bdb4292e9f4c68cb3c6e636",
+  "source_model_requests": 1,
+  "source_total_tokens": 1771,
+  "source_model_latency_seconds": 1.718924,
+  "reuse_guards": [],
+  "eligibility": "One successful cell using the supported Python subset and a terminal return_result call",
+  "development_validation": {
+    "actual": 2000,
+    "error_type": null,
+    "error_message": null,
+    "execution_seconds": 3.958004526793957e-06,
+    "preparation_seconds": 0.0002229160163551569,
+    "stdout": "Total paid: 2000 cents\n",
+    "stderr": "",
+    "end_to_end_seconds": 0.05198779096826911
+  }
+}

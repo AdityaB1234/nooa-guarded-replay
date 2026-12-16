@@ -1,0 +1,74 @@
+[
+  {
+    "expected": 2000,
+    "id": "unit-cold",
+    "method": "total_length_mm",
+    "value": [
+      {
+        "amount": "1.137",
+        "unit": "m"
+      },
+      {
+        "amount": "0.863",
+        "unit": "m"
+      }
+    ]
+  },
+  {
+    "expected": 325085,
+    "id": "unit-precision-duplicate",
+    "method": "total_length_mm",
+    "value": [
+      {
+        "amount": "65.017",
+        "unit": "m"
+      },
+      {
+        "amount": "65.017",
+        "unit": "m"
+      },
+      {
+        "amount": "65.017",
+        "unit": "m"
+      },
+      {
+        "amount": "65.017",
+        "unit": "m"
+      },
+      {
+        "amount": "65.017",
+        "unit": "m"
+      }
+    ]
+  },
+  {
+    "expected": 833,
+    "id": "unit-mixed",
+    "method": "total_length_mm",
+    "value": [
+      {
+        "amount": "333",
+        "unit": "mm"
+      },
+      {
+        "amount": "0.5",
+        "unit": "m"
+      }
+    ]
+  },
+  {
+    "expected": 130,
+    "id": "unit-other-fraction",
+    "method": "total_length_mm",
+    "value": [
+      {
+        "amount": "12.3",
+        "unit": "cm"
+      },
+      {
+        "amount": "0.007",
+        "unit": "m"
+      }
+    ]
+  }
+]

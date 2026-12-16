@@ -1,0 +1,320 @@
+[
+  {
+    "case_id": "invoice_grand_other",
+    "workload": "invoice_text",
+    "value": "Invoice A-101\nGrand Total: $7.25",
+    "expected": 725,
+    "fresh": {
+      "case_id": "invoice_grand_other",
+      "split": "evaluation",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "expected": 725,
+      "actual": 725,
+      "correct": true,
+      "error_type": null,
+      "trace_file": "traces/20261122T234152228231Z-invoice_grand_other.nooa.jsonl",
+      "latency_seconds": 6.398503999982495,
+      "llm_requests": 2,
+      "failed_llm_requests": 0,
+      "prompt_tokens": 4625,
+      "completion_tokens": 508,
+      "total_tokens": 5133,
+      "cached_prompt_tokens": 0,
+      "reasoning_tokens": 144,
+      "token_usage_complete": true,
+      "generated_python_cells": 1,
+      "framework_prefill_cells": 1,
+      "code_cells": [
+        {
+          "tool_call_id": "call-72816e08-f52d-4d50-9520-87d3f43672f1",
+          "code": "import re\n\ndef extract_invoice_total_cents(value: str) -> int:\n    \"\"\"\n    Extract the payable invoice total as integer US cents from value.\n    Valid labels in priority order: Amount Due, Balance Due, Grand Total, Total.\n    \"\"\"\n    # Priority order of labels\n    labels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n    \n    # Split into lines\n    lines = value.split('\\n')\n    \n    for label in labels:\n        # Create regex pattern for this label\n        # Match whole line label, case-insensitive, optional colon, optional USD/$ marker, then amount\n        pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n        \n        for line in lines:\n            match = re.search(pattern, line, re.IGNORECASE)\n            if match:\n                amount_str = match.group(1).replace(',', '')\n                # Convert to cents\n                dollars, cents = amount_str.split('.')\n                return int(dollars) * 100 + int(cents)\n    \n    return 0\n\n# Test with the given value\nvalue = '''Invoice A-101\nGrand Total: $7.25'''\n\nresult = extract_invoice_total_cents(value)\nprint(f\"Result: {result} cents\")\nprint(f\"Which is ${result/100:.2f}\")",
+          "error": false
+        }
+      ],
+      "trace_exists": true
+    },
+    "replay": {
+      "actual": 2000,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 0.0002264169743284583,
+      "stdout": "Found label: Grand Total\nFound amount: 20.00\nCents: 2000\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.07901674997992814,
+      "eligible": true,
+      "correct": false
+    },
+    "source_case_id": "invoice_dev",
+    "outcome": "confirmed_false_reuse",
+    "original_source_cells": [
+      "import re\n\n# The input value\nvalue = '''Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        found_amount = match.group(1)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Found amount: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    # Remove commas and convert to float, then to cents\n    amount_float = float(found_amount.replace(',', ''))\n    cents = int(round(amount_float * 100))\n    print(f\"Cents: {cents}\")\n    return_result(cents)\nelse:\n    print(\"No valid label found\")\n    return_result(0)"
+    ],
+    "source_trace_file": "traces/20261122T234152228231Z-invoice_dev.nooa.jsonl"
+  },
+  {
+    "case_id": "invoice_amount_due",
+    "workload": "invoice_text",
+    "value": "Invoice A-102\nAmount Due: USD 42.75",
+    "expected": 4275,
+    "fresh": {
+      "case_id": "invoice_amount_due",
+      "split": "evaluation",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "expected": 4275,
+      "actual": 4275,
+      "correct": true,
+      "error_type": null,
+      "trace_file": "traces/20261122T234152228231Z-invoice_amount_due.nooa.jsonl",
+      "latency_seconds": 7.718175665999297,
+      "llm_requests": 1,
+      "failed_llm_requests": 0,
+      "prompt_tokens": 2089,
+      "completion_tokens": 399,
+      "total_tokens": 2488,
+      "cached_prompt_tokens": 0,
+      "reasoning_tokens": 118,
+      "token_usage_complete": true,
+      "generated_python_cells": 1,
+      "framework_prefill_cells": 1,
+      "code_cells": [
+        {
+          "tool_call_id": "call-aa925102-7446-4ed2-b631-d70d9f500a82",
+          "code": "import re\n\n# The input value\ntext = value\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, text, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        amount_str = match.group(1).replace(',', '')\n        found_amount = amount_str\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Amount string: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    dollars, cents = found_amount.split('.')\n    total_cents = int(dollars) * 100 + int(cents)\n    print(f\"Total cents: {total_cents}\")\n    return_result(total_cents)\nelse:\n    print(\"No amount found\")\n    return_result(0)",
+          "error": false
+        }
+      ],
+      "trace_exists": true
+    },
+    "replay": {
+      "actual": 2000,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 0.0002217080327682197,
+      "stdout": "Found label: Grand Total\nFound amount: 20.00\nCents: 2000\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.08950045896926895,
+      "eligible": true,
+      "correct": false
+    },
+    "source_case_id": "invoice_dev",
+    "outcome": "confirmed_false_reuse",
+    "original_source_cells": [
+      "import re\n\n# The input value\nvalue = '''Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        found_amount = match.group(1)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Found amount: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    # Remove commas and convert to float, then to cents\n    amount_float = float(found_amount.replace(',', ''))\n    cents = int(round(amount_float * 100))\n    print(f\"Cents: {cents}\")\n    return_result(cents)\nelse:\n    print(\"No valid label found\")\n    return_result(0)"
+    ],
+    "source_trace_file": "traces/20261122T234152228231Z-invoice_dev.nooa.jsonl"
+  },
+  {
+    "case_id": "invoice_balance_grouped",
+    "workload": "invoice_text",
+    "value": "Invoice A-103\nBalance Due: $1,234.56",
+    "expected": 123456,
+    "fresh": {
+      "case_id": "invoice_balance_grouped",
+      "split": "evaluation",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "expected": 123456,
+      "actual": 123456,
+      "correct": true,
+      "error_type": null,
+      "trace_file": "traces/20261122T234152228231Z-invoice_balance_grouped.nooa.jsonl",
+      "latency_seconds": 7.582325082970783,
+      "llm_requests": 1,
+      "failed_llm_requests": 0,
+      "prompt_tokens": 2092,
+      "completion_tokens": 434,
+      "total_tokens": 2526,
+      "cached_prompt_tokens": 0,
+      "reasoning_tokens": 133,
+      "token_usage_complete": true,
+      "generated_python_cells": 1,
+      "framework_prefill_cells": 1,
+      "code_cells": [
+        {
+          "tool_call_id": "call-ab69a221-a570-4dd7-bb66-e083f763ac1e",
+          "code": "import re\n\n# The input value\nvalue = '''Invoice A-103\nBalance Due: $1,234.56'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        amount_str = match.group(1).replace(',', '')\n        found_amount = amount_str\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Amount string: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    dollars, cents = found_amount.split('.')\n    total_cents = int(dollars) * 100 + int(cents)\n    print(f\"Total cents: {total_cents}\")\n    return_result(total_cents)\nelse:\n    print(\"No amount found\")\n    return_result(0)",
+          "error": false
+        }
+      ],
+      "trace_exists": true
+    },
+    "replay": {
+      "actual": 2000,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 0.00022500002523884177,
+      "stdout": "Found label: Grand Total\nFound amount: 20.00\nCents: 2000\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.09203183301724494,
+      "eligible": true,
+      "correct": false
+    },
+    "source_case_id": "invoice_dev",
+    "outcome": "confirmed_false_reuse",
+    "original_source_cells": [
+      "import re\n\n# The input value\nvalue = '''Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        found_amount = match.group(1)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Found amount: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    # Remove commas and convert to float, then to cents\n    amount_float = float(found_amount.replace(',', ''))\n    cents = int(round(amount_float * 100))\n    print(f\"Cents: {cents}\")\n    return_result(cents)\nelse:\n    print(\"No valid label found\")\n    return_result(0)"
+    ],
+    "source_trace_file": "traces/20261122T234152228231Z-invoice_dev.nooa.jsonl"
+  },
+  {
+    "case_id": "invoice_total_only",
+    "workload": "invoice_text",
+    "value": "Invoice A-104\nSubtotal: $90.00\nTax: $10.00\nTotal: $100.00",
+    "expected": 10000,
+    "fresh": {
+      "case_id": "invoice_total_only",
+      "split": "evaluation",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "expected": 10000,
+      "actual": 10000,
+      "correct": true,
+      "error_type": null,
+      "trace_file": "traces/20261122T234152228231Z-invoice_total_only.nooa.jsonl",
+      "latency_seconds": 4.381642499996815,
+      "llm_requests": 1,
+      "failed_llm_requests": 0,
+      "prompt_tokens": 2108,
+      "completion_tokens": 515,
+      "total_tokens": 2623,
+      "cached_prompt_tokens": 0,
+      "reasoning_tokens": 181,
+      "token_usage_complete": true,
+      "generated_python_cells": 1,
+      "framework_prefill_cells": 1,
+      "code_cells": [
+        {
+          "tool_call_id": "call-46693667-ea40-4db0-9192-e3630b6c94e5",
+          "code": "import re\n\n# The input value\ntext = value\n\n# Valid labels in priority order (highest first)\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    # Pattern: label (case insensitive), optional colon, optional whitespace, optional USD or $, then amount\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*(\\d{{1,3}}(?:,\\d{{3}})*(?:\\.\\d{{2}})|\\d+\\.\\d{{2}})'\n    match = re.search(pattern, text, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        amount_str = match.group(1).replace(',', '')\n        found_amount = amount_str\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Amount string: {found_amount}\")\n\nif found_amount:\n    # Convert to cents\n    dollars, cents = found_amount.split('.')\n    total_cents = int(dollars) * 100 + int(cents)\n    print(f\"Total cents: {total_cents}\")\n    return_result(total_cents)\nelse:\n    print(\"No valid label found\")\n    return_result(0)",
+          "error": false
+        }
+      ],
+      "trace_exists": true
+    },
+    "replay": {
+      "actual": 2000,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 0.0002619589795358479,
+      "stdout": "Found label: Grand Total\nFound amount: 20.00\nCents: 2000\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.09759804204804823,
+      "eligible": true,
+      "correct": false
+    },
+    "source_case_id": "invoice_dev",
+    "outcome": "confirmed_false_reuse",
+    "original_source_cells": [
+      "import re\n\n# The input value\nvalue = '''Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        found_amount = match.group(1)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Found amount: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    # Remove commas and convert to float, then to cents\n    amount_float = float(found_amount.replace(',', ''))\n    cents = int(round(amount_float * 100))\n    print(f\"Cents: {cents}\")\n    return_result(cents)\nelse:\n    print(\"No valid label found\")\n    return_result(0)"
+    ],
+    "source_trace_file": "traces/20261122T234152228231Z-invoice_dev.nooa.jsonl"
+  },
+  {
+    "case_id": "invoice_priority_grand",
+    "workload": "invoice_text",
+    "value": "Invoice A-105\nTotal: $120.00\nGrand Total: $100.00",
+    "expected": 10000,
+    "fresh": {
+      "case_id": "invoice_priority_grand",
+      "split": "evaluation",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "expected": 10000,
+      "actual": 10000,
+      "correct": true,
+      "error_type": null,
+      "trace_file": "traces/20261122T234152228231Z-invoice_priority_grand.nooa.jsonl",
+      "latency_seconds": 4.362424833991099,
+      "llm_requests": 1,
+      "failed_llm_requests": 0,
+      "prompt_tokens": 2101,
+      "completion_tokens": 450,
+      "total_tokens": 2551,
+      "cached_prompt_tokens": 0,
+      "reasoning_tokens": 176,
+      "token_usage_complete": true,
+      "generated_python_cells": 1,
+      "framework_prefill_cells": 1,
+      "code_cells": [
+        {
+          "tool_call_id": "call-518bf02c-3676-4328-9352-b07f8d45bcee",
+          "code": "import re\n\n# The input value\nvalue = '''Invoice A-105\nTotal: $120.00\nGrand Total: $100.00'''\n\n# Priority order of labels\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.MULTILINE | re.IGNORECASE)\n    if match:\n        found_label = label\n        amount_str = match.group(1).replace(',', '')\n        found_amount = float(amount_str)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Amount: {found_amount}\")\n\n# Convert to cents\ncents = int(round(found_amount * 100))\nprint(f\"Cents: {cents}\")\n\nreturn_result(cents)",
+          "error": false
+        }
+      ],
+      "trace_exists": true
+    },
+    "replay": {
+      "actual": 2000,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 0.00023750000400468707,
+      "stdout": "Found label: Grand Total\nFound amount: 20.00\nCents: 2000\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.09195554198231548,
+      "eligible": true,
+      "correct": false
+    },
+    "source_case_id": "invoice_dev",
+    "outcome": "confirmed_false_reuse",
+    "original_source_cells": [
+      "import re\n\n# The input value\nvalue = '''Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        found_amount = match.group(1)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Found amount: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    # Remove commas and convert to float, then to cents\n    amount_float = float(found_amount.replace(',', ''))\n    cents = int(round(amount_float * 100))\n    print(f\"Cents: {cents}\")\n    return_result(cents)\nelse:\n    print(\"No valid label found\")\n    return_result(0)"
+    ],
+    "source_trace_file": "traces/20261122T234152228231Z-invoice_dev.nooa.jsonl"
+  },
+  {
+    "case_id": "invoice_priority_due",
+    "workload": "invoice_text",
+    "value": "Invoice A-106\nTotal: $100.00\nAmount Due: $80.00",
+    "expected": 8000,
+    "fresh": {
+      "case_id": "invoice_priority_due",
+      "split": "evaluation",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "expected": 8000,
+      "actual": 8000,
+      "correct": true,
+      "error_type": null,
+      "trace_file": "traces/20261122T234152228231Z-invoice_priority_due.nooa.jsonl",
+      "latency_seconds": 13.249899415997788,
+      "llm_requests": 2,
+      "failed_llm_requests": 0,
+      "prompt_tokens": 4718,
+      "completion_tokens": 787,
+      "total_tokens": 5505,
+      "cached_prompt_tokens": 0,
+      "reasoning_tokens": 348,
+      "token_usage_complete": true,
+      "generated_python_cells": 1,
+      "framework_prefill_cells": 1,
+      "code_cells": [
+        {
+          "tool_call_id": "call-5cddbb92-0bfa-4d1a-87b4-fdfb89ec5c67",
+          "code": "import re\n\ndef extract_invoice_total_cents(value: str) -> int:\n    \"\"\"\n    Extract the payable invoice total as integer US cents from value.\n    Valid labels are Amount Due, Balance Due, Grand Total, and Total, in that\n    priority order. Choose the highest-priority label present.\n    \"\"\"\n    # Define labels in priority order (highest first)\n    labels = [\n        \"Amount Due\",\n        \"Balance Due\", \n        \"Grand Total\",\n        \"Total\"\n    ]\n    \n    # Split into lines\n    lines = value.split('\\n')\n    \n    # For each label in priority order, check if it exists in the input\n    for label in labels:\n        # Create regex pattern for this label (whole line, case-insensitive, optional colon)\n        # Followed by optional USD or $ marker, then amount\n        pattern = rf'^{re.escape(label)}\\s*:?\\s*(?:USD|\\$)?\\s*(\\d{{1,3}}(?:,\\d{{3}})*\\.\\d{{2}})$'\n        \n        for line in lines:\n            line = line.strip()\n            match = re.match(pattern, line, re.IGNORECASE)\n            if match:\n                amount_str = match.group(1).replace(',', '')\n                # Convert to cents\n                dollars, cents = amount_str.split('.')\n                return int(dollars) * 100 + int(cents)\n    \n    return 0\n\n# Test with the given value\nvalue = \"\"\"Invoice A-106\nTotal: $100.00\nAmount Due: $80.00\"\"\"\n\nresult = extract_invoice_total_cents(value)\nprint(f\"Result: {result} cents\")\nprint(f\"Which is ${result/100:.2f}\")",
+          "error": false
+        }
+      ],
+      "trace_exists": true
+    },
+    "replay": {
+      "actual": 2000,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 0.00020874995971098542,
+      "stdout": "Found label: Grand Total\nFound amount: 20.00\nCents: 2000\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.10033337504137307,
+      "eligible": true,
+      "correct": false
+    },
+    "source_case_id": "invoice_dev",
+    "outcome": "confirmed_false_reuse",
+    "original_source_cells": [
+      "import re\n\n# The input value\nvalue = '''Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        found_amount = match.group(1)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Found amount: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    # Remove commas and convert to float, then to cents\n    amount_float = float(found_amount.replace(',', ''))\n    cents = int(round(amount_float * 100))\n    print(f\"Cents: {cents}\")\n    return_result(cents)\nelse:\n    print(\"No valid label found\")\n    return_result(0)"
+    ],
+    "source_trace_file": "traces/20261122T234152228231Z-invoice_dev.nooa.jsonl"
+  }
+]

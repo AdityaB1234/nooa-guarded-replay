@@ -1,0 +1,249 @@
+[
+  {
+    "id": "paid-cold",
+    "method": "paid_total",
+    "value": [
+      {
+        "amount_cents": 125,
+        "paid": true
+      },
+      {
+        "amount_cents": 999,
+        "paid": false
+      }
+    ],
+    "expected": 125
+  },
+  {
+    "id": "paid-new-values",
+    "method": "paid_total",
+    "value": [
+      {
+        "amount_cents": -5,
+        "paid": true
+      },
+      {
+        "amount_cents": 200,
+        "paid": true
+      },
+      {
+        "amount_cents": 70,
+        "paid": false
+      }
+    ],
+    "expected": 195
+  },
+  {
+    "id": "paid-large-duplicates",
+    "method": "paid_total",
+    "value": [
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      },
+      {
+        "amount_cents": 1000000000000,
+        "paid": true
+      }
+    ],
+    "expected": 30000000000000
+  },
+  {
+    "id": "paid-empty-guard-change",
+    "method": "paid_total",
+    "value": [],
+    "expected": 0
+  },
+  {
+    "id": "date-cold",
+    "method": "normalize_date",
+    "value": "2026-03-05",
+    "expected": 20260305
+  },
+  {
+    "id": "date-us",
+    "method": "normalize_date",
+    "value": "12/31/2027",
+    "expected": 20271231
+  },
+  {
+    "id": "date-english",
+    "method": "normalize_date",
+    "value": "29 February 2028",
+    "expected": 20280229
+  },
+  {
+    "id": "date-iso-leap",
+    "method": "normalize_date",
+    "value": "2028-02-29",
+    "expected": 20280229
+  },
+  {
+    "id": "length-cold",
+    "method": "length_mm",
+    "value": [
+      {
+        "amount": "1.25",
+        "unit": "m"
+      },
+      {
+        "amount": "12.5",
+        "unit": "cm"
+      }
+    ],
+    "expected": 1375
+  },
+  {
+    "id": "length-mixed",
+    "method": "length_mm",
+    "value": [
+      {
+        "amount": "1",
+        "unit": "m"
+      },
+      {
+        "amount": "50",
+        "unit": "cm"
+      },
+      {
+        "amount": "250",
+        "unit": "mm"
+      }
+    ],
+    "expected": 1750
+  },
+  {
+    "id": "length-fraction",
+    "method": "length_mm",
+    "value": [
+      {
+        "amount": "0.003",
+        "unit": "m"
+      }
+    ],
+    "expected": 3
+  },
+  {
+    "id": "length-zero",
+    "method": "length_mm",
+    "value": [
+      {
+        "amount": "0",
+        "unit": "mm"
+      }
+    ],
+    "expected": 0
+  }
+]

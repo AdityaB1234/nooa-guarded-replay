@@ -1,0 +1,6 @@
+scope,calls,model_requests_capture_cost,model_requests_extra_over_plain,model_requests_mean_saving_per_call,model_requests_break_even_calls,total_tokens_capture_cost,total_tokens_extra_over_plain,total_tokens_mean_saving_per_call,total_tokens_break_even_calls,seconds_capture_cost,seconds_extra_over_plain,seconds_mean_saving_per_call,seconds_break_even_calls
+aggregation,12,1,0,0.833,0,2464,-50.583,2084.167,0,12.347,9.668,2.032,4.76
+date_formats,12,1,0,0.333,0,2368,-97.333,855.083,0,7.039,1.863,0.837,2.23
+invoice_text,12,2,0.417,0,,5752,1219.917,35.25,34.61,13.603,1.292,1.436,0.9
+length_units,12,1,0,0.833,0,2666,57.75,2194.833,0.03,13.443,6.876,5.834,1.18
+all,48,5,0.417,0.5,0.83,13250,1129.75,1292.333,0.87,46.432,19.699,2.535,7.77

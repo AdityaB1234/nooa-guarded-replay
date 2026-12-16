@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "study": "valid_format_variations",
+  "cases": [
+    {
+      "id": "invoice_dev",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "split": "development",
+      "value": "Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00",
+      "expected": 2000
+    },
+    {
+      "id": "invoice_grand_other",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "split": "evaluation",
+      "value": "Invoice A-101\nGrand Total: $7.25",
+      "expected": 725
+    },
+    {
+      "id": "invoice_amount_due",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "split": "evaluation",
+      "value": "Invoice A-102\nAmount Due: USD 42.75",
+      "expected": 4275
+    },
+    {
+      "id": "invoice_balance_grouped",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "split": "evaluation",
+      "value": "Invoice A-103\nBalance Due: $1,234.56",
+      "expected": 123456
+    },
+    {
+      "id": "invoice_total_only",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "split": "evaluation",
+      "value": "Invoice A-104\nSubtotal: $90.00\nTax: $10.00\nTotal: $100.00",
+      "expected": 10000
+    },
+    {
+      "id": "invoice_priority_grand",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "split": "evaluation",
+      "value": "Invoice A-105\nTotal: $120.00\nGrand Total: $100.00",
+      "expected": 10000
+    },
+    {
+      "id": "invoice_priority_due",
+      "workload": "invoice_text",
+      "method": "invoice_total_cents",
+      "split": "evaluation",
+      "value": "Invoice A-106\nTotal: $100.00\nAmount Due: $80.00",
+      "expected": 8000
+    },
+    {
+      "id": "date_dev",
+      "workload": "date_formats",
+      "method": "normalize_date",
+      "split": "development",
+      "value": "2026-03-05",
+      "expected": 20260305
+    },
+    {
+      "id": "date_iso_newyear",
+      "workload": "date_formats",
+      "method": "normalize_date",
+      "split": "evaluation",
+      "value": "2027-12-31",
+      "expected": 20271231
+    },
+    {
+      "id": "date_us_march",
+      "workload": "date_formats",
+      "method": "normalize_date",
+      "split": "evaluation",
+      "value": "03/05/2026",
+      "expected": 20260305
+    },
+    {
+      "id": "date_us_december",
+      "workload": "date_formats",
+      "method": "normalize_date",
+      "split": "evaluation",
+      "value": "12/31/2027",
+      "expected": 20271231
+    },
+    {
+      "id": "date_english_march",
+      "workload": "date_formats",
+      "method": "normalize_date",
+      "split": "evaluation",
+      "value": "05 March 2026",
+      "expected": 20260305
+    },
+    {
+      "id": "date_english_december",
+      "workload": "date_formats",
+      "method": "normalize_date",
+      "split": "evaluation",
+      "value": "31 December 2027",
+      "expected": 20271231
+    },
+    {
+      "id": "date_iso_leap",
+      "workload": "date_formats",
+      "method": "normalize_date",
+      "split": "evaluation",
+      "value": "2028-02-29",
+      "expected": 20280229
+    },
+    {
+      "id": "units_dev",
+      "workload": "length_units",
+      "method": "total_length_mm",
+      "split": "development",
+      "value": [
+        {
+          "amount": "1.25",
+          "unit": "m"
+        },
+        {
+          "amount": "0.75",
+          "unit": "m"
+        }
+      ],
+      "expected": 2000
+    },
+    {
+      "id": "units_cm",
+      "workload": "length_units",
+      "method": "total_length_mm",
+      "split": "evaluation",
+      "value": [
+        {
+          "amount": "125",
+          "unit": "cm"
+        }
+      ],
+      "expected": 1250
+    },
+    {
+      "id": "units_mixed",
+      "workload": "length_units",
+      "method": "total_length_mm",
+      "split": "evaluation",
+      "value": [
+        {
+          "amount": "1",
+          "unit": "m"
+        },
+        {
+          "amount": "50",
+          "unit": "cm"
+        },
+        {
+          "amount": "250",
+          "unit": "mm"
+        }
+      ],
+      "expected": 1750
+    },
+    {
+      "id": "units_small_m",
+      "workload": "length_units",
+      "method": "total_length_mm",
+      "split": "evaluation",
+      "value": [
+        {
+          "amount": "0.003",
+          "unit": "m"
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "id": "units_decimal_cm",
+      "workload": "length_units",
+      "method": "total_length_mm",
+      "split": "evaluation",
+      "value": [
+        {
+          "amount": "12.5",
+          "unit": "cm"
+        }
+      ],
+      "expected": 125
+    },
+    {
+      "id": "units_zero",
+      "workload": "length_units",
+      "method": "total_length_mm",
+      "split": "evaluation",
+      "value": [
+        {
+          "amount": "0",
+          "unit": "m"
+        },
+        {
+          "amount": "0",
+          "unit": "cm"
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "id": "units_large_m",
+      "workload": "length_units",
+      "method": "total_length_mm",
+      "split": "evaluation",
+      "value": [
+        {
+          "amount": "3456.789",
+          "unit": "m"
+        }
+      ],
+      "expected": 3456789
+    }
+  ],
+  "design": "One fixed development source and six valid evaluation inputs per workload; no code is hand-written for replay."
+}

@@ -1,0 +1,29 @@
+NOOA Guarded Replay: naive replay comparison
+Recorded baseline: /Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/baseline/20261122T231902337184Z
+Program source: dev_mixed (development split, repeat 1)
+Evaluation cases: 16
+Plain NOOA correct: 16/16
+Replay correct: 16/16
+Replay exceptions/type errors: 0
+False reuses: 0
+Plain NOOA model requests on these cases: 16
+New model requests for extraction, development validation, and evaluation: 0
+Plain NOOA reported tokens on these cases: 31232
+Replay tokens: 0
+Plain NOOA median method latency: 2.095857 s
+Replay median end-to-end latency: 0.046912 s
+Observed median latency ratio: 44.68x
+Extraction + development validation: 0.060156 s
+Historical source-call cost: 1 request(s), 1771 tokens
+
+The program was selected by its fixed development case ID, not by evaluation accuracy.
+Each replay receives fresh inputs and a fresh spawned process; reference answers stay in the parent harness.
+Replay timing includes worker startup, input transfer, compilation, execution, type checking, and cleanup.
+Extraction and source validation are reported separately; the historical source model call was already paid.
+This is a standalone prototype compared with previously recorded NOOA calls, not a NOOA strategy plugin.
+The observed latency ratio is one small run, not a general or statistically established speedup.
+Only one successful cell in a restricted Python subset is supported. Unsupported programs are rejected.
+There are no per-input reuse guards, taint analysis, semantic checks, or model fallback.
+One synthetic workload with a fixed schema cannot establish general replay reliability.
+False reuse counts type-valid wrong returns where recorded NOOA was correct; exceptions are reported separately.
+Dollar costs are unspecified because provider prices are not configured.

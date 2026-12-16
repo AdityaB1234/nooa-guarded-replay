@@ -1,0 +1,16 @@
+scope,metric,cases,mean_saving_per_call,ci_low,ci_high
+all,model_requests,48,0.5,0.354,0.646
+all,total_tokens,48,1292.333,899.57,1694.082
+all,seconds,48,2.535,1.397,3.616
+aggregation,model_requests,12,0.833,0.583,1.0
+aggregation,total_tokens,12,2084.167,1459.831,2530.921
+aggregation,seconds,12,2.032,1.121,2.788
+date_formats,model_requests,12,0.333,0.083,0.583
+date_formats,total_tokens,12,855.083,241.496,1484.252
+date_formats,seconds,12,0.837,-2.505,3.485
+invoice_text,model_requests,12,0,-0.417,0.417
+invoice_text,total_tokens,12,35.25,-1237.925,1332.223
+invoice_text,seconds,12,1.436,-1.031,4.104
+length_units,model_requests,12,0.833,0.583,1.0
+length_units,total_tokens,12,2194.833,1544.5,2641.75
+length_units,seconds,12,5.834,4.245,7.536

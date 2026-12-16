@@ -1,0 +1,8 @@
+family,route,cases,correct
+aggregation,fallback:cache_miss,2,2
+aggregation,warm_hit,10,10
+date_formats,fallback:replay_rejected,8,8
+date_formats,warm_hit,4,4
+invoice_text,fallback:cache_miss,12,12
+length_units,fallback:cache_miss,2,2
+length_units,warm_hit,10,10

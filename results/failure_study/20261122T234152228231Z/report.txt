@@ -1,0 +1,55 @@
+NOOA Guarded Replay: valid-format failure study
+Study run: /Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/failure_study/20261122T234152228231Z
+Evaluation cases: 18
+Fresh NOOA correct: 18/18
+Replay correct: 12/18 eligible cases
+Confirmed type-valid wrong returns: 6
+Confirmed replay exceptions: 0
+Confirmed replay type failures: 0
+Unsupported-source cases (not reuse failures): 0
+Model requests: 23 (replay: 0)
+Reported tokens: 55528
+
+Per-workload results:
+  date_formats: fresh 6/6; replay 6/6; false reuse 0; exceptions 0; type errors 0; unsupported 0
+  invoice_text: fresh 6/6; replay 0/6; false reuse 6; exceptions 0; type errors 0; unsupported 0
+  length_units: fresh 6/6; replay 6/6; false reuse 0; exceptions 0; type errors 0; unsupported 0
+
+Confirmed natural counterexamples:
+  invoice_grand_other: confirmed_false_reuse
+    Input: "Invoice A-101\nGrand Total: $7.25"
+    Expected / fresh NOOA: 725 / 725
+    Replay: 2000 (None)
+  invoice_amount_due: confirmed_false_reuse
+    Input: "Invoice A-102\nAmount Due: USD 42.75"
+    Expected / fresh NOOA: 4275 / 4275
+    Replay: 2000 (None)
+  invoice_balance_grouped: confirmed_false_reuse
+    Input: "Invoice A-103\nBalance Due: $1,234.56"
+    Expected / fresh NOOA: 123456 / 123456
+    Replay: 2000 (None)
+  invoice_total_only: confirmed_false_reuse
+    Input: "Invoice A-104\nSubtotal: $90.00\nTax: $10.00\nTotal: $100.00"
+    Expected / fresh NOOA: 10000 / 10000
+    Replay: 2000 (None)
+  invoice_priority_grand: confirmed_false_reuse
+    Input: "Invoice A-105\nTotal: $120.00\nGrand Total: $100.00"
+    Expected / fresh NOOA: 10000 / 10000
+    Replay: 2000 (None)
+  invoice_priority_due: confirmed_false_reuse
+    Input: "Invoice A-106\nTotal: $100.00\nAmount Due: $80.00"
+    Expected / fresh NOOA: 8000 / 8000
+    Replay: 2000 (None)
+
+Protocol and interpretation:
+All variations are explicitly valid under the unchanged task contracts.
+One fixed source example per task was captured and frozen before any evaluation calls.
+Cached code is taken verbatim from successful model traces; no cached algorithm is hand-written or patched.
+Outer return_result statements, including conditional branches, are converted to normal Python returns.
+Development-only extractor changes, if any, are recorded in metadata; original source code remains unchanged.
+The richer computational executor supports local code and re/datetime/decimal/math imports.
+Unsupported traces and failed source validation are availability limitations, not semantic reuse failures.
+A confirmed false reuse is an integer wrong answer where fresh NOOA is right. Exceptions/type errors are separate.
+Reference answers stay in the harness; fresh agents and fresh replay workers receive only task inputs.
+This small, deliberately varied synthetic stress suite is not an estimate of production failure rates.
+No guards or fallback are implemented in this study. Prices are unspecified; model tokens are recorded.

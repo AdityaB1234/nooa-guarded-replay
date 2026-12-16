@@ -1,0 +1,11 @@
+scope,arm,cases,correct,errors,warm_hits,model_requests,total_tokens,median_seconds,p95_seconds,total_seconds
+all,plain,48,48,0,0,55,145443,5.315,14.124,320.8
+all,guarded,48,48,0,24,31,83411,1.116,14.072,199.1
+aggregation,plain,12,12,0,0,12,30175,2.598,3.533,32.1
+aggregation,guarded,12,12,0,10,2,5165,0.075,3.475,7.8
+date_formats,plain,12,12,0,0,12,29584,4.944,7.904,62.1
+date_formats,guarded,12,12,0,4,8,19323,3.937,12.404,52.1
+invoice_text,plain,12,12,0,0,19,54385,11.584,17.274,147.7
+invoice_text,guarded,12,12,0,0,19,53962,11.213,15.13,130.5
+length_units,plain,12,12,0,0,12,31299,6.242,10.862,78.8
+length_units,guarded,12,12,0,10,2,4961,0.082,3.841,8.8

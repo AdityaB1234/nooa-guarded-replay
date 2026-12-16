@@ -1,0 +1,804 @@
+[
+  {
+    "cells": [
+      "# Compute paid_total\ntotal = sum(record['amount_cents'] for record in value if record.get('paid') is True)\nprint(f\"Total: {total}\")\nreturn_result(total)"
+    ],
+    "eligible": true,
+    "family": "aggregation",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "paid": "bool"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 4
+        }
+      ],
+      "source_sha256": "7c4c3b3cd194c8024b78c9b5384981bb9dc2902a90100c416d5cf9cf3300b2aa"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "7c4c3b3cd194c8024b78c9b5384981bb9dc2902a90100c416d5cf9cf3300b2aa"
+    },
+    "repeat": 1,
+    "source_actual": 1510,
+    "source_case_id": "aggregation-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-1-aggregation.nooa.jsonl",
+    "source_trace_sha256": "30b95d34cd7bd4a11c49a76025616c2fe17f1084d1c871bcc73daf8f4b6ae9f0",
+    "v2_available": true,
+    "validation": {
+      "actual": 1510,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.3828338750172406,
+      "stderr": "",
+      "stdout": "Total: 1510\n"
+    }
+  },
+  {
+    "cells": [
+      "import re\n\ndef extract_invoice_total_cents(value: str) -> int:\n    \"\"\"\n    Extract the payable invoice total as integer US cents from value.\n    Valid labels in priority order: Amount Due, Balance Due, Grand Total, Total.\n    \"\"\"\n    # Priority order of labels\n    labels = [\n        \"Amount Due\",\n        \"Balance Due\", \n        \"Grand Total\",\n        \"Total\"\n    ]\n    \n    # Split into lines and process each line\n    lines = value.split('\\n')\n    \n    for label in labels:\n        # Create regex pattern for this label\n        # Match whole line case-insensitively, optional colon, optional USD/$ marker, then amount\n        pattern = rf'^\\s*{re.escape(label)}\\s*:?\\s*(?:USD\\s*)?(?:\\$\\s*)?(\\d{{1,3}}(?:,\\d{{3}})*\\.\\d{{2}})\\s*$'\n        \n        for line in lines:\n            match = re.match(pattern, line, re.IGNORECASE)\n            if match:\n                amount_str = match.group(1).replace(',', '')\n                # Convert to cents\n                dollars, cents = amount_str.split('.')\n                return int(dollars) * 100 + int(cents)\n    \n    return 0\n\n# Test with the given value\nvalue = '''Invoice DEV-583\nSubtotal: $23.00\nTax: $1.87\nGrand Total: $24.87'''\n\nresult = extract_invoice_total_cents(value)\nprint(f\"Result: {result} cents\")\nprint(f\"Which is ${result/100:.2f}\")"
+    ],
+    "eligible": false,
+    "family": "invoice_text",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Need return_result(expression) statements in captured Python"
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "eb403405a28cdf4651711d764635bf484d58771c99ae872a26e0384ddab2f048"
+    },
+    "narrow_admission": {
+      "admitted": false,
+      "argument": "value",
+      "findings": [
+        {
+          "argument": "value",
+          "kind": "literal_argument_overwrite",
+          "line": 35,
+          "statement": "value = '''Invoice DEV-583\nSubtotal: $23.00\nTax: $1.87\nGrand Total: $24.87'''"
+        }
+      ],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "eb403405a28cdf4651711d764635bf484d58771c99ae872a26e0384ddab2f048"
+    },
+    "repeat": 1,
+    "source_actual": 2487,
+    "source_case_id": "invoice_text-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-1-invoice_text.nooa.jsonl",
+    "source_trace_sha256": "75f1f7edb013fc01072cea46c8778aae7f979c80f3e8d8241c4444ca1c78455b",
+    "v2_available": false,
+    "validation": {
+      "actual": null,
+      "error_message": "Need return_result(expression) statements in captured Python",
+      "error_type": "IneligibleTrace",
+      "ok": false,
+      "seconds": 1.580824250006117,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  {
+    "cells": [
+      "from datetime import datetime\n\n# Parse the ISO format date\ndate_str = value\ndt = datetime.strptime(date_str, \"%Y-%m-%d\")\nresult = dt.year * 10000 + dt.month * 100 + dt.day\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "family": "date_formats",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "ea647db8da73a0784939fa207dc21359fb583545f4931052368915b5e05ff6d9"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "ea647db8da73a0784939fa207dc21359fb583545f4931052368915b5e05ff6d9"
+    },
+    "repeat": 1,
+    "source_actual": 20310719,
+    "source_case_id": "date_formats-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-1-date_formats.nooa.jsonl",
+    "source_trace_sha256": "00fed5ee097458ddb7a2f9ec4485661caa4680808e079aa89d5df60bc456f138",
+    "v2_available": true,
+    "validation": {
+      "actual": 20310719,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.3915641670464538,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  {
+    "cells": [
+      "total_mm = 0\nfor record in value:\n    amount = float(record['amount'])\n    unit = record['unit']\n    if unit == 'mm':\n        factor = 1\n    elif unit == 'cm':\n        factor = 10\n    elif unit == 'm':\n        factor = 1000\n    else:\n        raise ValueError(f\"Unknown unit: {unit}\")\n    total_mm += int(amount * factor)\n\nprint(f\"Total: {total_mm} mm\")\nreturn_result(total_mm)"
+    ],
+    "eligible": true,
+    "family": "length_units",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount": "str",
+                  "unit": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 16
+        }
+      ],
+      "source_sha256": "afbe74297233d7f68e43737c3c9514fbe70a6eb45310debdef60b8df578f5e19"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "afbe74297233d7f68e43737c3c9514fbe70a6eb45310debdef60b8df578f5e19"
+    },
+    "repeat": 1,
+    "source_actual": 2000,
+    "source_case_id": "length_units-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-1-length_units.nooa.jsonl",
+    "source_trace_sha256": "9cebb7af373b95682a4f94cf9c03ae6dce3efa64dcc1f80df3ca4ea0ac9da692",
+    "v2_available": true,
+    "validation": {
+      "actual": 2000,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.3886419999762438,
+      "stderr": "",
+      "stdout": "Total: 2000 mm\n"
+    }
+  },
+  {
+    "cells": [
+      "# Compute paid_total\ntotal = sum(record['amount_cents'] for record in value if record.get('paid', False))\nprint(f\"Total: {total}\")\nreturn_result(total)"
+    ],
+    "eligible": true,
+    "family": "aggregation",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "paid": "bool"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 4
+        }
+      ],
+      "source_sha256": "bf1a112f11d34459a7b9051a5111df949dbf1b5344bbdf12c57722385b367e1c"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "bf1a112f11d34459a7b9051a5111df949dbf1b5344bbdf12c57722385b367e1c"
+    },
+    "repeat": 2,
+    "source_actual": 1510,
+    "source_case_id": "aggregation-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-2-aggregation.nooa.jsonl",
+    "source_trace_sha256": "7d7b28ba843a63eb5936ce5c764c3c2de91cb2833553a797914218d6d2ac44a4",
+    "v2_available": true,
+    "validation": {
+      "actual": 1510,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.4052363749942742,
+      "stderr": "",
+      "stdout": "Total: 1510\n"
+    }
+  },
+  {
+    "cells": [
+      "import re\n\n# The input value\nvalue = '''Invoice DEV-583\nSubtotal: $23.00\nTax: $1.87\nGrand Total: $24.87'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfor label in labels:\n    # Match whole line case-insensitively, with optional colon, optional USD/$ marker, then amount\n    pattern = rf'^\\s*{re.escape(label)}\\s*:?\\s*(?:USD\\s*)?(?:\\$\\s*)?(\\d{{1,3}}(?:,\\d{{3}})*\\.\\d{{2}})\\s*$'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        amount_str = match.group(1).replace(',', '')\n        dollars, cents = amount_str.split('.')\n        total_cents = int(dollars) * 100 + int(cents)\n        print(f\"Found label: {label}\")\n        print(f\"Amount: ${amount_str}\")\n        print(f\"Total cents: {total_cents}\")\n        return_result(total_cents)\n        break\n\n# If no label found\nreturn_result(0)"
+    ],
+    "eligible": true,
+    "family": "invoice_text",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "missing_input_lineage",
+          "line": 24,
+          "missing": [
+            "value"
+          ]
+        },
+        {
+          "kind": "missing_input_lineage",
+          "line": 24,
+          "missing": [
+            "value"
+          ]
+        },
+        {
+          "kind": "missing_input_lineage",
+          "line": 28,
+          "missing": [
+            "value"
+          ]
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": false,
+          "depends_on": [],
+          "line": 24
+        },
+        {
+          "borrows_input": false,
+          "depends_on": [],
+          "line": 24
+        },
+        {
+          "borrows_input": false,
+          "depends_on": [],
+          "line": 28
+        }
+      ],
+      "source_sha256": "c8d4c0452ed872863a24fed1debee2af12bbd8fa5773285d303d2d4e27580a6b"
+    },
+    "narrow_admission": {
+      "admitted": false,
+      "argument": "value",
+      "findings": [
+        {
+          "argument": "value",
+          "kind": "literal_argument_overwrite",
+          "line": 4,
+          "statement": "value = '''Invoice DEV-583\nSubtotal: $23.00\nTax: $1.87\nGrand Total: $24.87'''"
+        }
+      ],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "c8d4c0452ed872863a24fed1debee2af12bbd8fa5773285d303d2d4e27580a6b"
+    },
+    "repeat": 2,
+    "source_actual": 2487,
+    "source_case_id": "invoice_text-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-2-invoice_text.nooa.jsonl",
+    "source_trace_sha256": "0427cad851462034b61619e97b1601670d6ac959c9768cba51dee7262442319d",
+    "v2_available": false,
+    "validation": {
+      "actual": 2487,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.448208749992773,
+      "stderr": "",
+      "stdout": "Found label: Grand Total\nAmount: $24.87\nTotal cents: 2487\n"
+    }
+  },
+  {
+    "cells": [
+      "from datetime import datetime\n\ndef normalize_date(value: str) -> int:\n    \"\"\"Normalize date string to YYYYMMDD integer.\"\"\"\n    # Try ISO format YYYY-MM-DD\n    try:\n        dt = datetime.strptime(value.strip(), \"%Y-%m-%d\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    # Try US format MM/DD/YYYY\n    try:\n        dt = datetime.strptime(value.strip(), \"%m/%d/%Y\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    # Try DD Month YYYY format (e.g., \"19 July 2031\")\n    try:\n        dt = datetime.strptime(value.strip(), \"%d %B %Y\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    raise ValueError(f\"Unrecognized date format: {value}\")\n\nresult = normalize_date(value)\nprint(f\"Result: {result}\")\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "family": "date_formats",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 30
+        }
+      ],
+      "source_sha256": "826b35f03ca09ff1b3c148fb6c4ee48f818b074e3fe97f478d55b08ec97943b6"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "826b35f03ca09ff1b3c148fb6c4ee48f818b074e3fe97f478d55b08ec97943b6"
+    },
+    "repeat": 2,
+    "source_actual": 20310719,
+    "source_case_id": "date_formats-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-2-date_formats.nooa.jsonl",
+    "source_trace_sha256": "2203f544bc3dd4be642c84ed2979d834e987000b1bec3e9ae717d95687307100",
+    "v2_available": true,
+    "validation": {
+      "actual": 20310719,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.4177766669890843,
+      "stderr": "",
+      "stdout": "Result: 20310719\n"
+    }
+  },
+  {
+    "cells": [
+      "# Compute total length in millimeters\nunit_factors = {'mm': 1, 'cm': 10, 'm': 1000}\n\ntotal_mm = 0\nfor record in value:\n    amount = float(record['amount'])\n    unit = record['unit']\n    total_mm += int(amount * unit_factors[unit])\n\nprint(f\"Total: {total_mm} mm\")\nreturn_result(total_mm)"
+    ],
+    "eligible": true,
+    "family": "length_units",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount": "str",
+                  "unit": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 11
+        }
+      ],
+      "source_sha256": "1c8a510caeafd685bb1dc8282a52b0f8a8d0ce7efe8cdbb627b3b3af24f4c769"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "1c8a510caeafd685bb1dc8282a52b0f8a8d0ce7efe8cdbb627b3b3af24f4c769"
+    },
+    "repeat": 2,
+    "source_actual": 2000,
+    "source_case_id": "length_units-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-2-length_units.nooa.jsonl",
+    "source_trace_sha256": "51d7eb66408d5ca423add06fcc2ec5f97d54c880e81f1b5ca719b986449aa6e8",
+    "v2_available": true,
+    "validation": {
+      "actual": 2000,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.3753523749765009,
+      "stderr": "",
+      "stdout": "Total: 2000 mm\n"
+    }
+  },
+  {
+    "cells": [
+      "# Compute paid_total\ntotal = sum(record['amount_cents'] for record in value if record['paid'])\nprint(f\"Total: {total}\")\nreturn_result(total)"
+    ],
+    "eligible": true,
+    "family": "aggregation",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "paid": "bool"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 4
+        }
+      ],
+      "source_sha256": "b2dde4b7d3d12fbf4e414faf9a07ab4fef065831d76915e21ae69a0c5494a2ab"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "b2dde4b7d3d12fbf4e414faf9a07ab4fef065831d76915e21ae69a0c5494a2ab"
+    },
+    "repeat": 3,
+    "source_actual": 1510,
+    "source_case_id": "aggregation-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-3-aggregation.nooa.jsonl",
+    "source_trace_sha256": "cc82c67aa48c8367c97fb898a789a8620da4cc63755ad8ea7cc047f7a323f72b",
+    "v2_available": true,
+    "validation": {
+      "actual": 1510,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.48088095796993,
+      "stderr": "",
+      "stdout": "Total: 1510\n"
+    }
+  },
+  {
+    "cells": [
+      "import re\n\ndef extract_invoice_total_cents(value: str) -> int:\n    \"\"\"\n    Extract the payable invoice total as integer US cents from value.\n    Valid labels in priority order: Amount Due, Balance Due, Grand Total, Total.\n    \"\"\"\n    # Priority order of labels\n    labels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n    \n    # Split into lines\n    lines = value.split('\\n')\n    \n    # For each label in priority order, check if it exists as a whole line (case-insensitive)\n    for label in labels:\n        # Create regex pattern for this label\n        # Label may have a colon, optional whitespace, optional USD/$ marker, then amount\n        pattern = rf'^\\s*{re.escape(label)}\\s*:?\\s*(?:USD\\s*)?(?:\\$\\s*)?(\\d{{1,3}}(?:,\\d{{3}})*\\.\\d{{2}})\\s*$'\n        \n        for line in lines:\n            match = re.match(pattern, line, re.IGNORECASE)\n            if match:\n                amount_str = match.group(1).replace(',', '')\n                # Convert to cents\n                dollars, cents = amount_str.split('.')\n                return int(dollars) * 100 + int(cents)\n    \n    return 0\n\n# Test with the given value\nresult = extract_invoice_total_cents(value)\nprint(f\"Result: {result} cents\")\nprint(f\"Which is ${result/100:.2f}\")"
+    ],
+    "eligible": false,
+    "family": "invoice_text",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Need return_result(expression) statements in captured Python"
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "e687da65a190a0e828e95f49f16e3d3413ab7e455b258465a0d024be6ac6de73"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "e687da65a190a0e828e95f49f16e3d3413ab7e455b258465a0d024be6ac6de73"
+    },
+    "repeat": 3,
+    "source_actual": 2487,
+    "source_case_id": "invoice_text-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-3-invoice_text.nooa.jsonl",
+    "source_trace_sha256": "bb21e64bafb37791e6961f5ad27184fe4c38f124939ccfa7b9abe3895e29b83a",
+    "v2_available": false,
+    "validation": {
+      "actual": null,
+      "error_message": "Need return_result(expression) statements in captured Python",
+      "error_type": "IneligibleTrace",
+      "ok": false,
+      "seconds": 1.3669588750344701,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  {
+    "cells": [
+      "from datetime import datetime\n\ndef normalize_date(value: str) -> int:\n    \"\"\"Normalize date string to integer YYYYMMDD.\"\"\"\n    # Try ISO format YYYY-MM-DD\n    try:\n        dt = datetime.strptime(value.strip(), \"%Y-%m-%d\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    # Try US format MM/DD/YYYY\n    try:\n        dt = datetime.strptime(value.strip(), \"%m/%d/%Y\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    # Try DD Month YYYY format (e.g., \"19 July 2031\")\n    try:\n        dt = datetime.strptime(value.strip(), \"%d %B %Y\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    raise ValueError(f\"Unrecognized date format: {value}\")\n\nresult = normalize_date(value)\nprint(f\"Result: {result}\")\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "family": "date_formats",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 30
+        }
+      ],
+      "source_sha256": "5bbaf19a6ce49f8a018ea889829a0ae16c3bcdd1a30f7f34f008fa840de0d12e"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "5bbaf19a6ce49f8a018ea889829a0ae16c3bcdd1a30f7f34f008fa840de0d12e"
+    },
+    "repeat": 3,
+    "source_actual": 20310719,
+    "source_case_id": "date_formats-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-3-date_formats.nooa.jsonl",
+    "source_trace_sha256": "a9b9de0b17cd9a2954d13167da33a46fe0948c49977cfd326d55016577e287f7",
+    "v2_available": true,
+    "validation": {
+      "actual": 20310719,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.3901122499955818,
+      "stderr": "",
+      "stdout": "Result: 20310719\n"
+    }
+  },
+  {
+    "cells": [
+      "# Compute total length in millimeters\ntotal_mm = 0\nfor record in value:\n    amount = float(record['amount'])\n    unit = record['unit']\n    if unit == 'mm':\n        factor = 1\n    elif unit == 'cm':\n        factor = 10\n    elif unit == 'm':\n        factor = 1000\n    else:\n        continue  # ignore unknown units\n    total_mm += int(amount * factor)\n\nprint(f\"Total: {total_mm} mm\")\nreturn_result(total_mm)"
+    ],
+    "eligible": true,
+    "family": "length_units",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount": "str",
+                  "unit": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 17
+        }
+      ],
+      "source_sha256": "35718d79616c691aa6ca707e8c4a0d9ac14f69e0f3c278c22222cbb7472486de"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "35718d79616c691aa6ca707e8c4a0d9ac14f69e0f3c278c22222cbb7472486de"
+    },
+    "repeat": 3,
+    "source_actual": 2000,
+    "source_case_id": "length_units-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261123T032845950015Z-3-length_units.nooa.jsonl",
+    "source_trace_sha256": "9b9aed3806144eff78e4516bb6fb338b901286867e305fc2ec16611564dfacaa",
+    "v2_available": true,
+    "validation": {
+      "actual": 2000,
+      "error_type": null,
+      "ok": true,
+      "seconds": 1.3962770840153098,
+      "stderr": "",
+      "stdout": "Total: 2000 mm\n"
+    }
+  }
+]

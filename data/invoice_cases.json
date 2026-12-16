@@ -1,0 +1,2302 @@
+{
+  "schema_version": 1,
+  "workload": "paid_invoice_total",
+  "seed": 583,
+  "cases": [
+    {
+      "id": "dev_mixed",
+      "category": "mixed",
+      "split": "development",
+      "invoices": [
+        {
+          "amount_cents": 1300,
+          "paid": true
+        },
+        {
+          "amount_cents": 500,
+          "paid": false
+        },
+        {
+          "amount_cents": 700,
+          "paid": true
+        }
+      ],
+      "expected": 2000
+    },
+    {
+      "id": "dev_all_paid",
+      "category": "all_paid",
+      "split": "development",
+      "invoices": [
+        {
+          "amount_cents": 1,
+          "paid": true
+        },
+        {
+          "amount_cents": 29,
+          "paid": true
+        },
+        {
+          "amount_cents": 100,
+          "paid": true
+        },
+        {
+          "amount_cents": 3050,
+          "paid": true
+        }
+      ],
+      "expected": 3180
+    },
+    {
+      "id": "dev_all_unpaid",
+      "category": "all_unpaid",
+      "split": "development",
+      "invoices": [
+        {
+          "amount_cents": 50,
+          "paid": false
+        },
+        {
+          "amount_cents": 100,
+          "paid": false
+        },
+        {
+          "amount_cents": 150,
+          "paid": false
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "id": "dev_empty",
+      "category": "empty",
+      "split": "development",
+      "invoices": [],
+      "expected": 0
+    },
+    {
+      "id": "single_paid",
+      "category": "single",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 731,
+          "paid": true
+        }
+      ],
+      "expected": 731
+    },
+    {
+      "id": "single_unpaid",
+      "category": "single",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 9999,
+          "paid": false
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "id": "zero_paid",
+      "category": "zero",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 0,
+          "paid": true
+        },
+        {
+          "amount_cents": 0,
+          "paid": true
+        },
+        {
+          "amount_cents": 0,
+          "paid": true
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "id": "zero_mixed",
+      "category": "zero",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 0,
+          "paid": true
+        },
+        {
+          "amount_cents": 99999,
+          "paid": false
+        },
+        {
+          "amount_cents": 0,
+          "paid": true
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "id": "duplicates",
+      "category": "duplicates",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 125,
+          "paid": true
+        },
+        {
+          "amount_cents": 125,
+          "paid": true
+        },
+        {
+          "amount_cents": 125,
+          "paid": false
+        },
+        {
+          "amount_cents": 125,
+          "paid": true
+        }
+      ],
+      "expected": 375
+    },
+    {
+      "id": "large_amounts",
+      "category": "large_amounts",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 1000000000000,
+          "paid": true
+        },
+        {
+          "amount_cents": 1000000000007,
+          "paid": true
+        },
+        {
+          "amount_cents": 1000000000000000,
+          "paid": false
+        }
+      ],
+      "expected": 2000000000007
+    },
+    {
+      "id": "ordered",
+      "category": "ordering",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 110,
+          "paid": true
+        },
+        {
+          "amount_cents": 220,
+          "paid": false
+        },
+        {
+          "amount_cents": 330,
+          "paid": true
+        },
+        {
+          "amount_cents": 440,
+          "paid": false
+        },
+        {
+          "amount_cents": 550,
+          "paid": true
+        }
+      ],
+      "expected": 990
+    },
+    {
+      "id": "reversed",
+      "category": "ordering",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 550,
+          "paid": true
+        },
+        {
+          "amount_cents": 440,
+          "paid": false
+        },
+        {
+          "amount_cents": 330,
+          "paid": true
+        },
+        {
+          "amount_cents": 220,
+          "paid": false
+        },
+        {
+          "amount_cents": 110,
+          "paid": true
+        }
+      ],
+      "expected": 990
+    },
+    {
+      "id": "extra_unpaid",
+      "category": "unpaid_extension",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 110,
+          "paid": true
+        },
+        {
+          "amount_cents": 220,
+          "paid": false
+        },
+        {
+          "amount_cents": 330,
+          "paid": true
+        },
+        {
+          "amount_cents": 440,
+          "paid": false
+        },
+        {
+          "amount_cents": 550,
+          "paid": true
+        },
+        {
+          "amount_cents": 999999,
+          "paid": false
+        },
+        {
+          "amount_cents": 888888,
+          "paid": false
+        }
+      ],
+      "expected": 990
+    },
+    {
+      "id": "all_paid_50",
+      "category": "all_paid",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 1,
+          "paid": true
+        },
+        {
+          "amount_cents": 2,
+          "paid": true
+        },
+        {
+          "amount_cents": 3,
+          "paid": true
+        },
+        {
+          "amount_cents": 4,
+          "paid": true
+        },
+        {
+          "amount_cents": 5,
+          "paid": true
+        },
+        {
+          "amount_cents": 6,
+          "paid": true
+        },
+        {
+          "amount_cents": 7,
+          "paid": true
+        },
+        {
+          "amount_cents": 8,
+          "paid": true
+        },
+        {
+          "amount_cents": 9,
+          "paid": true
+        },
+        {
+          "amount_cents": 10,
+          "paid": true
+        },
+        {
+          "amount_cents": 11,
+          "paid": true
+        },
+        {
+          "amount_cents": 12,
+          "paid": true
+        },
+        {
+          "amount_cents": 13,
+          "paid": true
+        },
+        {
+          "amount_cents": 14,
+          "paid": true
+        },
+        {
+          "amount_cents": 15,
+          "paid": true
+        },
+        {
+          "amount_cents": 16,
+          "paid": true
+        },
+        {
+          "amount_cents": 17,
+          "paid": true
+        },
+        {
+          "amount_cents": 18,
+          "paid": true
+        },
+        {
+          "amount_cents": 19,
+          "paid": true
+        },
+        {
+          "amount_cents": 20,
+          "paid": true
+        },
+        {
+          "amount_cents": 21,
+          "paid": true
+        },
+        {
+          "amount_cents": 22,
+          "paid": true
+        },
+        {
+          "amount_cents": 23,
+          "paid": true
+        },
+        {
+          "amount_cents": 24,
+          "paid": true
+        },
+        {
+          "amount_cents": 25,
+          "paid": true
+        },
+        {
+          "amount_cents": 26,
+          "paid": true
+        },
+        {
+          "amount_cents": 27,
+          "paid": true
+        },
+        {
+          "amount_cents": 28,
+          "paid": true
+        },
+        {
+          "amount_cents": 29,
+          "paid": true
+        },
+        {
+          "amount_cents": 30,
+          "paid": true
+        },
+        {
+          "amount_cents": 31,
+          "paid": true
+        },
+        {
+          "amount_cents": 32,
+          "paid": true
+        },
+        {
+          "amount_cents": 33,
+          "paid": true
+        },
+        {
+          "amount_cents": 34,
+          "paid": true
+        },
+        {
+          "amount_cents": 35,
+          "paid": true
+        },
+        {
+          "amount_cents": 36,
+          "paid": true
+        },
+        {
+          "amount_cents": 37,
+          "paid": true
+        },
+        {
+          "amount_cents": 38,
+          "paid": true
+        },
+        {
+          "amount_cents": 39,
+          "paid": true
+        },
+        {
+          "amount_cents": 40,
+          "paid": true
+        },
+        {
+          "amount_cents": 41,
+          "paid": true
+        },
+        {
+          "amount_cents": 42,
+          "paid": true
+        },
+        {
+          "amount_cents": 43,
+          "paid": true
+        },
+        {
+          "amount_cents": 44,
+          "paid": true
+        },
+        {
+          "amount_cents": 45,
+          "paid": true
+        },
+        {
+          "amount_cents": 46,
+          "paid": true
+        },
+        {
+          "amount_cents": 47,
+          "paid": true
+        },
+        {
+          "amount_cents": 48,
+          "paid": true
+        },
+        {
+          "amount_cents": 49,
+          "paid": true
+        },
+        {
+          "amount_cents": 50,
+          "paid": true
+        }
+      ],
+      "expected": 1275
+    },
+    {
+      "id": "all_unpaid_50",
+      "category": "all_unpaid",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 1,
+          "paid": false
+        },
+        {
+          "amount_cents": 2,
+          "paid": false
+        },
+        {
+          "amount_cents": 3,
+          "paid": false
+        },
+        {
+          "amount_cents": 4,
+          "paid": false
+        },
+        {
+          "amount_cents": 5,
+          "paid": false
+        },
+        {
+          "amount_cents": 6,
+          "paid": false
+        },
+        {
+          "amount_cents": 7,
+          "paid": false
+        },
+        {
+          "amount_cents": 8,
+          "paid": false
+        },
+        {
+          "amount_cents": 9,
+          "paid": false
+        },
+        {
+          "amount_cents": 10,
+          "paid": false
+        },
+        {
+          "amount_cents": 11,
+          "paid": false
+        },
+        {
+          "amount_cents": 12,
+          "paid": false
+        },
+        {
+          "amount_cents": 13,
+          "paid": false
+        },
+        {
+          "amount_cents": 14,
+          "paid": false
+        },
+        {
+          "amount_cents": 15,
+          "paid": false
+        },
+        {
+          "amount_cents": 16,
+          "paid": false
+        },
+        {
+          "amount_cents": 17,
+          "paid": false
+        },
+        {
+          "amount_cents": 18,
+          "paid": false
+        },
+        {
+          "amount_cents": 19,
+          "paid": false
+        },
+        {
+          "amount_cents": 20,
+          "paid": false
+        },
+        {
+          "amount_cents": 21,
+          "paid": false
+        },
+        {
+          "amount_cents": 22,
+          "paid": false
+        },
+        {
+          "amount_cents": 23,
+          "paid": false
+        },
+        {
+          "amount_cents": 24,
+          "paid": false
+        },
+        {
+          "amount_cents": 25,
+          "paid": false
+        },
+        {
+          "amount_cents": 26,
+          "paid": false
+        },
+        {
+          "amount_cents": 27,
+          "paid": false
+        },
+        {
+          "amount_cents": 28,
+          "paid": false
+        },
+        {
+          "amount_cents": 29,
+          "paid": false
+        },
+        {
+          "amount_cents": 30,
+          "paid": false
+        },
+        {
+          "amount_cents": 31,
+          "paid": false
+        },
+        {
+          "amount_cents": 32,
+          "paid": false
+        },
+        {
+          "amount_cents": 33,
+          "paid": false
+        },
+        {
+          "amount_cents": 34,
+          "paid": false
+        },
+        {
+          "amount_cents": 35,
+          "paid": false
+        },
+        {
+          "amount_cents": 36,
+          "paid": false
+        },
+        {
+          "amount_cents": 37,
+          "paid": false
+        },
+        {
+          "amount_cents": 38,
+          "paid": false
+        },
+        {
+          "amount_cents": 39,
+          "paid": false
+        },
+        {
+          "amount_cents": 40,
+          "paid": false
+        },
+        {
+          "amount_cents": 41,
+          "paid": false
+        },
+        {
+          "amount_cents": 42,
+          "paid": false
+        },
+        {
+          "amount_cents": 43,
+          "paid": false
+        },
+        {
+          "amount_cents": 44,
+          "paid": false
+        },
+        {
+          "amount_cents": 45,
+          "paid": false
+        },
+        {
+          "amount_cents": 46,
+          "paid": false
+        },
+        {
+          "amount_cents": 47,
+          "paid": false
+        },
+        {
+          "amount_cents": 48,
+          "paid": false
+        },
+        {
+          "amount_cents": 49,
+          "paid": false
+        },
+        {
+          "amount_cents": 50,
+          "paid": false
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "id": "random_5",
+      "category": "random",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 70512,
+          "paid": true
+        },
+        {
+          "amount_cents": 15006,
+          "paid": false
+        },
+        {
+          "amount_cents": 91378,
+          "paid": false
+        },
+        {
+          "amount_cents": 74206,
+          "paid": true
+        },
+        {
+          "amount_cents": 79330,
+          "paid": false
+        }
+      ],
+      "expected": 144718
+    },
+    {
+      "id": "random_12",
+      "category": "random",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 25522,
+          "paid": true
+        },
+        {
+          "amount_cents": 84748,
+          "paid": true
+        },
+        {
+          "amount_cents": 93976,
+          "paid": true
+        },
+        {
+          "amount_cents": 99912,
+          "paid": true
+        },
+        {
+          "amount_cents": 84301,
+          "paid": false
+        },
+        {
+          "amount_cents": 61618,
+          "paid": true
+        },
+        {
+          "amount_cents": 65881,
+          "paid": true
+        },
+        {
+          "amount_cents": 40184,
+          "paid": true
+        },
+        {
+          "amount_cents": 29796,
+          "paid": true
+        },
+        {
+          "amount_cents": 84192,
+          "paid": true
+        },
+        {
+          "amount_cents": 12585,
+          "paid": false
+        },
+        {
+          "amount_cents": 93627,
+          "paid": true
+        }
+      ],
+      "expected": 679456
+    },
+    {
+      "id": "random_25",
+      "category": "random",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 79745,
+          "paid": true
+        },
+        {
+          "amount_cents": 17183,
+          "paid": false
+        },
+        {
+          "amount_cents": 32405,
+          "paid": false
+        },
+        {
+          "amount_cents": 92733,
+          "paid": true
+        },
+        {
+          "amount_cents": 92430,
+          "paid": false
+        },
+        {
+          "amount_cents": 55222,
+          "paid": true
+        },
+        {
+          "amount_cents": 19635,
+          "paid": false
+        },
+        {
+          "amount_cents": 85049,
+          "paid": false
+        },
+        {
+          "amount_cents": 63666,
+          "paid": true
+        },
+        {
+          "amount_cents": 58265,
+          "paid": true
+        },
+        {
+          "amount_cents": 3007,
+          "paid": false
+        },
+        {
+          "amount_cents": 32105,
+          "paid": false
+        },
+        {
+          "amount_cents": 55705,
+          "paid": false
+        },
+        {
+          "amount_cents": 6577,
+          "paid": true
+        },
+        {
+          "amount_cents": 54134,
+          "paid": false
+        },
+        {
+          "amount_cents": 8358,
+          "paid": false
+        },
+        {
+          "amount_cents": 73910,
+          "paid": true
+        },
+        {
+          "amount_cents": 27351,
+          "paid": false
+        },
+        {
+          "amount_cents": 74481,
+          "paid": false
+        },
+        {
+          "amount_cents": 64805,
+          "paid": false
+        },
+        {
+          "amount_cents": 56011,
+          "paid": false
+        },
+        {
+          "amount_cents": 69519,
+          "paid": false
+        },
+        {
+          "amount_cents": 39603,
+          "paid": false
+        },
+        {
+          "amount_cents": 7698,
+          "paid": false
+        },
+        {
+          "amount_cents": 54831,
+          "paid": true
+        }
+      ],
+      "expected": 484949
+    },
+    {
+      "id": "random_100",
+      "category": "random",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 18657,
+          "paid": false
+        },
+        {
+          "amount_cents": 48550,
+          "paid": true
+        },
+        {
+          "amount_cents": 28459,
+          "paid": false
+        },
+        {
+          "amount_cents": 82945,
+          "paid": true
+        },
+        {
+          "amount_cents": 53738,
+          "paid": true
+        },
+        {
+          "amount_cents": 97741,
+          "paid": true
+        },
+        {
+          "amount_cents": 23425,
+          "paid": true
+        },
+        {
+          "amount_cents": 19105,
+          "paid": true
+        },
+        {
+          "amount_cents": 94318,
+          "paid": true
+        },
+        {
+          "amount_cents": 16163,
+          "paid": true
+        },
+        {
+          "amount_cents": 76600,
+          "paid": false
+        },
+        {
+          "amount_cents": 45053,
+          "paid": true
+        },
+        {
+          "amount_cents": 64893,
+          "paid": false
+        },
+        {
+          "amount_cents": 47382,
+          "paid": false
+        },
+        {
+          "amount_cents": 61395,
+          "paid": false
+        },
+        {
+          "amount_cents": 25509,
+          "paid": true
+        },
+        {
+          "amount_cents": 46013,
+          "paid": true
+        },
+        {
+          "amount_cents": 50942,
+          "paid": false
+        },
+        {
+          "amount_cents": 43470,
+          "paid": false
+        },
+        {
+          "amount_cents": 72902,
+          "paid": false
+        },
+        {
+          "amount_cents": 16323,
+          "paid": false
+        },
+        {
+          "amount_cents": 59076,
+          "paid": false
+        },
+        {
+          "amount_cents": 90184,
+          "paid": false
+        },
+        {
+          "amount_cents": 58422,
+          "paid": false
+        },
+        {
+          "amount_cents": 41998,
+          "paid": true
+        },
+        {
+          "amount_cents": 55496,
+          "paid": true
+        },
+        {
+          "amount_cents": 39758,
+          "paid": false
+        },
+        {
+          "amount_cents": 9196,
+          "paid": true
+        },
+        {
+          "amount_cents": 72777,
+          "paid": true
+        },
+        {
+          "amount_cents": 33626,
+          "paid": false
+        },
+        {
+          "amount_cents": 46835,
+          "paid": true
+        },
+        {
+          "amount_cents": 7870,
+          "paid": false
+        },
+        {
+          "amount_cents": 41622,
+          "paid": true
+        },
+        {
+          "amount_cents": 89009,
+          "paid": true
+        },
+        {
+          "amount_cents": 81443,
+          "paid": false
+        },
+        {
+          "amount_cents": 49784,
+          "paid": false
+        },
+        {
+          "amount_cents": 92078,
+          "paid": true
+        },
+        {
+          "amount_cents": 42175,
+          "paid": true
+        },
+        {
+          "amount_cents": 1827,
+          "paid": true
+        },
+        {
+          "amount_cents": 77856,
+          "paid": false
+        },
+        {
+          "amount_cents": 6618,
+          "paid": false
+        },
+        {
+          "amount_cents": 20936,
+          "paid": false
+        },
+        {
+          "amount_cents": 23729,
+          "paid": true
+        },
+        {
+          "amount_cents": 39925,
+          "paid": true
+        },
+        {
+          "amount_cents": 84172,
+          "paid": false
+        },
+        {
+          "amount_cents": 78561,
+          "paid": false
+        },
+        {
+          "amount_cents": 50785,
+          "paid": true
+        },
+        {
+          "amount_cents": 7162,
+          "paid": false
+        },
+        {
+          "amount_cents": 13561,
+          "paid": false
+        },
+        {
+          "amount_cents": 50950,
+          "paid": true
+        },
+        {
+          "amount_cents": 73375,
+          "paid": false
+        },
+        {
+          "amount_cents": 62380,
+          "paid": false
+        },
+        {
+          "amount_cents": 32092,
+          "paid": true
+        },
+        {
+          "amount_cents": 63732,
+          "paid": true
+        },
+        {
+          "amount_cents": 60598,
+          "paid": false
+        },
+        {
+          "amount_cents": 85283,
+          "paid": true
+        },
+        {
+          "amount_cents": 27169,
+          "paid": false
+        },
+        {
+          "amount_cents": 97906,
+          "paid": true
+        },
+        {
+          "amount_cents": 58549,
+          "paid": false
+        },
+        {
+          "amount_cents": 23143,
+          "paid": true
+        },
+        {
+          "amount_cents": 7912,
+          "paid": false
+        },
+        {
+          "amount_cents": 47578,
+          "paid": false
+        },
+        {
+          "amount_cents": 57277,
+          "paid": true
+        },
+        {
+          "amount_cents": 554,
+          "paid": true
+        },
+        {
+          "amount_cents": 29083,
+          "paid": true
+        },
+        {
+          "amount_cents": 50846,
+          "paid": false
+        },
+        {
+          "amount_cents": 41127,
+          "paid": false
+        },
+        {
+          "amount_cents": 86599,
+          "paid": true
+        },
+        {
+          "amount_cents": 52409,
+          "paid": true
+        },
+        {
+          "amount_cents": 94494,
+          "paid": false
+        },
+        {
+          "amount_cents": 93405,
+          "paid": false
+        },
+        {
+          "amount_cents": 67070,
+          "paid": true
+        },
+        {
+          "amount_cents": 68051,
+          "paid": true
+        },
+        {
+          "amount_cents": 70015,
+          "paid": false
+        },
+        {
+          "amount_cents": 70014,
+          "paid": true
+        },
+        {
+          "amount_cents": 54957,
+          "paid": false
+        },
+        {
+          "amount_cents": 10296,
+          "paid": true
+        },
+        {
+          "amount_cents": 70777,
+          "paid": false
+        },
+        {
+          "amount_cents": 7786,
+          "paid": true
+        },
+        {
+          "amount_cents": 83723,
+          "paid": false
+        },
+        {
+          "amount_cents": 7031,
+          "paid": true
+        },
+        {
+          "amount_cents": 13056,
+          "paid": false
+        },
+        {
+          "amount_cents": 69973,
+          "paid": true
+        },
+        {
+          "amount_cents": 93828,
+          "paid": false
+        },
+        {
+          "amount_cents": 76184,
+          "paid": true
+        },
+        {
+          "amount_cents": 64230,
+          "paid": false
+        },
+        {
+          "amount_cents": 63675,
+          "paid": true
+        },
+        {
+          "amount_cents": 34254,
+          "paid": true
+        },
+        {
+          "amount_cents": 41112,
+          "paid": false
+        },
+        {
+          "amount_cents": 36964,
+          "paid": false
+        },
+        {
+          "amount_cents": 67938,
+          "paid": false
+        },
+        {
+          "amount_cents": 86200,
+          "paid": true
+        },
+        {
+          "amount_cents": 33674,
+          "paid": true
+        },
+        {
+          "amount_cents": 15207,
+          "paid": false
+        },
+        {
+          "amount_cents": 18253,
+          "paid": false
+        },
+        {
+          "amount_cents": 32934,
+          "paid": true
+        },
+        {
+          "amount_cents": 54071,
+          "paid": false
+        },
+        {
+          "amount_cents": 45868,
+          "paid": false
+        },
+        {
+          "amount_cents": 42095,
+          "paid": false
+        },
+        {
+          "amount_cents": 41432,
+          "paid": true
+        }
+      ],
+      "expected": 2407614
+    },
+    {
+      "id": "random_250",
+      "category": "random",
+      "split": "evaluation",
+      "invoices": [
+        {
+          "amount_cents": 73639,
+          "paid": false
+        },
+        {
+          "amount_cents": 17155,
+          "paid": false
+        },
+        {
+          "amount_cents": 67703,
+          "paid": false
+        },
+        {
+          "amount_cents": 15007,
+          "paid": true
+        },
+        {
+          "amount_cents": 31797,
+          "paid": false
+        },
+        {
+          "amount_cents": 57380,
+          "paid": false
+        },
+        {
+          "amount_cents": 84574,
+          "paid": true
+        },
+        {
+          "amount_cents": 294,
+          "paid": true
+        },
+        {
+          "amount_cents": 2465,
+          "paid": false
+        },
+        {
+          "amount_cents": 87145,
+          "paid": true
+        },
+        {
+          "amount_cents": 40055,
+          "paid": true
+        },
+        {
+          "amount_cents": 3672,
+          "paid": false
+        },
+        {
+          "amount_cents": 33978,
+          "paid": false
+        },
+        {
+          "amount_cents": 82662,
+          "paid": false
+        },
+        {
+          "amount_cents": 38989,
+          "paid": true
+        },
+        {
+          "amount_cents": 31395,
+          "paid": true
+        },
+        {
+          "amount_cents": 1110,
+          "paid": true
+        },
+        {
+          "amount_cents": 32949,
+          "paid": true
+        },
+        {
+          "amount_cents": 51690,
+          "paid": false
+        },
+        {
+          "amount_cents": 35951,
+          "paid": false
+        },
+        {
+          "amount_cents": 30890,
+          "paid": false
+        },
+        {
+          "amount_cents": 10786,
+          "paid": false
+        },
+        {
+          "amount_cents": 41075,
+          "paid": true
+        },
+        {
+          "amount_cents": 29606,
+          "paid": true
+        },
+        {
+          "amount_cents": 40110,
+          "paid": true
+        },
+        {
+          "amount_cents": 46892,
+          "paid": false
+        },
+        {
+          "amount_cents": 92210,
+          "paid": true
+        },
+        {
+          "amount_cents": 77995,
+          "paid": false
+        },
+        {
+          "amount_cents": 50537,
+          "paid": true
+        },
+        {
+          "amount_cents": 84878,
+          "paid": true
+        },
+        {
+          "amount_cents": 52270,
+          "paid": false
+        },
+        {
+          "amount_cents": 62361,
+          "paid": true
+        },
+        {
+          "amount_cents": 2407,
+          "paid": true
+        },
+        {
+          "amount_cents": 50091,
+          "paid": false
+        },
+        {
+          "amount_cents": 27002,
+          "paid": false
+        },
+        {
+          "amount_cents": 50661,
+          "paid": false
+        },
+        {
+          "amount_cents": 77853,
+          "paid": true
+        },
+        {
+          "amount_cents": 893,
+          "paid": true
+        },
+        {
+          "amount_cents": 38885,
+          "paid": true
+        },
+        {
+          "amount_cents": 82436,
+          "paid": true
+        },
+        {
+          "amount_cents": 61462,
+          "paid": false
+        },
+        {
+          "amount_cents": 14269,
+          "paid": true
+        },
+        {
+          "amount_cents": 1704,
+          "paid": false
+        },
+        {
+          "amount_cents": 1361,
+          "paid": false
+        },
+        {
+          "amount_cents": 31811,
+          "paid": true
+        },
+        {
+          "amount_cents": 53151,
+          "paid": true
+        },
+        {
+          "amount_cents": 46836,
+          "paid": true
+        },
+        {
+          "amount_cents": 32251,
+          "paid": false
+        },
+        {
+          "amount_cents": 89614,
+          "paid": true
+        },
+        {
+          "amount_cents": 82067,
+          "paid": false
+        },
+        {
+          "amount_cents": 4975,
+          "paid": true
+        },
+        {
+          "amount_cents": 90462,
+          "paid": true
+        },
+        {
+          "amount_cents": 1535,
+          "paid": false
+        },
+        {
+          "amount_cents": 551,
+          "paid": true
+        },
+        {
+          "amount_cents": 65951,
+          "paid": false
+        },
+        {
+          "amount_cents": 59924,
+          "paid": false
+        },
+        {
+          "amount_cents": 98302,
+          "paid": true
+        },
+        {
+          "amount_cents": 67861,
+          "paid": false
+        },
+        {
+          "amount_cents": 51595,
+          "paid": false
+        },
+        {
+          "amount_cents": 84607,
+          "paid": false
+        },
+        {
+          "amount_cents": 76671,
+          "paid": false
+        },
+        {
+          "amount_cents": 42231,
+          "paid": true
+        },
+        {
+          "amount_cents": 13956,
+          "paid": false
+        },
+        {
+          "amount_cents": 13853,
+          "paid": false
+        },
+        {
+          "amount_cents": 44834,
+          "paid": true
+        },
+        {
+          "amount_cents": 2911,
+          "paid": true
+        },
+        {
+          "amount_cents": 55684,
+          "paid": false
+        },
+        {
+          "amount_cents": 49017,
+          "paid": false
+        },
+        {
+          "amount_cents": 97237,
+          "paid": false
+        },
+        {
+          "amount_cents": 5119,
+          "paid": false
+        },
+        {
+          "amount_cents": 43438,
+          "paid": true
+        },
+        {
+          "amount_cents": 68797,
+          "paid": false
+        },
+        {
+          "amount_cents": 94158,
+          "paid": false
+        },
+        {
+          "amount_cents": 59884,
+          "paid": false
+        },
+        {
+          "amount_cents": 73653,
+          "paid": true
+        },
+        {
+          "amount_cents": 40761,
+          "paid": false
+        },
+        {
+          "amount_cents": 61613,
+          "paid": false
+        },
+        {
+          "amount_cents": 65007,
+          "paid": true
+        },
+        {
+          "amount_cents": 32104,
+          "paid": false
+        },
+        {
+          "amount_cents": 65822,
+          "paid": true
+        },
+        {
+          "amount_cents": 16064,
+          "paid": false
+        },
+        {
+          "amount_cents": 16232,
+          "paid": true
+        },
+        {
+          "amount_cents": 93005,
+          "paid": false
+        },
+        {
+          "amount_cents": 3532,
+          "paid": true
+        },
+        {
+          "amount_cents": 86149,
+          "paid": false
+        },
+        {
+          "amount_cents": 92380,
+          "paid": false
+        },
+        {
+          "amount_cents": 70592,
+          "paid": false
+        },
+        {
+          "amount_cents": 37421,
+          "paid": false
+        },
+        {
+          "amount_cents": 72926,
+          "paid": false
+        },
+        {
+          "amount_cents": 16389,
+          "paid": false
+        },
+        {
+          "amount_cents": 69348,
+          "paid": true
+        },
+        {
+          "amount_cents": 74608,
+          "paid": true
+        },
+        {
+          "amount_cents": 60373,
+          "paid": true
+        },
+        {
+          "amount_cents": 52933,
+          "paid": true
+        },
+        {
+          "amount_cents": 73171,
+          "paid": true
+        },
+        {
+          "amount_cents": 69545,
+          "paid": true
+        },
+        {
+          "amount_cents": 94183,
+          "paid": true
+        },
+        {
+          "amount_cents": 88351,
+          "paid": true
+        },
+        {
+          "amount_cents": 11391,
+          "paid": true
+        },
+        {
+          "amount_cents": 23911,
+          "paid": false
+        },
+        {
+          "amount_cents": 18816,
+          "paid": false
+        },
+        {
+          "amount_cents": 89917,
+          "paid": true
+        },
+        {
+          "amount_cents": 41423,
+          "paid": false
+        },
+        {
+          "amount_cents": 54054,
+          "paid": false
+        },
+        {
+          "amount_cents": 5572,
+          "paid": true
+        },
+        {
+          "amount_cents": 38022,
+          "paid": true
+        },
+        {
+          "amount_cents": 10593,
+          "paid": false
+        },
+        {
+          "amount_cents": 44786,
+          "paid": true
+        },
+        {
+          "amount_cents": 97172,
+          "paid": false
+        },
+        {
+          "amount_cents": 39515,
+          "paid": false
+        },
+        {
+          "amount_cents": 82938,
+          "paid": true
+        },
+        {
+          "amount_cents": 24600,
+          "paid": false
+        },
+        {
+          "amount_cents": 3469,
+          "paid": true
+        },
+        {
+          "amount_cents": 9593,
+          "paid": true
+        },
+        {
+          "amount_cents": 49721,
+          "paid": true
+        },
+        {
+          "amount_cents": 45305,
+          "paid": false
+        },
+        {
+          "amount_cents": 98782,
+          "paid": true
+        },
+        {
+          "amount_cents": 16235,
+          "paid": true
+        },
+        {
+          "amount_cents": 16180,
+          "paid": true
+        },
+        {
+          "amount_cents": 17460,
+          "paid": false
+        },
+        {
+          "amount_cents": 41505,
+          "paid": false
+        },
+        {
+          "amount_cents": 4052,
+          "paid": true
+        },
+        {
+          "amount_cents": 29082,
+          "paid": false
+        },
+        {
+          "amount_cents": 14836,
+          "paid": false
+        },
+        {
+          "amount_cents": 94169,
+          "paid": true
+        },
+        {
+          "amount_cents": 18498,
+          "paid": true
+        },
+        {
+          "amount_cents": 84273,
+          "paid": false
+        },
+        {
+          "amount_cents": 82562,
+          "paid": false
+        },
+        {
+          "amount_cents": 85659,
+          "paid": true
+        },
+        {
+          "amount_cents": 3925,
+          "paid": false
+        },
+        {
+          "amount_cents": 45269,
+          "paid": false
+        },
+        {
+          "amount_cents": 49840,
+          "paid": false
+        },
+        {
+          "amount_cents": 73998,
+          "paid": true
+        },
+        {
+          "amount_cents": 88499,
+          "paid": true
+        },
+        {
+          "amount_cents": 13252,
+          "paid": true
+        },
+        {
+          "amount_cents": 26054,
+          "paid": false
+        },
+        {
+          "amount_cents": 35973,
+          "paid": true
+        },
+        {
+          "amount_cents": 87509,
+          "paid": false
+        },
+        {
+          "amount_cents": 30929,
+          "paid": false
+        },
+        {
+          "amount_cents": 73266,
+          "paid": false
+        },
+        {
+          "amount_cents": 72034,
+          "paid": true
+        },
+        {
+          "amount_cents": 55918,
+          "paid": false
+        },
+        {
+          "amount_cents": 71140,
+          "paid": false
+        },
+        {
+          "amount_cents": 48738,
+          "paid": false
+        },
+        {
+          "amount_cents": 28228,
+          "paid": true
+        },
+        {
+          "amount_cents": 40161,
+          "paid": true
+        },
+        {
+          "amount_cents": 54089,
+          "paid": true
+        },
+        {
+          "amount_cents": 70342,
+          "paid": true
+        },
+        {
+          "amount_cents": 99056,
+          "paid": true
+        },
+        {
+          "amount_cents": 11306,
+          "paid": true
+        },
+        {
+          "amount_cents": 12606,
+          "paid": true
+        },
+        {
+          "amount_cents": 76668,
+          "paid": false
+        },
+        {
+          "amount_cents": 4349,
+          "paid": false
+        },
+        {
+          "amount_cents": 90171,
+          "paid": false
+        },
+        {
+          "amount_cents": 80772,
+          "paid": false
+        },
+        {
+          "amount_cents": 88095,
+          "paid": true
+        },
+        {
+          "amount_cents": 35026,
+          "paid": true
+        },
+        {
+          "amount_cents": 7393,
+          "paid": false
+        },
+        {
+          "amount_cents": 77688,
+          "paid": true
+        },
+        {
+          "amount_cents": 64171,
+          "paid": false
+        },
+        {
+          "amount_cents": 51749,
+          "paid": false
+        },
+        {
+          "amount_cents": 72629,
+          "paid": false
+        },
+        {
+          "amount_cents": 79329,
+          "paid": true
+        },
+        {
+          "amount_cents": 42768,
+          "paid": false
+        },
+        {
+          "amount_cents": 74296,
+          "paid": true
+        },
+        {
+          "amount_cents": 740,
+          "paid": false
+        },
+        {
+          "amount_cents": 82059,
+          "paid": true
+        },
+        {
+          "amount_cents": 9461,
+          "paid": true
+        },
+        {
+          "amount_cents": 95810,
+          "paid": true
+        },
+        {
+          "amount_cents": 65217,
+          "paid": true
+        },
+        {
+          "amount_cents": 7246,
+          "paid": false
+        },
+        {
+          "amount_cents": 9481,
+          "paid": true
+        },
+        {
+          "amount_cents": 23385,
+          "paid": false
+        },
+        {
+          "amount_cents": 11203,
+          "paid": false
+        },
+        {
+          "amount_cents": 95497,
+          "paid": true
+        },
+        {
+          "amount_cents": 93576,
+          "paid": true
+        },
+        {
+          "amount_cents": 36002,
+          "paid": false
+        },
+        {
+          "amount_cents": 60718,
+          "paid": false
+        },
+        {
+          "amount_cents": 2556,
+          "paid": false
+        },
+        {
+          "amount_cents": 34979,
+          "paid": false
+        },
+        {
+          "amount_cents": 23416,
+          "paid": true
+        },
+        {
+          "amount_cents": 2444,
+          "paid": false
+        },
+        {
+          "amount_cents": 16760,
+          "paid": false
+        },
+        {
+          "amount_cents": 83206,
+          "paid": true
+        },
+        {
+          "amount_cents": 56119,
+          "paid": false
+        },
+        {
+          "amount_cents": 13963,
+          "paid": true
+        },
+        {
+          "amount_cents": 24149,
+          "paid": true
+        },
+        {
+          "amount_cents": 45588,
+          "paid": false
+        },
+        {
+          "amount_cents": 7777,
+          "paid": false
+        },
+        {
+          "amount_cents": 24670,
+          "paid": true
+        },
+        {
+          "amount_cents": 87044,
+          "paid": false
+        },
+        {
+          "amount_cents": 88443,
+          "paid": true
+        },
+        {
+          "amount_cents": 37372,
+          "paid": true
+        },
+        {
+          "amount_cents": 17017,
+          "paid": true
+        },
+        {
+          "amount_cents": 47899,
+          "paid": false
+        },
+        {
+          "amount_cents": 60290,
+          "paid": false
+        },
+        {
+          "amount_cents": 24562,
+          "paid": false
+        },
+        {
+          "amount_cents": 68851,
+          "paid": false
+        },
+        {
+          "amount_cents": 27058,
+          "paid": true
+        },
+        {
+          "amount_cents": 5490,
+          "paid": false
+        },
+        {
+          "amount_cents": 52847,
+          "paid": false
+        },
+        {
+          "amount_cents": 91803,
+          "paid": false
+        },
+        {
+          "amount_cents": 28700,
+          "paid": false
+        },
+        {
+          "amount_cents": 89829,
+          "paid": false
+        },
+        {
+          "amount_cents": 35798,
+          "paid": false
+        },
+        {
+          "amount_cents": 83042,
+          "paid": false
+        },
+        {
+          "amount_cents": 30261,
+          "paid": false
+        },
+        {
+          "amount_cents": 57370,
+          "paid": true
+        },
+        {
+          "amount_cents": 83112,
+          "paid": false
+        },
+        {
+          "amount_cents": 56919,
+          "paid": false
+        },
+        {
+          "amount_cents": 18699,
+          "paid": false
+        },
+        {
+          "amount_cents": 74507,
+          "paid": false
+        },
+        {
+          "amount_cents": 20669,
+          "paid": true
+        },
+        {
+          "amount_cents": 20916,
+          "paid": false
+        },
+        {
+          "amount_cents": 77496,
+          "paid": false
+        },
+        {
+          "amount_cents": 7123,
+          "paid": true
+        },
+        {
+          "amount_cents": 75488,
+          "paid": true
+        },
+        {
+          "amount_cents": 65714,
+          "paid": false
+        },
+        {
+          "amount_cents": 93532,
+          "paid": true
+        },
+        {
+          "amount_cents": 59806,
+          "paid": true
+        },
+        {
+          "amount_cents": 79083,
+          "paid": false
+        },
+        {
+          "amount_cents": 2170,
+          "paid": true
+        },
+        {
+          "amount_cents": 56736,
+          "paid": false
+        },
+        {
+          "amount_cents": 94641,
+          "paid": true
+        },
+        {
+          "amount_cents": 60197,
+          "paid": false
+        },
+        {
+          "amount_cents": 91717,
+          "paid": true
+        },
+        {
+          "amount_cents": 94758,
+          "paid": true
+        },
+        {
+          "amount_cents": 97848,
+          "paid": true
+        },
+        {
+          "amount_cents": 45118,
+          "paid": true
+        },
+        {
+          "amount_cents": 16346,
+          "paid": true
+        },
+        {
+          "amount_cents": 57934,
+          "paid": true
+        },
+        {
+          "amount_cents": 58489,
+          "paid": true
+        },
+        {
+          "amount_cents": 72608,
+          "paid": false
+        },
+        {
+          "amount_cents": 94052,
+          "paid": false
+        },
+        {
+          "amount_cents": 33532,
+          "paid": false
+        },
+        {
+          "amount_cents": 1666,
+          "paid": false
+        },
+        {
+          "amount_cents": 54294,
+          "paid": true
+        },
+        {
+          "amount_cents": 91570,
+          "paid": true
+        },
+        {
+          "amount_cents": 36028,
+          "paid": false
+        },
+        {
+          "amount_cents": 15249,
+          "paid": true
+        },
+        {
+          "amount_cents": 96423,
+          "paid": false
+        },
+        {
+          "amount_cents": 96069,
+          "paid": false
+        },
+        {
+          "amount_cents": 95096,
+          "paid": true
+        },
+        {
+          "amount_cents": 64047,
+          "paid": false
+        },
+        {
+          "amount_cents": 75203,
+          "paid": false
+        },
+        {
+          "amount_cents": 42620,
+          "paid": true
+        },
+        {
+          "amount_cents": 53859,
+          "paid": true
+        },
+        {
+          "amount_cents": 9265,
+          "paid": true
+        },
+        {
+          "amount_cents": 97818,
+          "paid": true
+        },
+        {
+          "amount_cents": 55632,
+          "paid": true
+        }
+      ],
+      "expected": 6106681
+    }
+  ]
+}

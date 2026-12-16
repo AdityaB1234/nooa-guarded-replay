@@ -1,0 +1,10 @@
+{
+  "mode": "live_runtime_integration_regression",
+  "model": "openai/nvidia/nemotron-3-ultra-550b-a55b",
+  "alias": "baseline",
+  "scope": "12 integration cases across 3 fixed pure task contracts; not a blind benchmark or speedup study",
+  "max_model_calls": 12,
+  "request_pacing_rpm": 24,
+  "implementation_sha256": "d83b66ae02f1109e6a56eafde6621a36230a4c7fcc76cd7642e93a7c59b17815",
+  "started": "20261123T020325144624Z"
+}

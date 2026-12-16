@@ -1,0 +1,39 @@
+{
+  "planned_calls": 20,
+  "completed_calls": 20,
+  "correct": 20,
+  "accuracy": 1.0,
+  "errors": 0,
+  "incorrect_case_ids": [],
+  "mean_latency_seconds": 3.2025786,
+  "median_latency_seconds": 1.9882285,
+  "p95_latency_seconds": 4.692866,
+  "p95_method": "nearest rank; includes failed attempts",
+  "sum_method_latency_seconds": 64.051572,
+  "llm_requests": 20,
+  "failed_llm_requests": 0,
+  "generated_python_cells": 19,
+  "calls_without_generated_python": 1,
+  "token_usage_complete": true,
+  "estimated_cost_usd": null,
+  "cost_note": "Provider pricing is not configured; token usage is reported instead.",
+  "prompt_tokens": 35667,
+  "completion_tokens": 2648,
+  "total_tokens": 38315,
+  "cached_prompt_tokens": 0,
+  "reasoning_tokens": 1379,
+  "by_split": {
+    "development": {
+      "calls": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    "evaluation": {
+      "calls": 16,
+      "correct": 16,
+      "accuracy": 1.0
+    }
+  },
+  "wall_clock_seconds": 64.070206,
+  "complete": true
+}

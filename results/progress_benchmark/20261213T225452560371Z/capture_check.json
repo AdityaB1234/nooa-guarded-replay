@@ -1,0 +1,18 @@
+{
+  "capture1_available": 3,
+  "mismatches": [],
+  "v3_available": {
+    "aggregation/1": true,
+    "aggregation/2": true,
+    "aggregation/3": true,
+    "date_formats/1": true,
+    "date_formats/2": true,
+    "date_formats/3": true,
+    "invoice_text/1": false,
+    "invoice_text/2": true,
+    "invoice_text/3": false,
+    "length_units/1": true,
+    "length_units/2": true,
+    "length_units/3": false
+  }
+}

@@ -1,0 +1,19 @@
+[project]
+name = "nooa-guarded-replay"
+version = "0.1.0"
+description = "Guarded reuse of NOOA CodeAct-generated programs: lineage-checked replay with NOOA fallback"
+readme = "README.md"
+authors = [
+    { name = "Vishnu Parthiban", email = "145450508+VishnuParthiban005@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "nooa[cli,tracing,viewer]==0.0.12",
+]
+
+[project.scripts]
+nooa-guarded-replay = "nooa_guarded_replay:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"

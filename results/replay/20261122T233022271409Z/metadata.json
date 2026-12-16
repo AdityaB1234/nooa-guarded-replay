@@ -1,0 +1,30 @@
+{
+  "mode": "naive_offline_replay",
+  "baseline_run": "/Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/baseline/20261122T231902337184Z",
+  "python_version": "3.12.16",
+  "worker_timeout_seconds": 5.0,
+  "source_case_id": "dev_mixed",
+  "evaluation_case_ids": [
+    "single_paid",
+    "single_unpaid",
+    "zero_paid",
+    "zero_mixed",
+    "duplicates",
+    "large_amounts",
+    "ordered",
+    "reversed",
+    "extra_unpaid",
+    "all_paid_50",
+    "all_unpaid_50",
+    "random_5",
+    "random_12",
+    "random_25",
+    "random_100",
+    "random_250"
+  ],
+  "dataset_sha256": "66e80577ea64d818a2c78981e6e05951b9f87843cf3fd06b3a91192467ebad52",
+  "baseline_results_sha256": "6d7ca68b833bfa23ad9a7f1226ffe99be8851e1cc27dc7fb0d23fc60abab9eaa",
+  "replay_source_sha256": "e8d15ccc5f58f1891bfc8df5dc81149225e0c4146003198d803094c1dc7a9950",
+  "trace_metrics_source_sha256": "9c3b5274ccd9b4ab29a0ce5fbe1b83dd401d1e6913708a680881cd809ef7e29d",
+  "new_model_requests": 0
+}

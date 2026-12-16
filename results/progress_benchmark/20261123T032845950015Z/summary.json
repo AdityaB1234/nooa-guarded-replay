@@ -1,0 +1,381 @@
+{
+  "capture_correct": 12,
+  "capture_model_requests": 14,
+  "capture_runs": 12,
+  "confirmed_false_reuses": 0,
+  "dataset_cases": 244,
+  "development_cases": 4,
+  "evaluation_cases": 240,
+  "live": {
+    "guarded": {
+      "cases": 48,
+      "correct": 47,
+      "errors": 0,
+      "median_seconds": 2.0023436039919034,
+      "model_requests": 32,
+      "p95_seconds": 14.125038874975871,
+      "replay_cases": 24,
+      "total_seconds": 255.31515558005776,
+      "total_tokens": 83020
+    },
+    "plain": {
+      "cases": 48,
+      "correct": 47,
+      "errors": 0,
+      "median_seconds": 4.283400562504539,
+      "model_requests": 57,
+      "p95_seconds": 17.717673833016306,
+      "replay_cases": 0,
+      "total_seconds": 287.876050083898,
+      "total_tokens": 147949
+    }
+  },
+  "live_by_family": {
+    "aggregation": {
+      "guarded": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 1.4351134999888018,
+        "model_requests": 2,
+        "p95_seconds": 5.9344244170351885,
+        "replay_cases": 10,
+        "total_seconds": 26.62208424997516,
+        "total_tokens": 4586
+      },
+      "plain": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 2.6785290834959596,
+        "model_requests": 12,
+        "p95_seconds": 4.827456833038013,
+        "replay_cases": 0,
+        "total_seconds": 35.13040462497156,
+        "total_tokens": 28671
+      }
+    },
+    "date_formats": {
+      "guarded": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 5.521429729502415,
+        "model_requests": 9,
+        "p95_seconds": 11.523184375022538,
+        "replay_cases": 4,
+        "total_seconds": 58.99338629207341,
+        "total_tokens": 21102
+      },
+      "plain": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 3.5355815419752616,
+        "model_requests": 12,
+        "p95_seconds": 11.00376483303262,
+        "replay_cases": 0,
+        "total_seconds": 47.26840179297142,
+        "total_tokens": 28948
+      }
+    },
+    "invoice_text": {
+      "guarded": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 10.134841978986515,
+        "model_requests": 19,
+        "p95_seconds": 30.474423500010744,
+        "replay_cases": 0,
+        "total_seconds": 147.16166970692575,
+        "total_tokens": 52391
+      },
+      "plain": {
+        "cases": 12,
+        "correct": 12,
+        "errors": 0,
+        "median_seconds": 8.722337791492464,
+        "model_requests": 20,
+        "p95_seconds": 27.21719762502471,
+        "replay_cases": 0,
+        "total_seconds": 141.7076663741609,
+        "total_tokens": 57274
+      }
+    },
+    "length_units": {
+      "guarded": {
+        "cases": 12,
+        "correct": 11,
+        "errors": 0,
+        "median_seconds": 1.4212389790045563,
+        "model_requests": 2,
+        "p95_seconds": 6.249274667003192,
+        "replay_cases": 10,
+        "total_seconds": 22.538015331083443,
+        "total_tokens": 4941
+      },
+      "plain": {
+        "cases": 12,
+        "correct": 11,
+        "errors": 0,
+        "median_seconds": 4.4595251249556895,
+        "model_requests": 13,
+        "p95_seconds": 13.11842183402041,
+        "replay_cases": 0,
+        "total_seconds": 63.76957729179412,
+        "total_tokens": 33056
+      }
+    }
+  },
+  "live_cases": 48,
+  "live_complete": true,
+  "live_wrong_replays": 1,
+  "matched_naive": {
+    "cases": 48,
+    "confirmed_false_reuses": 0,
+    "correct": 27,
+    "exceptions_or_type_failures": 20,
+    "model_requests": 0,
+    "timing_note": "Offline cached-program execution; not a separately randomized live latency measurement."
+  },
+  "offline": {
+    "lineage": {
+      "accepted": 440,
+      "accepted_correct": 437,
+      "accepted_wrong": 3,
+      "admitted": 480,
+      "attempted": 720,
+      "fallback_needed": 280,
+      "runtime_or_type_failures_after_admission": 40
+    },
+    "naive": {
+      "accepted": 560,
+      "accepted_correct": 497,
+      "accepted_wrong": 63,
+      "admitted": 600,
+      "attempted": 720,
+      "fallback_needed": 160,
+      "runtime_or_type_failures_after_admission": 40
+    },
+    "narrow": {
+      "accepted": 500,
+      "accepted_correct": 497,
+      "accepted_wrong": 3,
+      "admitted": 540,
+      "attempted": 720,
+      "fallback_needed": 220,
+      "runtime_or_type_failures_after_admission": 40
+    }
+  },
+  "offline_attempts": 720,
+  "offline_by_capture": {
+    "1": {
+      "lineage": {
+        "accepted": 120,
+        "accepted_correct": 119,
+        "accepted_wrong": 1,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "naive": {
+        "accepted": 140,
+        "accepted_correct": 139,
+        "accepted_wrong": 1,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 100,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "narrow": {
+        "accepted": 140,
+        "accepted_correct": 139,
+        "accepted_wrong": 1,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 100,
+        "runtime_or_type_failures_after_admission": 40
+      }
+    },
+    "2": {
+      "lineage": {
+        "accepted": 160,
+        "accepted_correct": 159,
+        "accepted_wrong": 1,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "naive": {
+        "accepted": 240,
+        "accepted_correct": 179,
+        "accepted_wrong": 61,
+        "admitted": 240,
+        "attempted": 240,
+        "fallback_needed": 0,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "narrow": {
+        "accepted": 180,
+        "accepted_correct": 179,
+        "accepted_wrong": 1,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 60,
+        "runtime_or_type_failures_after_admission": 0
+      }
+    },
+    "3": {
+      "lineage": {
+        "accepted": 160,
+        "accepted_correct": 159,
+        "accepted_wrong": 1,
+        "admitted": 160,
+        "attempted": 240,
+        "fallback_needed": 80,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "naive": {
+        "accepted": 180,
+        "accepted_correct": 179,
+        "accepted_wrong": 1,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 60,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "narrow": {
+        "accepted": 180,
+        "accepted_correct": 179,
+        "accepted_wrong": 1,
+        "admitted": 180,
+        "attempted": 240,
+        "fallback_needed": 60,
+        "runtime_or_type_failures_after_admission": 0
+      }
+    }
+  },
+  "offline_by_family": {
+    "aggregation": {
+      "lineage": {
+        "accepted": 150,
+        "accepted_correct": 150,
+        "accepted_wrong": 0,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 30,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "naive": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 0,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "narrow": {
+        "accepted": 180,
+        "accepted_correct": 180,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 0,
+        "runtime_or_type_failures_after_admission": 0
+      }
+    },
+    "date_formats": {
+      "lineage": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 40,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "naive": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 40,
+        "runtime_or_type_failures_after_admission": 40
+      },
+      "narrow": {
+        "accepted": 140,
+        "accepted_correct": 140,
+        "accepted_wrong": 0,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 40,
+        "runtime_or_type_failures_after_admission": 40
+      }
+    },
+    "invoice_text": {
+      "lineage": {
+        "accepted": 0,
+        "accepted_correct": 0,
+        "accepted_wrong": 0,
+        "admitted": 0,
+        "attempted": 180,
+        "fallback_needed": 180,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "naive": {
+        "accepted": 60,
+        "accepted_correct": 0,
+        "accepted_wrong": 60,
+        "admitted": 60,
+        "attempted": 180,
+        "fallback_needed": 120,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "narrow": {
+        "accepted": 0,
+        "accepted_correct": 0,
+        "accepted_wrong": 0,
+        "admitted": 0,
+        "attempted": 180,
+        "fallback_needed": 180,
+        "runtime_or_type_failures_after_admission": 0
+      }
+    },
+    "length_units": {
+      "lineage": {
+        "accepted": 150,
+        "accepted_correct": 147,
+        "accepted_wrong": 3,
+        "admitted": 150,
+        "attempted": 180,
+        "fallback_needed": 30,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "naive": {
+        "accepted": 180,
+        "accepted_correct": 177,
+        "accepted_wrong": 3,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 0,
+        "runtime_or_type_failures_after_admission": 0
+      },
+      "narrow": {
+        "accepted": 180,
+        "accepted_correct": 177,
+        "accepted_wrong": 3,
+        "admitted": 180,
+        "attempted": 180,
+        "fallback_needed": 0,
+        "runtime_or_type_failures_after_admission": 0
+      }
+    }
+  },
+  "output_directory": "/Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/progress_benchmark/20261123T032845950015Z",
+  "scope": "Synthetic stress suite with new exact inputs and previously explored task formats. Frozen before execution; not a blind task-generalization or production-distribution benchmark."
+}

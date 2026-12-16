@@ -1,0 +1,27 @@
+{
+  "nooa_version": "0.0.12",
+  "model_alias": "baseline",
+  "strategy": "CodeActStrategy",
+  "max_iterations": 4,
+  "max_output_tokens_per_request": 2048,
+  "timeout_seconds": 120,
+  "invoices": [
+    {
+      "amount_cents": 1300,
+      "paid": true
+    },
+    {
+      "amount_cents": 500,
+      "paid": false
+    },
+    {
+      "amount_cents": 700,
+      "paid": true
+    }
+  ],
+  "expected": 2000,
+  "actual": 2000,
+  "correct": true,
+  "error_type": null,
+  "latency_seconds": 2.42
+}

@@ -1,0 +1,30 @@
+{
+  "study": "valid_format_variations",
+  "run_id": "20261122T234152228231Z",
+  "model_alias": "baseline",
+  "model": "openai/nvidia/nemotron-3-ultra-550b-a55b",
+  "nooa_version": "0.0.12",
+  "python_version": "3.12.16",
+  "strategy_settings": {
+    "max_iterations": 6,
+    "max_retries": 1,
+    "max_tokens": 4096,
+    "temperature": 0.0,
+    "cell_timeout": 10
+  },
+  "method_timeout_seconds": 120,
+  "replay_timeout_seconds": 5,
+  "dataset_sha256": "2818e24451941e3c3185c7df7f424493bb2c180aa766fdde1c384c29b0858f65",
+  "source_sha256": {
+    "format_agent.py": "c5acc12e47e049df7a7c549052c8214c568a9ca768a39d561958bd18de67e78f",
+    "format_executor.py": "b18122f9a890985ec80d72eda7f5f357ae705bb934eb4963f5961a448057f1ba",
+    "failure_workloads.py": "9d6ca9e3e4eb79a341deef8e43340cc9f611e7588521a66e4f659834ad7aef8d",
+    "failure_study.py": "d7ba3e82f3ed26a2613f23069fdc5579b58793a49e0b43752d6f61a86e7015eb",
+    "trace_metrics.py": "9c3b5274ccd9b4ab29a0ce5fbe1b83dd401d1e6913708a680881cd809ef7e29d"
+  },
+  "uv_lock_sha256": "efdacbce65c4b92981abca336da724cbd9a5557514316a016d0a9995b6b680e2",
+  "selection_policy": "One fixed development case per workload; no evaluation-dependent source selection",
+  "handwritten_replay_programs": 0,
+  "frozen_programs_sha256": "e1b177a404e572900f80f38b86adb95ec79f27d74e1f5ca4a4b1ba48e5086bbe",
+  "frozen_before_evaluation": "2026-11-22T23:42:21.230246+00:00"
+}

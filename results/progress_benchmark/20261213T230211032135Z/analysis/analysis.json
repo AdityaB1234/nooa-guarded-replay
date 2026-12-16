@@ -1,0 +1,4081 @@
+{
+ "run": "20261213T230211032135Z",
+ "seed": 5832030,
+ "resamples": 10000,
+ "notes": [
+  "Offline CIs resample captured programs (family x capture); per-family offline CIs rest on 3 programs.",
+  "When an arm accepted no wrong answer, no bootstrap interval is given; program_wrong_rate_upper95 is the exact one-sided 95% Clopper-Pearson bound on the share of accepting programs that produce any wrong answer.",
+  "Live paired CIs resample cases within family; all guarded calls use the capture-1 program of each family.",
+  "Break-even = (capture cost - one plain call) / mean (plain - guarded) saving per later call; capture 1 only."
+ ],
+ "offline_policies": [
+  {
+   "scope": "all",
+   "policy": "naive",
+   "programs": 12,
+   "attempted": 720,
+   "accepted": 475,
+   "accepted_correct": 475,
+   "accepted_wrong": 0,
+   "coverage": 0.6597,
+   "coverage_ci_low": 0.4236,
+   "coverage_ci_high": 0.8819,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 10,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.2589
+  },
+  {
+   "scope": "all",
+   "policy": "v1",
+   "programs": 12,
+   "attempted": 720,
+   "accepted": 475,
+   "accepted_correct": 475,
+   "accepted_wrong": 0,
+   "coverage": 0.6597,
+   "coverage_ci_low": 0.4167,
+   "coverage_ci_high": 0.8819,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 10,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.2589
+  },
+  {
+   "scope": "all",
+   "policy": "v2",
+   "programs": 12,
+   "attempted": 720,
+   "accepted": 370,
+   "accepted_correct": 370,
+   "accepted_wrong": 0,
+   "coverage": 0.5139,
+   "coverage_ci_low": 0.2917,
+   "coverage_ci_high": 0.7222,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 9,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.2831
+  },
+  {
+   "scope": "all",
+   "policy": "v3_no_numeric",
+   "programs": 12,
+   "attempted": 720,
+   "accepted": 420,
+   "accepted_correct": 420,
+   "accepted_wrong": 0,
+   "coverage": 0.5833,
+   "coverage_ci_low": 0.375,
+   "coverage_ci_high": 0.7778,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 10,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.2589
+  },
+  {
+   "scope": "all",
+   "policy": "v3_lineage_only",
+   "programs": 12,
+   "attempted": 720,
+   "accepted": 475,
+   "accepted_correct": 475,
+   "accepted_wrong": 0,
+   "coverage": 0.6597,
+   "coverage_ci_low": 0.4167,
+   "coverage_ci_high": 0.8819,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 10,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.2589
+  },
+  {
+   "scope": "all",
+   "policy": "schema_only",
+   "programs": 12,
+   "attempted": 720,
+   "accepted": 420,
+   "accepted_correct": 420,
+   "accepted_wrong": 0,
+   "coverage": 0.5833,
+   "coverage_ci_low": 0.3611,
+   "coverage_ci_high": 0.7778,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 10,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.2589
+  },
+  {
+   "scope": "all",
+   "policy": "v3",
+   "programs": 12,
+   "attempted": 720,
+   "accepted": 420,
+   "accepted_correct": 420,
+   "accepted_wrong": 0,
+   "coverage": 0.5833,
+   "coverage_ci_low": 0.3611,
+   "coverage_ci_high": 0.7778,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 10,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.2589
+  },
+  {
+   "scope": "aggregation",
+   "policy": "naive",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 180,
+   "accepted_correct": 180,
+   "accepted_wrong": 0,
+   "coverage": 1.0,
+   "coverage_ci_low": 1.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "aggregation",
+   "policy": "v1",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 180,
+   "accepted_correct": 180,
+   "accepted_wrong": 0,
+   "coverage": 1.0,
+   "coverage_ci_low": 1.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "aggregation",
+   "policy": "v2",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 150,
+   "accepted_correct": 150,
+   "accepted_wrong": 0,
+   "coverage": 0.8333,
+   "coverage_ci_low": 0.8333,
+   "coverage_ci_high": 0.8333,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "aggregation",
+   "policy": "v3_no_numeric",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 150,
+   "accepted_correct": 150,
+   "accepted_wrong": 0,
+   "coverage": 0.8333,
+   "coverage_ci_low": 0.8333,
+   "coverage_ci_high": 0.8333,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "aggregation",
+   "policy": "v3_lineage_only",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 180,
+   "accepted_correct": 180,
+   "accepted_wrong": 0,
+   "coverage": 1.0,
+   "coverage_ci_low": 1.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "aggregation",
+   "policy": "schema_only",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 150,
+   "accepted_correct": 150,
+   "accepted_wrong": 0,
+   "coverage": 0.8333,
+   "coverage_ci_low": 0.8333,
+   "coverage_ci_high": 0.8333,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "aggregation",
+   "policy": "v3",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 150,
+   "accepted_correct": 150,
+   "accepted_wrong": 0,
+   "coverage": 0.8333,
+   "coverage_ci_low": 0.8333,
+   "coverage_ci_high": 0.8333,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "date_formats",
+   "policy": "naive",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 100,
+   "accepted_correct": 100,
+   "accepted_wrong": 0,
+   "coverage": 0.5556,
+   "coverage_ci_low": 0.3333,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "date_formats",
+   "policy": "v1",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 100,
+   "accepted_correct": 100,
+   "accepted_wrong": 0,
+   "coverage": 0.5556,
+   "coverage_ci_low": 0.3333,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "date_formats",
+   "policy": "v2",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 100,
+   "accepted_correct": 100,
+   "accepted_wrong": 0,
+   "coverage": 0.5556,
+   "coverage_ci_low": 0.3333,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "date_formats",
+   "policy": "v3_no_numeric",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 100,
+   "accepted_correct": 100,
+   "accepted_wrong": 0,
+   "coverage": 0.5556,
+   "coverage_ci_low": 0.3333,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "date_formats",
+   "policy": "v3_lineage_only",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 100,
+   "accepted_correct": 100,
+   "accepted_wrong": 0,
+   "coverage": 0.5556,
+   "coverage_ci_low": 0.3333,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "date_formats",
+   "policy": "schema_only",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 100,
+   "accepted_correct": 100,
+   "accepted_wrong": 0,
+   "coverage": 0.5556,
+   "coverage_ci_low": 0.3333,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "date_formats",
+   "policy": "v3",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 100,
+   "accepted_correct": 100,
+   "accepted_wrong": 0,
+   "coverage": 0.5556,
+   "coverage_ci_low": 0.3333,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "invoice_text",
+   "policy": "naive",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 60,
+   "accepted_correct": 60,
+   "accepted_wrong": 0,
+   "coverage": 0.3333,
+   "coverage_ci_low": 0.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 1,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.95
+  },
+  {
+   "scope": "invoice_text",
+   "policy": "v1",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 60,
+   "accepted_correct": 60,
+   "accepted_wrong": 0,
+   "coverage": 0.3333,
+   "coverage_ci_low": 0.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 1,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.95
+  },
+  {
+   "scope": "invoice_text",
+   "policy": "v2",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 60,
+   "accepted_correct": 60,
+   "accepted_wrong": 0,
+   "coverage": 0.3333,
+   "coverage_ci_low": 0.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 1,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.95
+  },
+  {
+   "scope": "invoice_text",
+   "policy": "v3_no_numeric",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 60,
+   "accepted_correct": 60,
+   "accepted_wrong": 0,
+   "coverage": 0.3333,
+   "coverage_ci_low": 0.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 1,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.95
+  },
+  {
+   "scope": "invoice_text",
+   "policy": "v3_lineage_only",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 60,
+   "accepted_correct": 60,
+   "accepted_wrong": 0,
+   "coverage": 0.3333,
+   "coverage_ci_low": 0.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 1,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.95
+  },
+  {
+   "scope": "invoice_text",
+   "policy": "schema_only",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 60,
+   "accepted_correct": 60,
+   "accepted_wrong": 0,
+   "coverage": 0.3333,
+   "coverage_ci_low": 0.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 1,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.95
+  },
+  {
+   "scope": "invoice_text",
+   "policy": "v3",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 60,
+   "accepted_correct": 60,
+   "accepted_wrong": 0,
+   "coverage": 0.3333,
+   "coverage_ci_low": 0.0,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 1,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.95
+  },
+  {
+   "scope": "length_units",
+   "policy": "naive",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 135,
+   "accepted_correct": 135,
+   "accepted_wrong": 0,
+   "coverage": 0.75,
+   "coverage_ci_low": 0.25,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "length_units",
+   "policy": "v1",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 135,
+   "accepted_correct": 135,
+   "accepted_wrong": 0,
+   "coverage": 0.75,
+   "coverage_ci_low": 0.25,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "length_units",
+   "policy": "v2",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 60,
+   "accepted_correct": 60,
+   "accepted_wrong": 0,
+   "coverage": 0.3333,
+   "coverage_ci_low": 0.0,
+   "coverage_ci_high": 0.8333,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 2,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.7764
+  },
+  {
+   "scope": "length_units",
+   "policy": "v3_no_numeric",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 110,
+   "accepted_correct": 110,
+   "accepted_wrong": 0,
+   "coverage": 0.6111,
+   "coverage_ci_low": 0.1667,
+   "coverage_ci_high": 0.8333,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "length_units",
+   "policy": "v3_lineage_only",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 135,
+   "accepted_correct": 135,
+   "accepted_wrong": 0,
+   "coverage": 0.75,
+   "coverage_ci_low": 0.25,
+   "coverage_ci_high": 1.0,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "length_units",
+   "policy": "schema_only",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 110,
+   "accepted_correct": 110,
+   "accepted_wrong": 0,
+   "coverage": 0.6111,
+   "coverage_ci_low": 0.1667,
+   "coverage_ci_high": 0.8333,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  },
+  {
+   "scope": "length_units",
+   "policy": "v3",
+   "programs": 3,
+   "attempted": 180,
+   "accepted": 110,
+   "accepted_correct": 110,
+   "accepted_wrong": 0,
+   "coverage": 0.6111,
+   "coverage_ci_low": 0.1667,
+   "coverage_ci_high": 0.8333,
+   "wrong_per_accepted": 0.0,
+   "wrong_per_accepted_ci_low": null,
+   "wrong_per_accepted_ci_high": null,
+   "programs_accepting": 3,
+   "programs_with_any_wrong": 0,
+   "program_wrong_rate_upper95": 0.6316
+  }
+ ],
+ "offline_categories": [
+  {
+   "family": "aggregation",
+   "category": "all_paid",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_paid",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_paid",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_paid",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_paid",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_paid",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_paid",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_unpaid",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_unpaid",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_unpaid",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_unpaid",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_unpaid",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_unpaid",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "all_unpaid",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "duplicates",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "duplicates",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "duplicates",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "duplicates",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "duplicates",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "duplicates",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "duplicates",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "empty",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "empty",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "empty",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "empty",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "empty",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "empty",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "empty",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "extra_fields",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "extra_fields",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "extra_fields",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "extra_fields",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "extra_fields",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "extra_fields",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "extra_fields",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "large_integer",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "large_integer",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "large_integer",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "large_integer",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "large_integer",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "large_integer",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "large_integer",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "long_list",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "long_list",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "long_list",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "long_list",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "long_list",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "long_list",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "long_list",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "mixed",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "mixed",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "mixed",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "mixed",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "mixed",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "mixed",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "mixed",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "reordered",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "reordered",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "reordered",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "reordered",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "reordered",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "reordered",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "reordered",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_paid",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_paid",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_paid",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_paid",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_paid",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_paid",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_paid",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_unpaid",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_unpaid",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_unpaid",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_unpaid",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_unpaid",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_unpaid",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "single_unpaid",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "zero",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "zero",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "zero",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "zero",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "zero",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "zero",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "aggregation",
+   "category": "zero",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_leap",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_leap",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_leap",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_leap",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_leap",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_leap",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_leap",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_month_end",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_month_end",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_month_end",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_month_end",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_month_end",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_month_end",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_month_end",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_year_end",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_year_end",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_year_end",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_year_end",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_year_end",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_year_end",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "english_year_end",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_leap",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_leap",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_leap",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_leap",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_leap",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_leap",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_leap",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_month_end",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_month_end",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_month_end",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_month_end",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_month_end",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_month_end",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_month_end",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_year_end",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_year_end",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_year_end",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_year_end",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_year_end",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_year_end",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "iso_year_end",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_ambiguous",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_ambiguous",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_ambiguous",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_ambiguous",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_ambiguous",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_ambiguous",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_ambiguous",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_month_end",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_month_end",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_month_end",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_month_end",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_month_end",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_month_end",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_month_end",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_year_end",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_year_end",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_year_end",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_year_end",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_year_end",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_year_end",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "date_formats",
+   "category": "us_year_end",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "amount_due",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "amount_due",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "amount_due",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "amount_due",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "amount_due",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "amount_due",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "amount_due",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "balance_grouped",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "balance_grouped",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "balance_grouped",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "balance_grouped",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "balance_grouped",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "balance_grouped",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "balance_grouped",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "distractors",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "distractors",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "distractors",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "distractors",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "distractors",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "distractors",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "distractors",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "grand_total",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "grand_total",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "grand_total",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "grand_total",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "grand_total",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "grand_total",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "grand_total",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "lowercase",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "lowercase",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "lowercase",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "lowercase",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "lowercase",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "lowercase",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "lowercase",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "no_colon",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "no_colon",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "no_colon",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "no_colon",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "no_colon",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "no_colon",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "no_colon",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_due",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_due",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_due",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_due",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_due",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_due",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_due",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_grand",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_grand",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_grand",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_grand",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_grand",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_grand",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "priority_grand",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "total_only",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "total_only",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "total_only",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "total_only",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "total_only",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "total_only",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "total_only",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "uppercase",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "uppercase",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "uppercase",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "uppercase",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "uppercase",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "uppercase",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "uppercase",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "usd_marker",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "usd_marker",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "usd_marker",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "usd_marker",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "usd_marker",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "usd_marker",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "usd_marker",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "whitespace",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "whitespace",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "whitespace",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "whitespace",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "whitespace",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "whitespace",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "invoice_text",
+   "category": "whitespace",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "centimeters",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "centimeters",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "centimeters",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "centimeters",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "centimeters",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "centimeters",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "centimeters",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "duplicates",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "duplicates",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "duplicates",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "duplicates",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "duplicates",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "duplicates",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "duplicates",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "empty",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "empty",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "empty",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "empty",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "empty",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "empty",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "empty",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "extra_fields",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "extra_fields",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "extra_fields",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "extra_fields",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "extra_fields",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "extra_fields",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "extra_fields",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 0,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "float_boundary",
+   "policy": "naive",
+   "targeted_regression": true,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "float_boundary",
+   "policy": "schema_only",
+   "targeted_regression": true,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "float_boundary",
+   "policy": "v1",
+   "targeted_regression": true,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "float_boundary",
+   "policy": "v2",
+   "targeted_regression": true,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "float_boundary",
+   "policy": "v3",
+   "targeted_regression": true,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "float_boundary",
+   "policy": "v3_lineage_only",
+   "targeted_regression": true,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "float_boundary",
+   "policy": "v3_no_numeric",
+   "targeted_regression": true,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "fraction_centimeters",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "fraction_centimeters",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "fraction_centimeters",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "fraction_centimeters",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "fraction_centimeters",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "fraction_centimeters",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "fraction_centimeters",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "large_decimal",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "large_decimal",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "large_decimal",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "large_decimal",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "large_decimal",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "large_decimal",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "large_decimal",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "meters",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "meters",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "meters",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "meters",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "meters",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "meters",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "meters",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "millimeters",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "millimeters",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "millimeters",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "millimeters",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "millimeters",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "millimeters",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "millimeters",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "mixed",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "mixed",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "mixed",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "mixed",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "mixed",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "mixed",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "mixed",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "reordered",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "reordered",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "reordered",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "reordered",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 5,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "reordered",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "reordered",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "reordered",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "zero",
+   "policy": "naive",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "zero",
+   "policy": "schema_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "zero",
+   "policy": "v1",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "zero",
+   "policy": "v2",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 10,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "zero",
+   "policy": "v3",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "zero",
+   "policy": "v3_lineage_only",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  },
+  {
+   "family": "length_units",
+   "category": "zero",
+   "policy": "v3_no_numeric",
+   "targeted_regression": false,
+   "attempted": 15,
+   "accepted": 15,
+   "accepted_wrong": 0
+  }
+ ],
+ "live_arms": [
+  {
+   "scope": "all",
+   "arm": "plain",
+   "cases": 48,
+   "correct": 48,
+   "errors": 0,
+   "warm_hits": 0,
+   "model_requests": 55,
+   "total_tokens": 145443,
+   "median_seconds": 5.315,
+   "p95_seconds": 14.124,
+   "total_seconds": 320.8
+  },
+  {
+   "scope": "all",
+   "arm": "guarded",
+   "cases": 48,
+   "correct": 48,
+   "errors": 0,
+   "warm_hits": 24,
+   "model_requests": 31,
+   "total_tokens": 83411,
+   "median_seconds": 1.116,
+   "p95_seconds": 14.072,
+   "total_seconds": 199.1
+  },
+  {
+   "scope": "aggregation",
+   "arm": "plain",
+   "cases": 12,
+   "correct": 12,
+   "errors": 0,
+   "warm_hits": 0,
+   "model_requests": 12,
+   "total_tokens": 30175,
+   "median_seconds": 2.598,
+   "p95_seconds": 3.533,
+   "total_seconds": 32.1
+  },
+  {
+   "scope": "aggregation",
+   "arm": "guarded",
+   "cases": 12,
+   "correct": 12,
+   "errors": 0,
+   "warm_hits": 10,
+   "model_requests": 2,
+   "total_tokens": 5165,
+   "median_seconds": 0.075,
+   "p95_seconds": 3.475,
+   "total_seconds": 7.8
+  },
+  {
+   "scope": "date_formats",
+   "arm": "plain",
+   "cases": 12,
+   "correct": 12,
+   "errors": 0,
+   "warm_hits": 0,
+   "model_requests": 12,
+   "total_tokens": 29584,
+   "median_seconds": 4.944,
+   "p95_seconds": 7.904,
+   "total_seconds": 62.1
+  },
+  {
+   "scope": "date_formats",
+   "arm": "guarded",
+   "cases": 12,
+   "correct": 12,
+   "errors": 0,
+   "warm_hits": 4,
+   "model_requests": 8,
+   "total_tokens": 19323,
+   "median_seconds": 3.937,
+   "p95_seconds": 12.404,
+   "total_seconds": 52.1
+  },
+  {
+   "scope": "invoice_text",
+   "arm": "plain",
+   "cases": 12,
+   "correct": 12,
+   "errors": 0,
+   "warm_hits": 0,
+   "model_requests": 19,
+   "total_tokens": 54385,
+   "median_seconds": 11.584,
+   "p95_seconds": 17.274,
+   "total_seconds": 147.7
+  },
+  {
+   "scope": "invoice_text",
+   "arm": "guarded",
+   "cases": 12,
+   "correct": 12,
+   "errors": 0,
+   "warm_hits": 0,
+   "model_requests": 19,
+   "total_tokens": 53962,
+   "median_seconds": 11.213,
+   "p95_seconds": 15.13,
+   "total_seconds": 130.5
+  },
+  {
+   "scope": "length_units",
+   "arm": "plain",
+   "cases": 12,
+   "correct": 12,
+   "errors": 0,
+   "warm_hits": 0,
+   "model_requests": 12,
+   "total_tokens": 31299,
+   "median_seconds": 6.242,
+   "p95_seconds": 10.862,
+   "total_seconds": 78.8
+  },
+  {
+   "scope": "length_units",
+   "arm": "guarded",
+   "cases": 12,
+   "correct": 12,
+   "errors": 0,
+   "warm_hits": 10,
+   "model_requests": 2,
+   "total_tokens": 4961,
+   "median_seconds": 0.082,
+   "p95_seconds": 3.841,
+   "total_seconds": 8.8
+  }
+ ],
+ "live_paired_savings": [
+  {
+   "scope": "all",
+   "metric": "model_requests",
+   "cases": 48,
+   "mean_saving_per_call": 0.5,
+   "ci_low": 0.354,
+   "ci_high": 0.646
+  },
+  {
+   "scope": "all",
+   "metric": "total_tokens",
+   "cases": 48,
+   "mean_saving_per_call": 1292.333,
+   "ci_low": 899.57,
+   "ci_high": 1694.082
+  },
+  {
+   "scope": "all",
+   "metric": "seconds",
+   "cases": 48,
+   "mean_saving_per_call": 2.535,
+   "ci_low": 1.397,
+   "ci_high": 3.616
+  },
+  {
+   "scope": "aggregation",
+   "metric": "model_requests",
+   "cases": 12,
+   "mean_saving_per_call": 0.833,
+   "ci_low": 0.583,
+   "ci_high": 1.0
+  },
+  {
+   "scope": "aggregation",
+   "metric": "total_tokens",
+   "cases": 12,
+   "mean_saving_per_call": 2084.167,
+   "ci_low": 1459.831,
+   "ci_high": 2530.921
+  },
+  {
+   "scope": "aggregation",
+   "metric": "seconds",
+   "cases": 12,
+   "mean_saving_per_call": 2.032,
+   "ci_low": 1.121,
+   "ci_high": 2.788
+  },
+  {
+   "scope": "date_formats",
+   "metric": "model_requests",
+   "cases": 12,
+   "mean_saving_per_call": 0.333,
+   "ci_low": 0.083,
+   "ci_high": 0.583
+  },
+  {
+   "scope": "date_formats",
+   "metric": "total_tokens",
+   "cases": 12,
+   "mean_saving_per_call": 855.083,
+   "ci_low": 241.496,
+   "ci_high": 1484.252
+  },
+  {
+   "scope": "date_formats",
+   "metric": "seconds",
+   "cases": 12,
+   "mean_saving_per_call": 0.837,
+   "ci_low": -2.505,
+   "ci_high": 3.485
+  },
+  {
+   "scope": "invoice_text",
+   "metric": "model_requests",
+   "cases": 12,
+   "mean_saving_per_call": 0,
+   "ci_low": -0.417,
+   "ci_high": 0.417
+  },
+  {
+   "scope": "invoice_text",
+   "metric": "total_tokens",
+   "cases": 12,
+   "mean_saving_per_call": 35.25,
+   "ci_low": -1237.925,
+   "ci_high": 1332.223
+  },
+  {
+   "scope": "invoice_text",
+   "metric": "seconds",
+   "cases": 12,
+   "mean_saving_per_call": 1.436,
+   "ci_low": -1.031,
+   "ci_high": 4.104
+  },
+  {
+   "scope": "length_units",
+   "metric": "model_requests",
+   "cases": 12,
+   "mean_saving_per_call": 0.833,
+   "ci_low": 0.583,
+   "ci_high": 1.0
+  },
+  {
+   "scope": "length_units",
+   "metric": "total_tokens",
+   "cases": 12,
+   "mean_saving_per_call": 2194.833,
+   "ci_low": 1544.5,
+   "ci_high": 2641.75
+  },
+  {
+   "scope": "length_units",
+   "metric": "seconds",
+   "cases": 12,
+   "mean_saving_per_call": 5.834,
+   "ci_low": 4.245,
+   "ci_high": 7.536
+  }
+ ],
+ "live_guarded_routes": [
+  {
+   "family": "aggregation",
+   "route": "fallback:cache_miss",
+   "cases": 2,
+   "correct": 2
+  },
+  {
+   "family": "aggregation",
+   "route": "warm_hit",
+   "cases": 10,
+   "correct": 10
+  },
+  {
+   "family": "date_formats",
+   "route": "fallback:replay_rejected",
+   "cases": 8,
+   "correct": 8
+  },
+  {
+   "family": "date_formats",
+   "route": "warm_hit",
+   "cases": 4,
+   "correct": 4
+  },
+  {
+   "family": "invoice_text",
+   "route": "fallback:cache_miss",
+   "cases": 12,
+   "correct": 12
+  },
+  {
+   "family": "length_units",
+   "route": "fallback:cache_miss",
+   "cases": 2,
+   "correct": 2
+  },
+  {
+   "family": "length_units",
+   "route": "warm_hit",
+   "cases": 10,
+   "correct": 10
+  }
+ ],
+ "latency": [
+  {
+   "group": "plain",
+   "calls": 48,
+   "min": 1.679,
+   "p25": 3.537,
+   "median": 5.315,
+   "p75": 9.794,
+   "p95": 14.124,
+   "max": 19.792
+  },
+  {
+   "group": "guarded warm hit",
+   "calls": 24,
+   "min": 0.046,
+   "p25": 0.062,
+   "median": 0.072,
+   "p75": 0.079,
+   "p95": 0.103,
+   "max": 0.133
+  },
+  {
+   "group": "guarded fallback",
+   "calls": 24,
+   "min": 2.099,
+   "p25": 4.282,
+   "median": 7.087,
+   "p75": 11.348,
+   "p95": 15.739,
+   "max": 19.106
+  }
+ ],
+ "break_even": [
+  {
+   "scope": "aggregation",
+   "calls": 12,
+   "model_requests_capture_cost": 1,
+   "model_requests_extra_over_plain": 0,
+   "model_requests_mean_saving_per_call": 0.833,
+   "model_requests_break_even_calls": 0,
+   "total_tokens_capture_cost": 2464,
+   "total_tokens_extra_over_plain": -50.583,
+   "total_tokens_mean_saving_per_call": 2084.167,
+   "total_tokens_break_even_calls": 0,
+   "seconds_capture_cost": 12.347,
+   "seconds_extra_over_plain": 9.668,
+   "seconds_mean_saving_per_call": 2.032,
+   "seconds_break_even_calls": 4.76
+  },
+  {
+   "scope": "date_formats",
+   "calls": 12,
+   "model_requests_capture_cost": 1,
+   "model_requests_extra_over_plain": 0,
+   "model_requests_mean_saving_per_call": 0.333,
+   "model_requests_break_even_calls": 0,
+   "total_tokens_capture_cost": 2368,
+   "total_tokens_extra_over_plain": -97.333,
+   "total_tokens_mean_saving_per_call": 855.083,
+   "total_tokens_break_even_calls": 0,
+   "seconds_capture_cost": 7.039,
+   "seconds_extra_over_plain": 1.863,
+   "seconds_mean_saving_per_call": 0.837,
+   "seconds_break_even_calls": 2.23
+  },
+  {
+   "scope": "invoice_text",
+   "calls": 12,
+   "model_requests_capture_cost": 2,
+   "model_requests_extra_over_plain": 0.417,
+   "model_requests_mean_saving_per_call": 0,
+   "model_requests_break_even_calls": null,
+   "total_tokens_capture_cost": 5752,
+   "total_tokens_extra_over_plain": 1219.917,
+   "total_tokens_mean_saving_per_call": 35.25,
+   "total_tokens_break_even_calls": 34.61,
+   "seconds_capture_cost": 13.603,
+   "seconds_extra_over_plain": 1.292,
+   "seconds_mean_saving_per_call": 1.436,
+   "seconds_break_even_calls": 0.9
+  },
+  {
+   "scope": "length_units",
+   "calls": 12,
+   "model_requests_capture_cost": 1,
+   "model_requests_extra_over_plain": 0,
+   "model_requests_mean_saving_per_call": 0.833,
+   "model_requests_break_even_calls": 0,
+   "total_tokens_capture_cost": 2666,
+   "total_tokens_extra_over_plain": 57.75,
+   "total_tokens_mean_saving_per_call": 2194.833,
+   "total_tokens_break_even_calls": 0.03,
+   "seconds_capture_cost": 13.443,
+   "seconds_extra_over_plain": 6.876,
+   "seconds_mean_saving_per_call": 5.834,
+   "seconds_break_even_calls": 1.18
+  },
+  {
+   "scope": "all",
+   "calls": 48,
+   "model_requests_capture_cost": 5,
+   "model_requests_extra_over_plain": 0.417,
+   "model_requests_mean_saving_per_call": 0.5,
+   "model_requests_break_even_calls": 0.83,
+   "total_tokens_capture_cost": 13250,
+   "total_tokens_extra_over_plain": 1129.75,
+   "total_tokens_mean_saving_per_call": 1292.333,
+   "total_tokens_break_even_calls": 0.87,
+   "seconds_capture_cost": 46.432,
+   "seconds_extra_over_plain": 19.699,
+   "seconds_mean_saving_per_call": 2.535,
+   "seconds_break_even_calls": 7.77
+  }
+ ]
+}

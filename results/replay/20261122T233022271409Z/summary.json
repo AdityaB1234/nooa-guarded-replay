@@ -1,0 +1,47 @@
+{
+  "evaluation_cases": 16,
+  "baseline_correct": 16,
+  "replay_correct": 16,
+  "replay_accuracy": 1.0,
+  "replay_errors": 0,
+  "type_valid_reuses": 16,
+  "false_reuses": 0,
+  "false_reuse_rate_among_type_valid_reuses": 0.0,
+  "false_reuse_definition": "Replay returns an int but is wrong on a case where recorded plain NOOA was correct",
+  "baseline_model_requests": 16,
+  "replay_model_requests": 0,
+  "new_model_requests_for_experiment": 0,
+  "baseline_total_tokens": 31232,
+  "replay_total_tokens": 0,
+  "baseline_method_seconds": {
+    "count": 16,
+    "mean": 3.4535876875,
+    "median": 2.095857,
+    "p95": 16.874229,
+    "min": 1.234156,
+    "max": 16.874229,
+    "sum": 55.257403
+  },
+  "replay_end_to_end_seconds": {
+    "count": 16,
+    "mean": 0.04681981256726431,
+    "median": 0.04691218750667758,
+    "p95": 0.0483890000032261,
+    "min": 0.04493637499399483,
+    "max": 0.0483890000032261,
+    "sum": 0.7491170010762289
+  },
+  "replay_execution_only_seconds": {
+    "count": 16,
+    "mean": 5.466059519676492e-06,
+    "median": 4.312489181756973e-06,
+    "p95": 1.4999997802078724e-05,
+    "min": 2.7919886633753777e-06,
+    "max": 1.4999997802078724e-05,
+    "sum": 8.745695231482387e-05
+  },
+  "median_latency_ratio_baseline_to_replay": 44.67617289647112,
+  "extraction_and_development_validation_seconds": 0.06015554099576548,
+  "replay_total_with_build_seconds": 0.8092725420719944,
+  "incorrect_case_ids": []
+}

@@ -1,0 +1,33 @@
+NOOA Guarded Replay: admission check and fallback
+Run: /Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/checked_replay/20261123T012202788574Z
+Policy: literal_argument_overwrite_v1
+Evaluation cases: 18
+Recorded plain NOOA: 18 correct; 20 model requests
+Recorded naive replay: 12 correct; 0 model requests
+Checked replay + actual fallback: 18 correct; 7 model requests
+Answered by replay: 12
+Answered via fallback: 6
+Checked false reuses: 0
+Checked operational errors: 0
+New reported tokens: 17813
+
+Admission decisions:
+  invoice_text: admitted=False; literal_argument_overwrite
+  date_formats: admitted=True; no targeted pattern found
+  length_units: admitted=True; no targeted pattern found
+
+Interpretation:
+The rule inspects source code only and is computed once per candidate before execution.
+Routing receives no reference answer. Expected answers are used only after the route finishes.
+Rejected entries use new, live NOOA calls with unchanged task contracts; historical answers are not substituted.
+Replay execution/type failures also fall back. A wrong integer can still pass this narrow rule.
+Literal overwrites of the original argument are rejected; unrelated constants and format strings remain allowed.
+This is a targeted v1 admission rule, not full provenance/taint analysis or a proof of general correctness.
+It can miss aliases, computed constants, helper-mediated overwrites, and hard-coded return values.
+It can conservatively reject an overwrite even when an earlier alias preserved the real input.
+These are previously inspected regression cases, not a new blind generalization evaluation.
+Plain and naive comparison records are historical; checked fallback calls were run anew.
+Actual request counts can differ across fresh calls. One method call may issue multiple model requests.
+Fallback outputs are not re-cached. Original frozen code and the earlier study remain unchanged.
+Historical cache-building cost is excluded from all three evaluation request counts.
+No dollar prices are inferred. This standalone runner is not yet a NOOA strategy plugin.

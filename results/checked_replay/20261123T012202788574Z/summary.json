@@ -1,0 +1,44 @@
+{
+  "evaluation_cases": 18,
+  "plain_nooa_correct": 18,
+  "naive_replay_correct": 12,
+  "checked_correct": 18,
+  "checked_accuracy": 1.0,
+  "replay_cases": 12,
+  "fallback_cases": 6,
+  "admission_rejection_cases": 6,
+  "runtime_fallback_cases": 0,
+  "checked_errors": 0,
+  "checked_false_reuses": 0,
+  "plain_nooa_model_backed_cases": 18,
+  "plain_nooa_model_requests": 20,
+  "naive_replay_model_requests": 0,
+  "checked_model_requests": 7,
+  "checked_total_tokens": 17813,
+  "observed_request_reduction_vs_recorded_plain": 0.65,
+  "sum_checked_route_seconds": 37.986817915865686,
+  "incorrect_case_ids": [],
+  "by_workload": {
+    "date_formats": {
+      "cases": 6,
+      "correct": 6,
+      "replay_cases": 6,
+      "fallback_cases": 0,
+      "model_requests": 0
+    },
+    "invoice_text": {
+      "cases": 6,
+      "correct": 6,
+      "replay_cases": 0,
+      "fallback_cases": 6,
+      "model_requests": 7
+    },
+    "length_units": {
+      "cases": 6,
+      "correct": 6,
+      "replay_cases": 6,
+      "fallback_cases": 0,
+      "model_requests": 0
+    }
+  }
+}

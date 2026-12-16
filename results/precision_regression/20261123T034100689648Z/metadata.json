@@ -1,0 +1,13 @@
+{
+  "mode": "post_failure_numeric_guard_regression",
+  "model": "openai/nvidia/nemotron-3-ultra-550b-a55b",
+  "scope": "Developed after observing the v2 numeric failure. This is a targeted regression, not blind validation.",
+  "source_sha256": {
+    "benchmark_agent.py": "9d475641aead2d305ec8e44b77710ee540e32156d2090ad9776fd4d7ea735b3b",
+    "precision.py": "17ebb9ecc4e684371fed75996dcf007a165fef7cc12a4ffeca43f01690ee7acb",
+    "program_cache.py": "8c882f2ad46aa13ce58993e83e7cc157ef9f4d5e68ec57726412519fc0f144f1",
+    "program_executor.py": "d5836de9afe657842bb698775a9cd4afbe609943c210c8471687f12c9e519ec2",
+    "provenance.py": "40e37bac93ea803d2ee0cfaff96014a04930cbe9ca15640b92e12439d65bead2",
+    "strategy.py": "4318941955f9f6889926a212d427421b879bd797af660851f66368016f12f285"
+  }
+}

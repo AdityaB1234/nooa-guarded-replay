@@ -1,0 +1,19 @@
+{
+  "mode": "live_runtime_integration_regression",
+  "model": "openai/nvidia/nemotron-3-ultra-550b-a55b",
+  "alias": "baseline",
+  "scope": "12 integration cases across 3 fixed pure task contracts; not a blind benchmark or speedup study",
+  "max_model_calls": 12,
+  "request_pacing_rpm": 24,
+  "implementation_sha256": "16d5d6f17155c4485878770de38b01c18b3fbae9169db093c7464dc62e9c237b",
+  "started": "20261123T020703865014Z",
+  "source_sha256": {
+    "strategy.py": "4318941955f9f6889926a212d427421b879bd797af660851f66368016f12f285",
+    "provenance.py": "40e37bac93ea803d2ee0cfaff96014a04930cbe9ca15640b92e12439d65bead2",
+    "program_cache.py": "8c882f2ad46aa13ce58993e83e7cc157ef9f4d5e68ec57726412519fc0f144f1",
+    "program_executor.py": "d5836de9afe657842bb698775a9cd4afbe609943c210c8471687f12c9e519ec2",
+    "format_executor.py": "5f1d25fcdd799a8c8c680a5c7cbe364e71852bc7bd088b46131199dac2b2f0d0",
+    "trace_metrics.py": "9c3b5274ccd9b4ab29a0ce5fbe1b83dd401d1e6913708a680881cd809ef7e29d",
+    "runtime_validation.py": "97c3ffbed2a4f1e1bf0f23793bf54bb79e75544cb9aeb674774ab34a71d19d6e"
+  }
+}

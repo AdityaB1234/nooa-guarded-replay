@@ -1,0 +1,8 @@
+{
+  "cases": 4,
+  "correct": 3,
+  "model_requests": 4,
+  "output_directory": "/Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/precision_regression/20261123T034100689648Z",
+  "replay_cases": 0,
+  "scope": "Post-failure targeted regression; not an independent held-out result."
+}

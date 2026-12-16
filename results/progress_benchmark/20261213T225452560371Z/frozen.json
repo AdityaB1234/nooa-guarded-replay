@@ -1,0 +1,10 @@
+{
+  "cache_fingerprints": {
+    "1": "77d96932c4687cee0264c884dead46d0ea14b5f76e498a696a19ef61af457149",
+    "2": "54c7ecd1f29f6d0e0db80f0e8d152157d79c86d08e6f7fc90b2cb8c09c68d9fe",
+    "3": "1478c14586069c8272026e68644e6bfff9fa06e30cc9d91cb366acb870b1ecbf"
+  },
+  "captures.jsonl_sha256": "8ea3e8c935b70d2c00825a2b13cda59ca33e61df456345ff47ef8569cc32e13a",
+  "frozen_at": "2026-12-13T22:56:21.830208+00:00",
+  "programs.json_sha256": "c6bd93d7da933ae80925f17569f1206a26489ceab95b2d1d89d92a12c0bf9a5f"
+}

@@ -1,0 +1,23 @@
+NOOA Guarded Replay: initial baseline
+Model: openai/nvidia/nemotron-3-ultra-550b-a55b
+Calls completed: 20/20
+Correct: 20 (100.0%)
+Operational errors: 0
+Actual model requests: 20
+Reported total tokens: 38315
+Generated Python cells: 19
+Calls without generated Python: 1
+Mean method latency: 3.203 s
+Median method latency: 1.988 s
+P95 method latency (nearest rank): 4.693 s
+Development: 4/4 correct
+Evaluation: 16/16 correct
+
+Scope: one synthetic invoice workload, one model, sequential calls, fresh agent per call.
+All cases use the same valid schema. Malformed inputs and other workloads are not evaluated.
+Four development cases are reserved for future cache construction; sixteen are evaluation cases.
+This run does not construct a code cache or claim a speedup or false-reuse rate.
+Method latency excludes client setup and trace/report writing; network and inference are included.
+Repeated calls can vary even at temperature zero. One repeat is an initial measurement.
+Missing token usage is null, not zero. Reasoning tokens are included in completion tokens.
+Provider pricing is not configured; token usage is reported instead.

@@ -1,0 +1,6 @@
+{
+  "cells": [
+    "# Compute total length in millimeters\ntotal_mm = 0\nfor record in value:\n    amount = record['amount']\n    unit = record['unit']\n    \n    if unit == 'mm':\n        factor = 1\n    elif unit == 'cm':\n        factor = 10\n    elif unit == 'm':\n        factor = 1000\n    else:\n        raise ValueError(f\"Unknown unit: {unit}\")\n    \n    # Convert decimal string to integer millimeters\n    # Since amount is a decimal string, we can use Decimal for exact arithmetic\n    from decimal import Decimal\n    amount_mm = int(Decimal(amount) * factor)\n    total_mm += amount_mm\n\nprint(f\"Total: {total_mm} mm\")\nreturn_result(total_mm)"
+  ],
+  "source_trace": "/Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/precision_regression/20261123T034300672281Z/traces/precision-20261123T034300672281Z-unit-cold.nooa.jsonl"
+}

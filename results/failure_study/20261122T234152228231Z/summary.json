@@ -1,0 +1,48 @@
+{
+  "evaluation_cases": 18,
+  "fresh_nooa_correct": 18,
+  "eligible_replay_cases": 18,
+  "replay_correct": 12,
+  "confirmed_false_reuses": 6,
+  "confirmed_replay_exceptions": 0,
+  "confirmed_replay_type_failures": 0,
+  "source_ineligible_cases": 0,
+  "fresh_nooa_incorrect_cases": 0,
+  "development_model_requests": 3,
+  "evaluation_model_requests": 20,
+  "replay_model_requests": 0,
+  "handwritten_replay_programs": 0,
+  "by_workload": {
+    "date_formats": {
+      "cases": 6,
+      "fresh_correct": 6,
+      "replay_correct": 6,
+      "false_reuses": 0,
+      "exceptions": 0,
+      "type_failures": 0,
+      "source_ineligible": 0
+    },
+    "invoice_text": {
+      "cases": 6,
+      "fresh_correct": 6,
+      "replay_correct": 0,
+      "false_reuses": 6,
+      "exceptions": 0,
+      "type_failures": 0,
+      "source_ineligible": 0
+    },
+    "length_units": {
+      "cases": 6,
+      "fresh_correct": 6,
+      "replay_correct": 6,
+      "false_reuses": 0,
+      "exceptions": 0,
+      "type_failures": 0,
+      "source_ineligible": 0
+    }
+  },
+  "type_valid_replay_cases": 18,
+  "false_reuse_rate_among_type_valid_reuses": 0.3333333333333333,
+  "total_model_requests": 23,
+  "reported_total_tokens": 55528
+}

@@ -1,0 +1,33 @@
+{
+  "invoice_text": {
+    "policy": "literal_argument_overwrite_v1",
+    "admitted": false,
+    "argument": "value",
+    "findings": [
+      {
+        "kind": "literal_argument_overwrite",
+        "line": 4,
+        "argument": "value",
+        "statement": "value = '''Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00'''"
+      }
+    ],
+    "source_sha256": "b16003e2ecc5d82e67dc7acd6f7f5cc2bac21689fe1097dee2579eb291bb0f7f",
+    "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent"
+  },
+  "date_formats": {
+    "policy": "literal_argument_overwrite_v1",
+    "admitted": true,
+    "argument": "value",
+    "findings": [],
+    "source_sha256": "dee4d64f6dffa99565399c11be7d8769ce7bdca0299bcc7c1f1b2f4578fb853d",
+    "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent"
+  },
+  "length_units": {
+    "policy": "literal_argument_overwrite_v1",
+    "admitted": true,
+    "argument": "value",
+    "findings": [],
+    "source_sha256": "e5a754d5c7fb21c111a687c57551f7c1a0120bda7e0232976a5e4e0c53580850",
+    "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent"
+  }
+}

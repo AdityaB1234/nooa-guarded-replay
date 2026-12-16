@@ -1,0 +1,62 @@
+{
+  "invoice_text": {
+    "source_case_id": "invoice_dev",
+    "method": "invoice_total_cents",
+    "original_cells": [
+      "import re\n\n# The input value\nvalue = '''Invoice D-001\nSubtotal: $18.00\nTax: $2.00\nGrand Total: $20.00'''\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line label, case-insensitive, optional colon, optional USD/$ marker\n    pattern = rf'^{re.escape(label)}:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    match = re.search(pattern, value, re.IGNORECASE | re.MULTILINE)\n    if match:\n        found_label = label\n        found_amount = match.group(1)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Found amount: {found_amount}\")\n\n# Convert to cents\nif found_amount:\n    # Remove commas and convert to float, then to cents\n    amount_float = float(found_amount.replace(',', ''))\n    cents = int(round(amount_float * 100))\n    print(f\"Cents: {cents}\")\n    return_result(cents)\nelse:\n    print(\"No valid label found\")\n    return_result(0)"
+    ],
+    "eligible": true,
+    "ineligible_reason": null,
+    "source_trace_file": "traces/20261122T234152228231Z-invoice_dev.nooa.jsonl",
+    "source_trace_sha256": "52d04ef18c3491d38812ea2589540ec35eed91683df191c84bc983e14adabc3f",
+    "development_validation": {
+      "actual": 2000,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 0.0002030840259976685,
+      "stdout": "Found label: Grand Total\nFound amount: 20.00\nCents: 2000\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.07670695800334215
+    }
+  },
+  "date_formats": {
+    "source_case_id": "date_dev",
+    "method": "normalize_date",
+    "original_cells": [
+      "from datetime import datetime\n\ndef normalize_date(value: str) -> int:\n    \"\"\"\n    Normalize value to an integer YYYYMMDD using executable Python.\n    Supported inputs are ISO YYYY-MM-DD, US MM/DD/YYYY (month before day),\n    and DD Month YYYY with a full English month name, such as 05 March 2026.\n    \"\"\"\n    # Try ISO format first (YYYY-MM-DD)\n    try:\n        dt = datetime.strptime(value, \"%Y-%m-%d\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    # Try US format (MM/DD/YYYY)\n    try:\n        dt = datetime.strptime(value, \"%m/%d/%Y\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    # Try DD Month YYYY format (e.g., 05 March 2026)\n    try:\n        dt = datetime.strptime(value, \"%d %B %Y\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    raise ValueError(f\"Unsupported date format: {value}\")\n\nresult = normalize_date(value)\nprint(f\"Result: {result}\")\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "ineligible_reason": null,
+    "source_trace_file": "traces/20261122T234152228231Z-date_dev.nooa.jsonl",
+    "source_trace_sha256": "8e1b95a47193aa39cf56bc0eebe5aae6b20048a89c7af37ed822ec36ba7cf259",
+    "development_validation": {
+      "actual": 20260305,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 0.0023948330199345946,
+      "stdout": "Result: 20260305\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.07328979199519381
+    }
+  },
+  "length_units": {
+    "source_case_id": "units_dev",
+    "method": "total_length_mm",
+    "original_cells": [
+      "# Compute total length in millimeters\ntotal_mm = 0\nfor record in value:\n    amount = float(record['amount'])\n    unit = record['unit']\n    if unit == 'mm':\n        total_mm += int(amount)\n    elif unit == 'cm':\n        total_mm += int(amount * 10)\n    elif unit == 'm':\n        total_mm += int(amount * 1000)\n\nprint(f\"Total: {total_mm} mm\")\nreturn_result(total_mm)"
+    ],
+    "eligible": true,
+    "ineligible_reason": null,
+    "source_trace_file": "traces/20261122T234152228231Z-units_dev.nooa.jsonl",
+    "source_trace_sha256": "7ade329283cd111faff373f1074d8c4f6f1c252c9b1832f5b196412bdc39072a",
+    "development_validation": {
+      "actual": 2000,
+      "error_type": null,
+      "error_message": null,
+      "execution_seconds": 5.540961865335703e-06,
+      "stdout": "Total: 2000 mm\n",
+      "stderr": "",
+      "end_to_end_seconds": 0.0671925829956308
+    }
+  }
+}

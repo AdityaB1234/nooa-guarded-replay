@@ -1,0 +1,12 @@
+{
+  "cases": 12,
+  "planned_cases": 12,
+  "correct": 12,
+  "errors": 0,
+  "replay_cases": 6,
+  "model_requests": 6,
+  "observed_model_call_attempts": 6,
+  "total_tokens": 13191,
+  "output_directory": "results/runtime_validation/20261123T020325144624Z",
+  "scope": "12 integration cases across 3 fixed pure task contracts; not a blind benchmark or speedup study"
+}

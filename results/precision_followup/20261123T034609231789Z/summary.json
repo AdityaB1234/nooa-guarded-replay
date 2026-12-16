@@ -1,0 +1,10 @@
+{
+  "cases": 60,
+  "program_correct": 60,
+  "guard_compatible": 50,
+  "guard_compatible_correct": 50,
+  "fallback_needed": 10,
+  "model_requests": 0,
+  "output_directory": "/Users/vishnuparthiban23/Documents/nooa-guarded-replay/results/precision_followup/20261123T034609231789Z",
+  "scope": "New-value follow-up on the captured Decimal program. Incompatible schemas require fallback; their fallback accuracy is not measured here. No latency claim."
+}
