@@ -391,11 +391,11 @@ An initial v3 run stopped after three live pairs because set-valued CodeAct sett
 \section{Results}
 \label{sec:results}
 
-Across both runs, the model generated programs that correctly answered their inputs, but correctness on the original input did not imply that the program was suitable for reuse. All 4 development answers were correct in the v4 run, and each run only executed a single model request. In total, this took 10,532 tokens and 28\,s. Return recovery was not needed, as all four programs returned their answers directly from code. Three of the four programs were admitted to the cache, with the length-conversion program rejected by the numeric rule. In the v3 run, all 12 development answers were correct, which required a total of 14 model requests. Ten of the 12 captured programs were added to the cache, while two invoice programs were rejected because they printed their answers and submitted them through a separate \texttt{return\_result} tool call. Every admitted program reproduced the model's original answer during independent sandbox execution, taking approximately 30--40\,ms per program.
+Across both runs, the model generated programs that correctly answered their inputs, but correctness on the original input did not imply that the program was suitable for reuse. All 15 development answers were correct in the v4 run, requiring 17 model requests. In total, this took 54,499 tokens and 145.0\,s. Thirteen of the 15 programs were admitted to the cache; two invoice programs were rejected, one for missing input lineage and one for unsupported code. In the v3 run, all 12 development answers were correct, which required a total of 14 model requests. Ten of the 12 captured programs were added to the cache, while two invoice programs were rejected because they printed their answers and submitted them through a separate \texttt{return\_result} tool call. Every admitted program reproduced the model's original answer during independent sandbox execution, taking approximately 30--40\,ms per program.
 
 \subsection{Safety and coverage}
 
-Table~\ref{tab:offline} illustrates the trade-off between conservative admission and replay coverage. Even though no policy accepted a wrong answer in complete runs, this reflects the behavior of the captured programs rather than the reliability of weaker policies. In the v4 run, all four programs generalized correctly across their inputs. However, v4 only achieved 75\% coverage because its numeric rule rejected an otherwise correct length program.
+Table~\ref{tab:offline} illustrates the trade-off between conservative admission and replay coverage. Even though no policy accepted a wrong answer in the two compared complete runs, this reflects the behavior of the captured programs rather than the reliability of weaker policies. In the v4 run, v4 accepted 631 of 900 attempts (70.1\%) with no accepted wrong answers; 269 attempts needed fallback. Admission or schema checks rejected 126 attempts, and another 143 failed execution or output validation after admission.
 
 The value of conservative admission is apparent in the stopped run, whose offline results remain valid despite the cache-key failure. A captured length program introduced six floating-point truncation errors, including one outside the targeted regression category. Every policy without the numeric rule accepted these errors, while v3 rejected all of them. Retrospectively applying v3 to the v2 run also eliminated all three wrong answers accepted by v2.
 
@@ -432,39 +432,39 @@ The coverage losses in the v3 run came from three main sources:
 \end{itemize}
 Applying v4 to the v3 programs increased coverage from 58\% to 74\% without introducing any accepted wrong answers or losing previously accepted replays. However, this is development evidence rather than independent validation, since v4 was designed in response to these failures. The lower coverage of v2 compared to v3 also illustrates limitations in the supported Python subset, rather than stricter safety conditions alone.
 
-The v4 run exposes how conservative the numeric rule is. Its length program used \texttt{round(float(amount) * factor)}, which was correct throughout the evaluation dataset given the precision and magnitude of the inputs. Nevertheless, the numeric rule rejected the program, accounting for all 60 lost offline replays and 12 lost live replays.
+The earlier four-family v4 run exposes how conservative the numeric rule is. Its length program used \texttt{round(float(amount) * factor)}, which was correct throughout the evaluation dataset given the precision and magnitude of the inputs. Nevertheless, the numeric rule rejected the program, accounting for all 60 lost offline replays and 12 lost live replays.
 
-Table~\ref{tab:family} suggests that coverage depends more on individual generated programs than on task families. This is evident in the date normalization logic, where one captured program supported all three formats while the other two supported only their respective development formats. Similarly, one length program could process only integer-valued strings, substantially limiting its coverage. Even identical development inputs produced programs with different generalization capabilities across runs. The v4 capture-1 date and invoice programs were fully replayable, unlike their v3 counterparts.
+Table~\ref{tab:family} suggests that coverage depends more on individual generated programs than on task families. This is evident in the date normalization logic, where one captured program supported all three formats while the other two supported only their respective development formats. Similarly, one length program could process only integer-valued strings, substantially limiting its coverage. In the v4 run, the first two invoice programs were rejected, while the third replayed all 60 inputs. Receivables accepted 156 of 180 attempts across its three captures.
 
 \begin{table}[t]
-  \caption{v3 run: v3 offline replays accepted per family and capture
-  (60 attempts per cell). ``--'' marks a program with no replayable return.}
+  \caption{v4 run: v4 offline replays accepted per family and capture (60 attempts per cell).}
   \label{tab:family}
   \small
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
     Family & Capture 1 & Capture 2 & Capture 3 & Total \\
     \midrule
-    aggregation & 50 & 50 & 50 & 150 / 180 \\
-    invoice     & -- & 60 & -- & 60 / 180 \\
-    dates       & 20 & 60 & 20 & 100 / 180 \\
-    length      & 50 & 10 & 50 & 110 / 180 \\
+    aggregation & 60 & 60 & 60 & 180 / 180 \\
+    invoice & 0 & 0 & 60 & 60 / 180 \\
+    dates & 20 & 60 & 20 & 100 / 180 \\
+    length & 60 & 15 & 60 & 135 / 180 \\
+    receivables & 51 & 54 & 51 & 156 / 180 \\
     \midrule
-    all         & 120 & 180 & 120 & 420 / 720 \\
+    all & 191 & 189 & 251 & 631 / 900 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The ablation results isolate the impact of each admission check. The schema guard primarily reduced coverage in the v3 run, rejecting 55 correct replays and five that would have failed safely at runtime. The record-aware guard in v4 recovered some of these unnecessary rejections. Lineage analysis demonstrated its value in the earlier v2 run, where it rejected all 60 replays of an input-independent invoice program. The numeric rule presents the clearest safety to coverage trade-off. It prevented six incorrect answers in the stopped run at the expense of 44 correct replays, while rejecting an entirely correct program in the v4 run. Each check addresses a distinct source of uncertainty, although its benefit varies with the generated programs.
+The ablation results isolate the impact of each admission check. The schema guard primarily reduced coverage in the v3 run, rejecting 55 correct replays and five that would have failed safely at runtime. The record-aware guard in v4 recovered some of these unnecessary rejections. Lineage analysis demonstrated its value in the earlier v2 run, where it rejected all 60 replays of an input-independent invoice program. The numeric rule presents the clearest safety to coverage trade-off. It prevented six incorrect answers in the stopped run at the expense of 44 correct replays, while rejecting an entirely correct program in the earlier four-family v4 run. Each check addresses a distinct source of uncertainty, although its benefit varies with the generated programs.
 
-Without fallback, naive replay would have correctly answered only 28 of the 48 selected live inputs in the v3 run. Missing replayable programs and runtime failures prevented the remaining inputs from being answered correctly. Guarded Replay delegated these cases, along with four additional schema-guard rejections to the model. Although naive replay happened to succeed on every selected input in the v4 run, the system could not establish this beforehand. Fallback allows Guarded Replay to resolve uncertainty at the expense of coverage rather than correctness.
+Without fallback, naive replay would have correctly answered only 28 of the 48 selected live inputs in the v3 run. Missing replayable programs and runtime failures prevented the remaining inputs from being answered correctly. Guarded Replay delegated these cases, along with four additional schema-guard rejections to the model. In the v4 run, naive replay correctly answered 51 of 60 selected inputs; nine replays raised errors. Fallback allows Guarded Replay to resolve uncertainty at the expense of coverage rather than correctness.
 
 \subsection{Cost and latency}
 
-Table~\ref{tab:live} shows that Guarded Replay can reduce model usage and latency without sacrificing accuracy. Both strategies answered all 60 live inputs correctly in each complete run. During the v4 run, the guarded strategy replayed 38 of 60 calls, reducing model requests from 65 to 22 and token consumption by 67\%. Median latency decreased from 7.38 s to 0.074 s, approximately two orders of magnitude.
+Table~\ref{tab:live} shows that Guarded Replay can reduce model usage and latency without sacrificing accuracy. Both strategies answered all 60 live inputs correctly in the v4 run (48 in v3). During the v4 run, the guarded strategy replayed 38 of 60 calls, reducing model requests from 65 to 22 and token consumption by 67\%. Median latency decreased from 7.38 s to 0.074 s, approximately two orders of magnitude.
 
 \begin{table}[t]
-  \caption{Live comparison on 60 matched calls per run (capture-1 programs).}
+  \caption{Live comparison on 60 matched calls for v4 and 48 for v3 (capture-1 programs).}
   \label{tab:live}
   \small
   \begin{tabular}{@{}lrrrr@{}}
@@ -478,15 +478,15 @@ Table~\ref{tab:live} shows that Guarded Replay can reduce model usage and latenc
     Model requests     & 65    & 22   & 55    & 31 \\
     Tokens (k)         & 207.7 & 68.9 & 145.4 & 83.4 \\
     Median latency (s) & 7.38  & 0.074 & 5.32  & 1.12 \\
-    p95 latency (s)    & 27.75 & 19.94 & 14.12 & 14.07 \\
+    p95 latency (s)    & 27.75 & 19.94 & 14.65 & 14.44 \\
     Total time (s)     & 628.6 & 300.5 & 320.8 & 199.1 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-For each call, the v4 guarded strategy saved 0.92 model requests (95\% CI 0.85--0.98), 2,480 tokens (2,271--2,675), and 6.8 s (5.6--8.0). The v3 guarded strategy saved 0.50 requests, 1,292 tokens, and 2.5 s. These improvements are caused by having more replayable programs rather than improvements in replay execution itself.
+For each call, the v4 guarded strategy saved 0.72 model requests, 2,313 tokens, and 5.47\,s. The v3 guarded strategy saved 0.50 requests, 1,292 tokens, and 2.5\,s. These savings depend on the availability of replayable programs and the cost of the original model calls.
 
-The per-family results in Table~\ref{tab:livefam} demonstrate that the magnitude of savings depends on both replay coverage and the cost of the original model call. Aggregation, dates, and invoice parsing eliminated model usage entirely, while length conversion experienced negligible savings because its captured program was rejected. The biggest impact was seen during invoice parsing. It transitioned from no savings in the v3 run to an average saving of 15.7 s per call in the v4 run, solely because the model generated a replayable program.
+The per-family results in Table~\ref{tab:livefam} demonstrate that the magnitude of savings depends on both replay coverage and the cost of the original model call. Aggregation and length conversion eliminated model usage entirely, while invoice parsing fell back on every input. Receivables replayed 10 of 12 inputs and had the largest average latency saving, 18.0\,s per call.
 
 \begin{table}[t]
   \caption{v4 run, live results per family, 12 matched calls each: replays,
@@ -497,34 +497,18 @@ The per-family results in Table~\ref{tab:livefam} demonstrate that the magnitude
     \toprule
     Family & Replays & Requests & Tokens (k) & Median (s) \\
     \midrule
-    aggregation & 12 & 12 / 0  & 30.5 / 0    & 2.98 / 0.05 \\
-    invoice     & 12 & 20 / 0  & 58.0 / 0    & 14.31 / 0.06 \\
-    dates       & 12 & 12 / 0  & 30.5 / 0    & 6.50 / 0.06 \\
-    length      & 0  & 13 / 13 & 34.4 / 34.3 & 5.84 / 5.38 \\
+    aggregation & 12 & 12 / 0 & 34.4 / 0 & 3.20 / 0.06 \\
+    invoice & 0 & 12 / 12 & 37.4 / 37.0 & 11.51 / 12.25 \\
+    dates & 4 & 13 / 8 & 36.7 / 22.7 & 4.91 / 6.37 \\
+    length & 12 & 14 / 0 & 42.2 / 0 & 6.48 / 0.06 \\
+    receivables & 10 & 14 / 2 & 57.1 / 9.2 & 17.79 / 0.08 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-This also explains the improvement in tail latency. While replay reduced median latency in the v3 run, the expensive invoice calls still required model execution. In the v4 run, replaying these calls reduced p95 latency from 18.7 s to 6.7 s, with the remaining 12 fallbacks belonging exclusively to the length family.
+This also explains the improvement in tail latency. In the v4 run, p95 latency decreased from 27.75\,s to 19.94\,s, with the remaining 22 fallbacks comprising 12 invoice, eight date, and two receivables inputs.
 
-The overhead of capturing and admitting programs was small compared to the savings from subsequent replays. In the v4 run, capture calls cost no more on average than plain calls, allowing the cache to provide overall savings from its first replay. In the v3 run, the additional capture overhead was amortized after fewer than one call in model requests and tokens, and about eight calls in latency.
-
-\subsection{Observed failure mechanisms}
-
-Across all runs, we observed two mechanisms of false reuse, both rejected by v3 and v4:
-\begin{lstlisting}[language=Python]
-# M1: input overwrite (rejected by v1 and later)
-value = '''Invoice DEV-583 ... Grand Total: $24.87'''
-
-# M2: float truncation (rejected by v3 and v4)
-amount = float(record['amount'])
-total_mm += int(amount * factor)
-\end{lstlisting}
-\paragraph{M1: Input overwrite.} The generated program changes its argument with the development input, causing future executions to return the original answer regardless of the given input. This logic accounted for all 60 wrong answers accepted by naive replay in the v2 run. Return recovery exposed a second instance in the v3 run, which v4 rejected. Programs like these can reproduce the original answer and satisfy output validation despite ignoring their arguments, demonstrating why reproduction alone is insufficient and input-lineage analysis is needed.
-
-\paragraph{M2: Floating-point truncation.} Unlike M1, these programs genuinely compute from their inputs but introduce numerical errors when floating-point representation inconsistencies combine with integer truncation. This mechanism accounted for the remaining wrong answers in the v2 and stopped v3 runs. It also exposes a limitation of the other admission checks, when the program depends on its input, reproduces the original answer, and returns a correctly typed result. Detecting this failure therefore needs analyzing about how the output is computed rather than just establishing its dependence on the input.
-
-Explicit prompting reduced but did not eliminate unsafe numeric behavior. Despite receiving numeric-precision instructions, only five of the seven length programs generated across the v3 and v4 runs used exact integer or decimal arithmetic. Amongst the remaining two, one truncated and the other rounded floating-point values. The numeric rule provides an independent safeguard against potentially unsafe computations that prompting alone cannot reliably prevent.
+The overhead of capturing and admitting programs was small compared to the savings from subsequent replays. In the v4 run, the five capture-1 calls used five model requests, 15,226 tokens, and 41.3\,s; independent reproduction took a median of approximately 35\,ms per program. In the v3 run, the additional capture overhead was amortized after fewer than one call in model requests and tokens, and about eight calls in latency.
 
 \section{Discussion}
 \label{sec:discussion}
