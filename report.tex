@@ -401,7 +401,7 @@ The value of conservative admission is apparent in the stopped run, whose offlin
 
 \begin{table}[t]
   \caption{Offline replays accepted per arm, with accepted wrong answers.
-  The v4 run has 240 attempts per arm (4 programs), the v3 run 720
+  The v4 run has 900 attempts per arm (15 programs), the v3 run 720
   (12 programs). ``--'' marks an arm not scored in that run;
   $^{\ast}$after-the-fact re-score of the saved v3-run programs under v4.}
   \label{tab:offline}
@@ -412,14 +412,14 @@ The value of conservative admission is apparent in the stopped run, whose offlin
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
     Arm & Acc. & Wrong & Acc. & Wrong & Wrong \\
     \midrule
-    naive             & 240 & 0 & 475 & 0 & 6 \\
-    v1                & 240 & 0 & 475 & 0 & 6 \\
-    v2                & 220 & 0 & 370 & 0 & 6 \\
-    v3\_no\_numeric   & 220 & 0 & 420 & 0 & 6 \\
-    v3\_lineage\_only & 180 & 0 & 475 & 0 & 0 \\
-    schema\_only      & 220 & 0 & 420 & 0 & 6 \\
-    v3                & 170 & 0 & 420 & 0 & 0 \\
-    \textbf{v4}       & \textbf{180} & \textbf{0} & $535^{\ast}$ & $0^{\ast}$ & -- \\
+    naive             & 697 & 0 & 475 & 0 & 6 \\
+    v1                & 697 & 0 & 475 & 0 & 6 \\
+    v2                & 370 & 0 & 370 & 0 & 6 \\
+    v3\_no\_numeric   & 420 & 0 & 420 & 0 & 6 \\
+    v3\_lineage\_only & 475 & 0 & 475 & 0 & 0 \\
+    schema\_only      & 621 & 0 & 420 & 0 & 6 \\
+    v3                & 420 & 0 & 420 & 0 & 0 \\
+    \textbf{v4}       & \textbf{631} & \textbf{0} & $535^{\ast}$ & $0^{\ast}$ & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -461,10 +461,10 @@ Without fallback, naive replay would have correctly answered only 28 of the 48 s
 
 \subsection{Cost and latency}
 
-Table~\ref{tab:live} shows that Guarded Replay can reduce model usage and latency without sacrificing accuracy. Both strategies answered all 48 live inputs correctly in each complete run. During the v4 run, the guarded strategy replayed 36 of 48 calls, reducing model requests from 57 to 13 and token consumption by 78\%. Median latency decreased from 6.1 s to 0.06 s, approximately two orders of magnitude.
+Table~\ref{tab:live} shows that Guarded Replay can reduce model usage and latency without sacrificing accuracy. Both strategies answered all 60 live inputs correctly in each complete run. During the v4 run, the guarded strategy replayed 38 of 60 calls, reducing model requests from 65 to 22 and token consumption by 67\%. Median latency decreased from 7.38 s to 0.074 s, approximately two orders of magnitude.
 
 \begin{table}[t]
-  \caption{Live comparison on 48 matched calls per run (capture-1 programs).}
+  \caption{Live comparison on 60 matched calls per run (capture-1 programs).}
   \label{tab:live}
   \small
   \begin{tabular}{@{}lrrrr@{}}
@@ -473,13 +473,13 @@ Table~\ref{tab:live} shows that Guarded Replay can reduce model usage and latenc
     \cmidrule(lr){2-3}\cmidrule(l){4-5}
     & Plain & Guarded & Plain & Guarded \\
     \midrule
-    Correct            & 48    & 48   & 48    & 48 \\
-    Replayed           & --    & 36   & --    & 24 \\
-    Model requests     & 57    & 13   & 55    & 31 \\
-    Tokens (k)         & 153.4 & 34.3 & 145.4 & 83.4 \\
-    Median latency (s) & 6.10  & 0.06 & 5.32  & 1.12 \\
-    p95 latency (s)    & 18.66 & 6.71 & 14.12 & 14.07 \\
-    Total time (s)     & 395.6 & 70.4 & 320.8 & 199.1 \\
+    Correct            & 60    & 60   & 48    & 48 \\
+    Replayed           & --    & 38   & --    & 24 \\
+    Model requests     & 65    & 22   & 55    & 31 \\
+    Tokens (k)         & 207.7 & 68.9 & 145.4 & 83.4 \\
+    Median latency (s) & 7.38  & 0.074 & 5.32  & 1.12 \\
+    p95 latency (s)    & 27.75 & 19.94 & 14.12 & 14.07 \\
+    Total time (s)     & 628.6 & 300.5 & 320.8 & 199.1 \\
     \bottomrule
   \end{tabular}
 \end{table}
