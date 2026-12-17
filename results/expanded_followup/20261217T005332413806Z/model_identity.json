@@ -1,0 +1,4 @@
+{
+  "client_type": "ResponsesClient",
+  "model": "openai/nvidia/nemotron-3-ultra-550b-a55b"
+}

@@ -1,0 +1,2117 @@
+[
+  {
+    "cells": [
+      "total = sum(record['amount_cents'] for record in value if record['paid'])\nreturn_result(total)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "aggregation",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "paid": "bool"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0",
+      "whole_record_use": false
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0"
+    },
+    "repeat": 1,
+    "source_actual": 1510,
+    "source_case_id": "aggregation-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-1-aggregation.nooa.jsonl",
+    "source_trace_sha256": "ce60ae048c88882cb2ba55a8f551aff7a97e15081e48353b0434662e5b98d5ea",
+    "v3_available": true,
+    "validation": {
+      "actual": 1510,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03591933300049277,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 70774
+    }
+  },
+  {
+    "cells": [
+      "import re\n\n# The input value\ntext = value\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Build regex pattern to match whole lines with these labels\n# Case-insensitive, surrounding whitespace allowed, optional colon, optional USD/$ marker\n# Amount: US-formatted with two decimal places, optional thousands commas\n\nfor label in labels:\n    # Escape the label for regex\n    escaped_label = re.escape(label)\n    # Pattern: optional whitespace, label, optional colon, optional whitespace, optional USD or $, optional whitespace, amount\n    pattern = rf'^\\s*{escaped_label}\\s*:?\\s*(?:USD|\\$)?\\s*(\\d{{1,3}}(?:,\\d{{3}})*\\.\\d{{2}})\\s*$'\n    match = re.search(pattern, text, re.IGNORECASE | re.MULTILINE)\n    if match:\n        amount_str = match.group(1).replace(',', '')\n        dollars, cents = amount_str.split('.')\n        total_cents = int(dollars) * 100 + int(cents)\n        print(f\"Found label: {label}\")\n        print(f\"Amount: {amount_str}\")\n        print(f\"Total cents: {total_cents}\")\n        return_result(total_cents)\n\n# If no label found\nreturn_result(0)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "invoice_text",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "missing_input_lineage",
+          "line": 29,
+          "missing": [
+            "value"
+          ]
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 26
+        },
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 26
+        },
+        {
+          "borrows_input": false,
+          "depends_on": [],
+          "line": 29
+        }
+      ],
+      "source_sha256": "834003843389e88afe2d7feebe5ce60679a5589c5ffb904cc330b513009c5ccc"
+    },
+    "lineage_v3_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "missing_input_lineage",
+          "line": 29,
+          "missing": [
+            "value"
+          ]
+        }
+      ],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 26
+        },
+        {
+          "borrows_input": false,
+          "depends_on": [],
+          "line": 29
+        }
+      ],
+      "source_sha256": "834003843389e88afe2d7feebe5ce60679a5589c5ffb904cc330b513009c5ccc"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "missing_input_lineage",
+          "line": 29,
+          "missing": [
+            "value"
+          ]
+        }
+      ],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 26
+        },
+        {
+          "borrows_input": false,
+          "depends_on": [],
+          "line": 29
+        }
+      ],
+      "source_sha256": "834003843389e88afe2d7feebe5ce60679a5589c5ffb904cc330b513009c5ccc"
+    },
+    "lineage_v4_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [
+        {
+          "kind": "missing_input_lineage",
+          "line": 29,
+          "missing": [
+            "value"
+          ]
+        }
+      ],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 26
+        },
+        {
+          "borrows_input": false,
+          "depends_on": [],
+          "line": 29
+        }
+      ],
+      "source_sha256": "834003843389e88afe2d7feebe5ce60679a5589c5ffb904cc330b513009c5ccc",
+      "whole_record_use": true
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "834003843389e88afe2d7feebe5ce60679a5589c5ffb904cc330b513009c5ccc"
+    },
+    "repeat": 1,
+    "source_actual": 2487,
+    "source_case_id": "invoice_text-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-1-invoice_text.nooa.jsonl",
+    "source_trace_sha256": "86dfdbd3d8ca8dfe9679c9597fb6d23473f24c142b650ac4ab27ca914f2a49e7",
+    "v3_available": false,
+    "validation": {
+      "actual": 2487,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.04654987499816343,
+      "stderr": "",
+      "stdout": "Found label: Grand Total\nAmount: 24.87\nTotal cents: 2487\n",
+      "worker_pid": 70797
+    }
+  },
+  {
+    "cells": [
+      "from datetime import datetime\n\n# Parse the ISO format date\ndate_str = value\ndt = datetime.strptime(date_str, \"%Y-%m-%d\")\nresult = dt.year * 10000 + dt.month * 100 + dt.day\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "date_formats",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "ea647db8da73a0784939fa207dc21359fb583545f4931052368915b5e05ff6d9"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "ea647db8da73a0784939fa207dc21359fb583545f4931052368915b5e05ff6d9"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "ea647db8da73a0784939fa207dc21359fb583545f4931052368915b5e05ff6d9"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "ea647db8da73a0784939fa207dc21359fb583545f4931052368915b5e05ff6d9",
+      "whole_record_use": true
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "ea647db8da73a0784939fa207dc21359fb583545f4931052368915b5e05ff6d9"
+    },
+    "repeat": 1,
+    "source_actual": 20310719,
+    "source_case_id": "date_formats-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-1-date_formats.nooa.jsonl",
+    "source_trace_sha256": "84a3ae474967e3bdfd729d2515f15ecfbfa1cc5772975d60b3f1f08a908eccfb",
+    "v3_available": true,
+    "validation": {
+      "actual": 20310719,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.0338447920003091,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 70806
+    }
+  },
+  {
+    "cells": [
+      "# Compute total length in millimeters\ntotal_mm = 0\nfor record in value:\n    amount = record['amount']\n    unit = record['unit']\n    \n    if unit == 'mm':\n        factor = 1\n    elif unit == 'cm':\n        factor = 10\n    elif unit == 'm':\n        factor = 1000\n    else:\n        continue  # ignore unknown units\n    \n    # Convert decimal string to integer millimeters\n    # Since amount is a decimal string, we can use Decimal for exact arithmetic\n    from decimal import Decimal\n    mm = int(Decimal(amount) * factor)\n    total_mm += mm\n\nprint(f\"Total: {total_mm} mm\")\nreturn_result(total_mm)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "length_units",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount": "str",
+                  "unit": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 23
+        }
+      ],
+      "source_sha256": "16512d87a77969b17ca9bbc606ad6cd6eb321c8098f94a158a9ba2c8a15b0215"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 23
+        }
+      ],
+      "source_sha256": "16512d87a77969b17ca9bbc606ad6cd6eb321c8098f94a158a9ba2c8a15b0215"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 23
+        }
+      ],
+      "source_sha256": "16512d87a77969b17ca9bbc606ad6cd6eb321c8098f94a158a9ba2c8a15b0215"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 23
+        }
+      ],
+      "source_sha256": "16512d87a77969b17ca9bbc606ad6cd6eb321c8098f94a158a9ba2c8a15b0215",
+      "whole_record_use": false
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "16512d87a77969b17ca9bbc606ad6cd6eb321c8098f94a158a9ba2c8a15b0215"
+    },
+    "repeat": 1,
+    "source_actual": 2000,
+    "source_case_id": "length_units-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-1-length_units.nooa.jsonl",
+    "source_trace_sha256": "fa73b3f0e86b8dadea4b739042cca16f8891ce51a99de4bacde12f4771aef41b",
+    "v3_available": true,
+    "validation": {
+      "actual": 2000,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.035304916000313824,
+      "stderr": "",
+      "stdout": "Total: 2000 mm\n",
+      "worker_pid": 70828
+    }
+  },
+  {
+    "cells": [
+      "# Build invoice lookup\ninvoices = {e['invoice_id']: e['amount_cents'] for e in value if e.get('event_type') == 'invoice' and e.get('status') == 'issued'}\n\n# Build posted payments lookup, deduplicated by event_id\nposted_payments = {}\nfor e in value:\n    if e.get('event_type') == 'payment' and e.get('status') == 'posted':\n        event_id = e.get('event_id')\n        if event_id not in posted_payments:\n            posted_payments[event_id] = e\n\n# Sum payments per invoice (only for known invoices)\npayments_per_invoice = {}\nfor p in posted_payments.values():\n    inv_id = p.get('invoice_id')\n    if inv_id in invoices:\n        payments_per_invoice[inv_id] = payments_per_invoice.get(inv_id, 0) + p.get('amount_cents', 0)\n\n# Build report\ninvoice_items = []\nfor inv_id in sorted(invoices.keys()):\n    amount = invoices[inv_id]\n    paid = min(payments_per_invoice.get(inv_id, 0), amount)\n    outstanding = amount - paid\n    if paid == 0:\n        status = 'open'\n    elif paid == amount:\n        status = 'paid'\n    else:\n        status = 'partial'\n    invoice_items.append({\n        'invoice_id': inv_id,\n        'paid_cents': paid,\n        'outstanding_cents': outstanding,\n        'status': status\n    })\n\ntotal_outstanding = sum(item['outstanding_cents'] for item in invoice_items)\nunpaid_count = sum(1 for item in invoice_items if item['outstanding_cents'] > 0)\n\nresult = {\n    'total_outstanding_cents': total_outstanding,\n    'unpaid_invoice_count': unpaid_count,\n    'invoices': invoice_items\n}\n\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "receivables",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "event_id": "str",
+                  "event_type": "str",
+                  "invoice_id": "str",
+                  "status": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "6b88d79e2c8c650fad8655c63ab3658cd0215c47b10f34f08c5b060bb5d712f3"
+    },
+    "lineage_v3_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "6b88d79e2c8c650fad8655c63ab3658cd0215c47b10f34f08c5b060bb5d712f3"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "6b88d79e2c8c650fad8655c63ab3658cd0215c47b10f34f08c5b060bb5d712f3"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": false,
+          "depends_on": [
+            "value"
+          ],
+          "line": 47
+        }
+      ],
+      "source_sha256": "6b88d79e2c8c650fad8655c63ab3658cd0215c47b10f34f08c5b060bb5d712f3",
+      "whole_record_use": true
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "6b88d79e2c8c650fad8655c63ab3658cd0215c47b10f34f08c5b060bb5d712f3"
+    },
+    "repeat": 1,
+    "source_actual": {
+      "invoices": [
+        {
+          "invoice_id": "INV-1",
+          "outstanding_cents": 8500,
+          "paid_cents": 4000,
+          "status": "partial"
+        }
+      ],
+      "total_outstanding_cents": 8500,
+      "unpaid_invoice_count": 1
+    },
+    "source_case_id": "receivables-dev",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-1-receivables.nooa.jsonl",
+    "source_trace_sha256": "33e05b7ec50170d225371df4b2d1c8f5b2d0068d5726204fad73850779486968",
+    "v3_available": true,
+    "validation": {
+      "actual": {
+        "invoices": [
+          {
+            "invoice_id": "INV-1",
+            "outstanding_cents": 8500,
+            "paid_cents": 4000,
+            "status": "partial"
+          }
+        ],
+        "total_outstanding_cents": 8500,
+        "unpaid_invoice_count": 1
+      },
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03408429200135288,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 70864
+    }
+  },
+  {
+    "cells": [
+      "result = sum(record['amount_cents'] for record in value if record.get('paid') is True)\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "aggregation",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "paid": "bool"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "1451838365aec35749fef624a6a3b93c47c865a8139cf9b33fbf6b2fe66383ec"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "1451838365aec35749fef624a6a3b93c47c865a8139cf9b33fbf6b2fe66383ec"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "1451838365aec35749fef624a6a3b93c47c865a8139cf9b33fbf6b2fe66383ec"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "1451838365aec35749fef624a6a3b93c47c865a8139cf9b33fbf6b2fe66383ec",
+      "whole_record_use": false
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "1451838365aec35749fef624a6a3b93c47c865a8139cf9b33fbf6b2fe66383ec"
+    },
+    "repeat": 2,
+    "source_actual": 2210,
+    "source_case_id": "aggregation-dev2",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-2-aggregation.nooa.jsonl",
+    "source_trace_sha256": "8ceb51f7ce4746504beff814ace9f5b30bda3550bde521cc3a0bbb71f8709189",
+    "v3_available": true,
+    "validation": {
+      "actual": 2210,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03550916699896334,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 70873
+    }
+  },
+  {
+    "cells": [
+      "import re\n\n# The input value\ntext = value\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_line = None\n\nfor label in labels:\n    # Match whole line case-insensitively, allowing surrounding whitespace\n    # The label may have a colon\n    pattern = rf'^\\s*{re.escape(label)}\\s*:?\\s*$'\n    for line in text.splitlines():\n        if re.match(pattern, line, re.IGNORECASE):\n            found_label = label\n            found_line = line\n            break\n    if found_label:\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Found line: {found_line}\")\n\n# Now find the amount - it could be on the same line after the label, or on the next line\n# Let's look at the full text around the found label\nlines = text.splitlines()\nfor i, line in enumerate(lines):\n    if found_label and re.match(rf'^\\s*{re.escape(found_label)}\\s*:?\\s*$', line, re.IGNORECASE):\n        # Check if amount is on the same line after the label\n        # Pattern: label followed by optional colon, optional USD/$, then amount\n        same_line_pattern = rf'^\\s*{re.escape(found_label)}\\s*:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n        match = re.match(same_line_pattern, line, re.IGNORECASE)\n        if match:\n            amount_str = match.group(1)\n            print(f\"Amount found on same line: {amount_str}\")\n            break\n        # Otherwise check next line\n        if i + 1 < len(lines):\n            next_line = lines[i + 1]\n            # Next line should have optional USD/$, then amount\n            next_line_pattern = r'^\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{2})'\n            match = re.match(next_line_pattern, next_line, re.IGNORECASE)\n            if match:\n                amount_str = match.group(1)\n                print(f\"Amount found on next line: {amount_str}\")\n                break\n\n# Convert to cents\namount_str = amount_str.replace(',', '')\ndollars, cents = amount_str.split('.')\ntotal_cents = int(dollars) * 100 + int(cents)\nprint(f\"Total cents: {total_cents}\")\n\nreturn_result(total_cents)",
+      "import re\n\ntext = value\nprint(\"Input text:\")\nprint(repr(text))\nprint()\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\n# The label may be followed by a colon and then the amount on the same line\n# Or the label may be on its own line and the amount on the next line\n\nfor label in labels:\n    # Pattern: label (case insensitive), optional colon, optional whitespace, optional USD/$, then amount\n    # This matches the label anywhere in a line\n    pattern = rf'(?i)^\\s*{re.escape(label)}\\s*:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    for line in text.splitlines():\n        match = re.match(pattern, line)\n        if match:\n            amount_str = match.group(1)\n            print(f\"Found label: {label}\")\n            print(f\"Line: {line}\")\n            print(f\"Amount: {amount_str}\")\n            break\n    else:\n        # Check if label is on its own line, then amount on next line\n        label_only_pattern = rf'(?i)^\\s*{re.escape(label)}\\s*:?\\s*$'\n        for i, line in enumerate(text.splitlines()):\n            if re.match(label_only_pattern, line):\n                if i + 1 < len(text.splitlines()):\n                    next_line = text.splitlines()[i + 1]\n                    next_pattern = r'(?i)^\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{2})'\n                    match = re.match(next_pattern, next_line)\n                    if match:\n                        amount_str = match.group(1)\n                        print(f\"Found label: {label} (on its own line)\")\n                        print(f\"Next line: {next_line}\")\n                        print(f\"Amount: {amount_str}\")\n                        break\n        if 'amount_str' in locals():\n            break\n    if 'amount_str' in locals():\n        break\n\n# Convert to cents\namount_str = amount_str.replace(',', '')\ndollars, cents = amount_str.split('.')\ntotal_cents = int(dollars) * 100 + int(cents)\nprint(f\"Total cents: {total_cents}\")\n\nreturn_result(total_cents)",
+      "import re\n\ntext = value\nprint(\"Input text:\")\nprint(repr(text))\nprint()\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\namount_str = None\nfound = False\n\nfor label in labels:\n    # Pattern: label (case insensitive), optional colon, optional whitespace, optional USD/$, then amount\n    pattern = rf'(?i)^\\s*{re.escape(label)}\\s*:?\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{{2}})'\n    for line in text.splitlines():\n        match = re.match(pattern, line)\n        if match:\n            amount_str = match.group(1)\n            print(f\"Found label: {label}\")\n            print(f\"Line: {line}\")\n            print(f\"Amount: {amount_str}\")\n            found = True\n            break\n    if found:\n        break\n    \n    # Check if label is on its own line, then amount on next line\n    label_only_pattern = rf'(?i)^\\s*{re.escape(label)}\\s*:?\\s*$'\n    lines = text.splitlines()\n    for i, line in enumerate(lines):\n        if re.match(label_only_pattern, line):\n            if i + 1 < len(lines):\n                next_line = lines[i + 1]\n                next_pattern = r'(?i)^\\s*(?:USD|\\$)?\\s*([\\d,]+\\.\\d{2})'\n                match = re.match(next_pattern, next_line)\n                if match:\n                    amount_str = match.group(1)\n                    print(f\"Found label: {label} (on its own line)\")\n                    print(f\"Next line: {next_line}\")\n                    print(f\"Amount: {amount_str}\")\n                    found = True\n                    break\n    if found:\n        break\n\n# Convert to cents\namount_str = amount_str.replace(',', '')\ndollars, cents = amount_str.split('.')\ntotal_cents = int(dollars) * 100 + int(cents)\nprint(f\"Total cents: {total_cents}\")\n\nreturn_result(total_cents)"
+    ],
+    "eligible": false,
+    "eligible_v3": false,
+    "family": "invoice_text",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "External or dynamic execution is unsupported"
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "e3fccbb77219338288031c99e795fca2fbc67745df77af18848afd771a43945e"
+    },
+    "lineage_v3_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "External or dynamic execution is unsupported"
+        }
+      ],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "e3fccbb77219338288031c99e795fca2fbc67745df77af18848afd771a43945e"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "External or dynamic execution is unsupported"
+        }
+      ],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "e3fccbb77219338288031c99e795fca2fbc67745df77af18848afd771a43945e"
+    },
+    "lineage_v4_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "External or dynamic execution is unsupported"
+        }
+      ],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "e3fccbb77219338288031c99e795fca2fbc67745df77af18848afd771a43945e"
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "e3fccbb77219338288031c99e795fca2fbc67745df77af18848afd771a43945e"
+    },
+    "repeat": 2,
+    "source_actual": 10540,
+    "source_case_id": "invoice_text-dev2",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-2-invoice_text.nooa.jsonl",
+    "source_trace_sha256": "6bb11e8a0dcebb049e6b9e806bd6a4e2c8caef3481e199fc35ccb96f7dd17c18",
+    "v3_available": false,
+    "validation": {
+      "error_type": "MissingOrFailedCells",
+      "ok": false
+    }
+  },
+  {
+    "cells": [
+      "from datetime import datetime\n\ndef normalize_date(value: str) -> int:\n    \"\"\"Normalize date string to YYYYMMDD integer.\"\"\"\n    value = value.strip()\n    \n    # Try ISO format YYYY-MM-DD\n    try:\n        dt = datetime.strptime(value, \"%Y-%m-%d\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    # Try US format MM/DD/YYYY\n    try:\n        dt = datetime.strptime(value, \"%m/%d/%Y\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    # Try DD Month YYYY format (e.g., \"07 April 2030\")\n    try:\n        dt = datetime.strptime(value, \"%d %B %Y\")\n        return dt.year * 10000 + dt.month * 100 + dt.day\n    except ValueError:\n        pass\n    \n    raise ValueError(f\"Unrecognized date format: {value}\")\n\nresult = normalize_date(value)\nprint(f\"Result: {result}\")\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "date_formats",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 32
+        }
+      ],
+      "source_sha256": "9a750a295d23410fcd6e16a222c3c9d48e2efa4dfbd344ab944dc74ea79e7a9d"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 32
+        }
+      ],
+      "source_sha256": "9a750a295d23410fcd6e16a222c3c9d48e2efa4dfbd344ab944dc74ea79e7a9d"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 32
+        }
+      ],
+      "source_sha256": "9a750a295d23410fcd6e16a222c3c9d48e2efa4dfbd344ab944dc74ea79e7a9d"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 32
+        }
+      ],
+      "source_sha256": "9a750a295d23410fcd6e16a222c3c9d48e2efa4dfbd344ab944dc74ea79e7a9d",
+      "whole_record_use": true
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "9a750a295d23410fcd6e16a222c3c9d48e2efa4dfbd344ab944dc74ea79e7a9d"
+    },
+    "repeat": 2,
+    "source_actual": 20300704,
+    "source_case_id": "date_formats-dev2",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-2-date_formats.nooa.jsonl",
+    "source_trace_sha256": "fe7f1d73e9dd110e8f136d19a75d21121e8ba5e8476e225fde6819adae450d7a",
+    "v3_available": true,
+    "validation": {
+      "actual": 20300704,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03410704199995962,
+      "stderr": "",
+      "stdout": "Result: 20300704\n",
+      "worker_pid": 70959
+    }
+  },
+  {
+    "cells": [
+      "# Compute total length in millimeters\nunit_factors = {'mm': 1, 'cm': 10, 'm': 1000}\n\ntotal_mm = sum(\n    int(record['amount']) * unit_factors[record['unit']]\n    for record in value\n)\n\nprint(f\"Total: {total_mm} mm\")\nreturn_result(total_mm)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "length_units",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount": "str",
+                  "unit": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 10
+        }
+      ],
+      "source_sha256": "556ccf05a77c8b162d8a1faa218e0813e99d1fbd49ded583934277355a660235"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 10
+        }
+      ],
+      "source_sha256": "556ccf05a77c8b162d8a1faa218e0813e99d1fbd49ded583934277355a660235"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 10
+        }
+      ],
+      "source_sha256": "556ccf05a77c8b162d8a1faa218e0813e99d1fbd49ded583934277355a660235"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 10
+        }
+      ],
+      "source_sha256": "556ccf05a77c8b162d8a1faa218e0813e99d1fbd49ded583934277355a660235",
+      "whole_record_use": false
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "556ccf05a77c8b162d8a1faa218e0813e99d1fbd49ded583934277355a660235"
+    },
+    "repeat": 2,
+    "source_actual": 590,
+    "source_case_id": "length_units-dev2",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-2-length_units.nooa.jsonl",
+    "source_trace_sha256": "ba5f1e01ed3467d4ba2a2d5bcf1fbbea7237bac8942ac82152779aaf7c65ae9f",
+    "v3_available": true,
+    "validation": {
+      "actual": 590,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03262950000134879,
+      "stderr": "",
+      "stdout": "Total: 590 mm\n",
+      "worker_pid": 70970
+    }
+  },
+  {
+    "cells": [
+      "# Build the accounts receivable report\n\n# First, collect all invoices\ninvoices = {row['invoice_id']: row['amount_cents'] for row in value if row.get('event_type') == 'invoice' and row.get('status') == 'issued'}\n\n# Collect posted payments, deduplicated by event_id\nposted_payments = {}\nfor row in value:\n    if row.get('event_type') == 'payment' and row.get('status') == 'posted':\n        event_id = row.get('event_id')\n        invoice_id = row.get('invoice_id')\n        amount = row.get('amount_cents', 0)\n        if event_id not in posted_payments and invoice_id in invoices:\n            posted_payments[event_id] = (invoice_id, amount)\n\n# Sum payments per invoice\npayments_per_invoice = {}\nfor event_id, (invoice_id, amount) in posted_payments.items():\n    payments_per_invoice[invoice_id] = payments_per_invoice.get(invoice_id, 0) + amount\n\n# Build the report\ninvoice_items = []\nfor invoice_id in sorted(invoices.keys()):\n    amount = invoices[invoice_id]\n    paid = min(payments_per_invoice.get(invoice_id, 0), amount)\n    outstanding = amount - paid\n    if paid == 0:\n        status = 'open'\n    elif outstanding == 0:\n        status = 'paid'\n    else:\n        status = 'partial'\n    invoice_items.append({\n        'invoice_id': invoice_id,\n        'paid_cents': paid,\n        'outstanding_cents': outstanding,\n        'status': status\n    })\n\ntotal_outstanding = sum(item['outstanding_cents'] for item in invoice_items)\nunpaid_count = sum(1 for item in invoice_items if item['outstanding_cents'] > 0)\n\nresult = {\n    'total_outstanding_cents': total_outstanding,\n    'unpaid_invoice_count': unpaid_count,\n    'invoices': invoice_items\n}\n\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "receivables",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "event_id": "str",
+                  "event_type": "str",
+                  "invoice_id": "str",
+                  "status": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "43bd8a18df835c0eaf7710cb039a1ecaff7e539c0010dc2a0250a3e8ff364dad"
+    },
+    "lineage_v3_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "43bd8a18df835c0eaf7710cb039a1ecaff7e539c0010dc2a0250a3e8ff364dad"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "43bd8a18df835c0eaf7710cb039a1ecaff7e539c0010dc2a0250a3e8ff364dad"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": false,
+          "depends_on": [
+            "value"
+          ],
+          "line": 49
+        }
+      ],
+      "source_sha256": "43bd8a18df835c0eaf7710cb039a1ecaff7e539c0010dc2a0250a3e8ff364dad",
+      "whole_record_use": false
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "43bd8a18df835c0eaf7710cb039a1ecaff7e539c0010dc2a0250a3e8ff364dad"
+    },
+    "repeat": 2,
+    "source_actual": {
+      "invoices": [
+        {
+          "invoice_id": "INV-2",
+          "outstanding_cents": 8600,
+          "paid_cents": 0,
+          "status": "open"
+        }
+      ],
+      "total_outstanding_cents": 8600,
+      "unpaid_invoice_count": 1
+    },
+    "source_case_id": "receivables-dev2",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-2-receivables.nooa.jsonl",
+    "source_trace_sha256": "2a31ee7c7264f80f6ec8f5d31aebbd21373f46dfd4467b5cfb9eed0f1fd388a5",
+    "v3_available": true,
+    "validation": {
+      "actual": {
+        "invoices": [
+          {
+            "invoice_id": "INV-2",
+            "outstanding_cents": 8600,
+            "paid_cents": 0,
+            "status": "open"
+          }
+        ],
+        "total_outstanding_cents": 8600,
+        "unpaid_invoice_count": 1
+      },
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03323366699987673,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 70996
+    }
+  },
+  {
+    "cells": [
+      "total = sum(record['amount_cents'] for record in value if record['paid'])\nreturn_result(total)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "aggregation",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "paid": "bool"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 2
+        }
+      ],
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0",
+      "whole_record_use": false
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "5ff570126e585c5432c84476e31811eda55c9c13c896b5a097045d26986f81b0"
+    },
+    "repeat": 3,
+    "source_actual": 112,
+    "source_case_id": "aggregation-dev3",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-3-aggregation.nooa.jsonl",
+    "source_trace_sha256": "3a0909db9e4edb4de26d17ccdd11592173eefd975849fc90852b53c1be69938a",
+    "v3_available": true,
+    "validation": {
+      "actual": 112,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03378554200025974,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 71024
+    }
+  },
+  {
+    "cells": [
+      "import re\n\n# The input value\ntext = value\n\n# Valid labels in priority order\nlabels = [\"Amount Due\", \"Balance Due\", \"Grand Total\", \"Total\"]\n\n# Find the highest priority label present\nfound_label = None\nfound_amount = None\n\nfor label in labels:\n    # Match whole line case-insensitively, with optional colon, optional USD/$ marker, then amount\n    # Pattern: label (with optional colon), optional whitespace, optional USD or $, then amount\n    pattern = rf'(?im)^\\s*{re.escape(label)}\\s*:?\\s*(?:USD|\\$)?\\s*(\\d{{1,3}}(?:,\\d{{3}})*\\.\\d{{2}})'\n    match = re.search(pattern, text)\n    if match:\n        found_label = label\n        amount_str = match.group(1).replace(',', '')\n        # Convert to cents\n        dollars, cents = amount_str.split('.')\n        found_amount = int(dollars) * 100 + int(cents)\n        break\n\nprint(f\"Found label: {found_label}\")\nprint(f\"Amount in cents: {found_amount}\")\n\nreturn_result(found_amount)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "invoice_text",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 29
+        }
+      ],
+      "source_sha256": "9d8987c5f8804923b4d3ac501dc60f7556f10aab9f97df6b86f871479d41c956"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 29
+        }
+      ],
+      "source_sha256": "9d8987c5f8804923b4d3ac501dc60f7556f10aab9f97df6b86f871479d41c956"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 29
+        }
+      ],
+      "source_sha256": "9d8987c5f8804923b4d3ac501dc60f7556f10aab9f97df6b86f871479d41c956"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 29
+        }
+      ],
+      "source_sha256": "9d8987c5f8804923b4d3ac501dc60f7556f10aab9f97df6b86f871479d41c956",
+      "whole_record_use": true
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "9d8987c5f8804923b4d3ac501dc60f7556f10aab9f97df6b86f871479d41c956"
+    },
+    "repeat": 3,
+    "source_actual": 864,
+    "source_case_id": "invoice_text-dev3",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-3-invoice_text.nooa.jsonl",
+    "source_trace_sha256": "473225abb566cf535abd03af44c3bc73a73f7e5a49f765ad91c8d5d0f5343de9",
+    "v3_available": true,
+    "validation": {
+      "actual": 864,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03506991699759965,
+      "stderr": "",
+      "stdout": "Found label: Total\nAmount in cents: 864\n",
+      "worker_pid": 71058
+    }
+  },
+  {
+    "cells": [
+      "from datetime import datetime\n\n# Parse the date in DD Month YYYY format\ndate_str = value\ndt = datetime.strptime(date_str, \"%d %B %Y\")\nresult = dt.year * 10000 + dt.month * 100 + dt.day\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "date_formats",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": "str"
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "2f79d123a4fecd065b4443c12b538134df7e30c9b43f75346f41190a701d1751"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "2f79d123a4fecd065b4443c12b538134df7e30c9b43f75346f41190a701d1751"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "2f79d123a4fecd065b4443c12b538134df7e30c9b43f75346f41190a701d1751"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 7
+        }
+      ],
+      "source_sha256": "2f79d123a4fecd065b4443c12b538134df7e30c9b43f75346f41190a701d1751",
+      "whole_record_use": true
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "2f79d123a4fecd065b4443c12b538134df7e30c9b43f75346f41190a701d1751"
+    },
+    "repeat": 3,
+    "source_actual": 20290312,
+    "source_case_id": "date_formats-dev3",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-3-date_formats.nooa.jsonl",
+    "source_trace_sha256": "c5d5a52692e8310082596a17ee04499c28d96786c1334bca36dd26edace9bbac",
+    "v3_available": true,
+    "validation": {
+      "actual": 20290312,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.036016250000102445,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 71073
+    }
+  },
+  {
+    "cells": [
+      "from decimal import Decimal\n\n# Conversion factors to millimeters\nfactors = {'mm': 1, 'cm': 10, 'm': 1000}\n\ntotal_mm = 0\nfor record in value:\n    amount = Decimal(record['amount'])\n    unit = record['unit']\n    total_mm += int(amount * factors[unit])\n\nreturn_result(total_mm)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "length_units",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount": "str",
+                  "unit": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Calling an aliased or input callable: Decimal"
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "bf28a5fd97c29ddf70267d05033c01d25997d0f546edd09adf14351e0bdbee42"
+    },
+    "lineage_v3_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 12
+        }
+      ],
+      "source_sha256": "bf28a5fd97c29ddf70267d05033c01d25997d0f546edd09adf14351e0bdbee42"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "findings": [],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 12
+        }
+      ],
+      "source_sha256": "bf28a5fd97c29ddf70267d05033c01d25997d0f546edd09adf14351e0bdbee42"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": true,
+          "depends_on": [
+            "value"
+          ],
+          "line": 12
+        }
+      ],
+      "source_sha256": "bf28a5fd97c29ddf70267d05033c01d25997d0f546edd09adf14351e0bdbee42",
+      "whole_record_use": false
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "bf28a5fd97c29ddf70267d05033c01d25997d0f546edd09adf14351e0bdbee42"
+    },
+    "repeat": 3,
+    "source_actual": 2507,
+    "source_case_id": "length_units-dev3",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-3-length_units.nooa.jsonl",
+    "source_trace_sha256": "54d4d6a3b995d8a3369231405d154859796c835f9f7258ebe3d8a1254ea94087",
+    "v3_available": true,
+    "validation": {
+      "actual": 2507,
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.03382512500320445,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 71089
+    }
+  },
+  {
+    "cells": [
+      "# Build the accounts receivable report\n\n# First, collect all invoices\ninvoices = {e['invoice_id']: e['amount_cents'] for e in value if e['event_type'] == 'invoice' and e['status'] == 'issued'}\n\n# Collect posted payments, deduplicated by event_id\nposted_payments = {}\nfor e in value:\n    if e['event_type'] == 'payment' and e['status'] == 'posted':\n        event_id = e['event_id']\n        if event_id not in posted_payments:\n            posted_payments[event_id] = e\n\n# Sum payments per invoice (only for known invoices)\npayments_per_invoice = {}\nfor p in posted_payments.values():\n    inv_id = p['invoice_id']\n    if inv_id in invoices:\n        payments_per_invoice[inv_id] = payments_per_invoice.get(inv_id, 0) + p['amount_cents']\n\n# Build invoice report\ninvoice_items = []\nfor inv_id in sorted(invoices.keys()):\n    amount = invoices[inv_id]\n    paid = min(payments_per_invoice.get(inv_id, 0), amount)\n    outstanding = amount - paid\n    if paid == 0:\n        status = 'open'\n    elif outstanding == 0:\n        status = 'paid'\n    else:\n        status = 'partial'\n    invoice_items.append({\n        'invoice_id': inv_id,\n        'paid_cents': paid,\n        'outstanding_cents': outstanding,\n        'status': status\n    })\n\ntotal_outstanding = sum(item['outstanding_cents'] for item in invoice_items)\nunpaid_count = sum(1 for item in invoice_items if item['outstanding_cents'] > 0)\n\nresult = {\n    'total_outstanding_cents': total_outstanding,\n    'unpaid_invoice_count': unpaid_count,\n    'invoices': invoice_items\n}\n\nreturn_result(result)"
+    ],
+    "eligible": true,
+    "eligible_v3": true,
+    "family": "receivables",
+    "guard": {
+      "schema": {
+        "dict": {
+          "value": {
+            "list": [
+              {
+                "dict": {
+                  "amount_cents": "int",
+                  "event_id": "str",
+                  "event_type": "str",
+                  "invoice_id": "str",
+                  "status": "str"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "static": {}
+    },
+    "lineage_v2_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "policy": "input_lineage_v2",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "75ef7e5049a35924bda3a811ea6b1c45f40909ad0ae1fff9e17e426415eb1bc2"
+    },
+    "lineage_v3_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "numeric_guard": true,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "75ef7e5049a35924bda3a811ea6b1c45f40909ad0ae1fff9e17e426415eb1bc2"
+    },
+    "lineage_v3_no_numeric_admission": {
+      "admitted": false,
+      "arguments": [
+        "value"
+      ],
+      "findings": [
+        {
+          "kind": "unsupported",
+          "reason": "Assignment through a container or attribute"
+        }
+      ],
+      "numeric_guard": false,
+      "policy": "input_lineage_v3",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [],
+      "source_sha256": "75ef7e5049a35924bda3a811ea6b1c45f40909ad0ae1fff9e17e426415eb1bc2"
+    },
+    "lineage_v4_admission": {
+      "admitted": true,
+      "arguments": [
+        "value"
+      ],
+      "extraction": "return_result",
+      "findings": [],
+      "numeric_guard": true,
+      "policy": "input_lineage_v4",
+      "required_inputs": [
+        "value"
+      ],
+      "returns": [
+        {
+          "borrows_input": false,
+          "depends_on": [
+            "value"
+          ],
+          "line": 49
+        }
+      ],
+      "source_sha256": "75ef7e5049a35924bda3a811ea6b1c45f40909ad0ae1fff9e17e426415eb1bc2",
+      "whole_record_use": true
+    },
+    "narrow_admission": {
+      "admitted": true,
+      "argument": "value",
+      "findings": [],
+      "meaning_of_admitted": "Not rejected by this narrow rule; not proven correct or input-dependent",
+      "policy": "literal_argument_overwrite_v1",
+      "source_sha256": "75ef7e5049a35924bda3a811ea6b1c45f40909ad0ae1fff9e17e426415eb1bc2"
+    },
+    "repeat": 3,
+    "source_actual": {
+      "invoices": [
+        {
+          "invoice_id": "INV-3",
+          "outstanding_cents": 0,
+          "paid_cents": 5100,
+          "status": "paid"
+        },
+        {
+          "invoice_id": "INV-4",
+          "outstanding_cents": 5200,
+          "paid_cents": 2000,
+          "status": "partial"
+        }
+      ],
+      "total_outstanding_cents": 5200,
+      "unpaid_invoice_count": 1
+    },
+    "source_case_id": "receivables-dev3",
+    "source_correct": true,
+    "source_trace": "traces/capture-20261217T005332413806Z-3-receivables.nooa.jsonl",
+    "source_trace_sha256": "4eadb81b14d3d0ba114efd81534ae6c88ca285c79d128b118e95a117e7c8c4aa",
+    "v3_available": true,
+    "validation": {
+      "actual": {
+        "invoices": [
+          {
+            "invoice_id": "INV-3",
+            "outstanding_cents": 0,
+            "paid_cents": 5100,
+            "status": "paid"
+          },
+          {
+            "invoice_id": "INV-4",
+            "outstanding_cents": 5200,
+            "paid_cents": 2000,
+            "status": "partial"
+          }
+        ],
+        "total_outstanding_cents": 5200,
+        "unpaid_invoice_count": 1
+      },
+      "error_type": null,
+      "ok": true,
+      "seconds": 0.07253420800043386,
+      "stderr": "",
+      "stdout": "",
+      "worker_pid": 71122
+    }
+  }
+]
