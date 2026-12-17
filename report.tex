@@ -38,7 +38,7 @@ LLM agents have been playing a large role in intra-program code production, spec
 
 When looking at deterministic pure functions, where the returned value only depends on the inputs to the function, repeating agent calls which will likely use the same or similar skeleton code wastes resources. Handling these pure function calls from cached, offline sections of code takes no tokens and had a median latency of 31-38 milliseconds, which was significantly faster and more cost-effective than running the agent every time. This is a form of memoization~\cite{michie1968}, except that we memoize the code rather than the answer, which lets us handle new inputs when the replay checks pass. 
 
-The main difficulty of attempting this replay is determining when a program being correct on its first input means it will be correct on the next one. Some early captured programs pasted the development input into their code, so they returned the original answer even for clearly different inputs (\S\ref{sec:mechanisms}). As we refined the guards, we also had to handle numeric conversion, date handling, and frequent fallbacks to the agent. 
+The main difficulty of attempting this replay is determining when a program being correct on its first input means it will be correct on the next one. Some early captured programs pasted the development input into their code, so they returned the original answer even for clearly different inputs. As we refined the guards, we also had to handle numeric conversion, date handling, and frequent fallbacks to the agent. 
 
 Our guards decide whether a program can be cached and reused by checking whether the output depends on the input, the new input matches the shape the program expects, the program reproduces the model's answer, and the output's type matches the declaration. If any check fails, the call falls back to the regular NOOA agent, whose new program may then be cached. Our contributions are:
 
@@ -330,7 +330,7 @@ bootstrapping paired observations stratified by task family.
 \section{Implementation}
 \label{sec:implementation}
 
-Guarded Replay consists of approximately 1,100 lines of Python across five modules: strategy (254 lines), lineage analysis (416), restricted-syntax compiler (131), sandboxed executor (121), and cache (159). It targets NOOA 0.0.12 and disables itself on other versions. Figure~\ref{fig:execution-pipeline} shows the execution path.
+Guarded Replay consists of approximately 1,100 lines of Python across five modules: strategy (254 lines), lineage analysis (416), restricted-syntax compiler (131), sandboxed executor (121), and cache (159). It targets NOOA 0.0.12 and disables itself on other versions.
 
 \paragraph{Strategy.}
 \texttt{GuardedReplayStrategy} wraps \texttt{CodeActStrategy} and requires an explicit \texttt{pure=True} declaration and a contract namespace. Each call proceeds as follows:
@@ -497,7 +497,7 @@ input variable, so they returned the same total for every invoice. All three
 length programs in the run without a precision prompt (v2) converted decimals
 to floats and truncated, which turns $0.29 \times 100$ into 28 instead of 29.
 The numeric-precision prompt reduced but did not
-remove truncation (\S\ref{sec:mechanisms}). Admission
+remove truncation. Admission
 must therefore inspect the program's code and not just its output.
 
 \paragraph{The checks rejected every wrong program and one correct one.}
