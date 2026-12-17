@@ -18,7 +18,7 @@ import time
 
 from .legacy.overwrite_v1 import inspect_admission
 from .benchmark_agent import PROMPT, SETTINGS, agent_type
-from .benchmark_data import FAMILIES, make_benchmark, sha, validate_dataset
+from .benchmark_data import FAMILIES, json_equal, make_benchmark, output_valid, sha, validate_dataset
 from .program_cache import ProgramCache, canonical, guards_compatible, input_guard
 from .program_executor import execute_program
 from .legacy.format_executor_v3 import IneligibleTrace as IneligibleV3Trace, build_tree as build_tree_v3
@@ -89,13 +89,13 @@ def prepare(args):
         shutil.copyfile(source,snapshot/name)
     root=Path(__file__).resolve().parents[2]
     shutil.copyfile(root/"uv.lock",snapshot/"uv.lock")
-    metadata={"study":"progress_benchmark_v2","policy_under_test":"input_lineage_v4","run_id":run_id,"dataset_sha256":file_sha(run/"dataset.json"),
+    metadata={"study":"progress_benchmark_v5","policy_under_test":"input_lineage_v4","run_id":run_id,"dataset_sha256":file_sha(run/"dataset.json"),
               "source_sha256":hashes,"uv_lock_sha256":file_sha(root/"uv.lock"),"nooa_version":version("nooa"),
               "python_version":platform.python_version(),
               "capture_repeats":args.repeats,"model_alias":args.model,"settings":SETTINGS,"prompt":PROMPT,
               "request_pacing_rpm":args.rpm,"model_call_caps":{"capture":args.capture_max_requests,"live":args.live_max_requests},
               "pilot_order":pilot,"policies":list(POLICIES),
-              "scope":"Synthetic stress suite with new exact inputs and previously explored task formats. Frozen before execution; not a blind task-generalization or production-distribution benchmark."}
+              "scope":"Controlled task suite with structured ledger reports and adversarial input variations. Frozen before execution; not a blind task-generalization or production-distribution benchmark."}
     write_json(run/"metadata.json",metadata)
     write_json(run/"metadata_lock.json",{"metadata.json_sha256":file_sha(run/"metadata.json")})
     return run
@@ -215,7 +215,7 @@ async def method_call(llm,case,run,session,budget,policy=None):
         start=time.perf_counter()
         try:
             row["actual"]=await asyncio.wait_for(getattr(agent,case["method"])(copy.deepcopy(case["value"])),timeout=120)
-            row["correct"]=type(row["actual"]) is int and row["actual"]==case["expected"]
+            row["correct"]=output_valid(case["family"],row["actual"]) and json_equal(row["actual"],case["expected"])
         except Exception as exc:
             row["error_type"]=type(exc).__name__
             row["error_message"]=str(exc)[:800]
@@ -253,7 +253,8 @@ async def capture(run,llm,budget):
                 cells=[cell["code"] for cell in row["code_cells"]]
                 errors=any(cell["error"] for cell in row["code_cells"])
                 validation=execute_program(cells,{"value":case["value"]}) if cells and not errors else {"ok":False,"error_type":"MissingOrFailedCells"}
-                eligible=bool(not row["error_type"] and validation["ok"] and type(validation["actual"]) is int
+                eligible=bool(not row["error_type"] and validation["ok"]
+                              and output_valid(case["family"],validation["actual"])
                               and canonical(validation["actual"])==canonical(row["actual"]))
                 lineage_v3_no_numeric=analyze_v3(cells,["value"],numeric=False)
                 lineage_v3=analyze_v3(cells,["value"])
@@ -346,14 +347,14 @@ def evaluate_offline(run):
                 if case["split"]!="evaluation" or case["family"]!=program["family"]:
                     continue
                 replay=execute_program(program["cells"],{"value":case["value"]}) if program["eligible"] else {"ok":False,"actual":None,"error_type":"SourceIneligible"}
-                strict=replay["ok"] and type(replay["actual"]) is int
+                strict=replay["ok"] and output_valid(case["family"],replay["actual"])
                 decisions={}
                 for policy in POLICIES:
                     admitted,reason=admission_route(program,case["value"],policy)
                     accepted=bool(admitted and strict)
                     decisions[policy]={"admitted":admitted,"accepted":accepted,"reason":reason,
-                                       "accepted_correct":accepted and replay["actual"]==case["expected"],
-                                       "accepted_wrong":accepted and replay["actual"]!=case["expected"]}
+                                       "accepted_correct":accepted and json_equal(replay["actual"],case["expected"]),
+                                       "accepted_wrong":accepted and not json_equal(replay["actual"],case["expected"])}
                 row={"case_id":case["id"],"family":case["family"],"category":case["category"],"repeat":program["repeat"],
                      "expected":case["expected"],"replay":replay,"policies":decisions,"pilot":case["pilot"]}
                 log.write(json.dumps(row)+"\n")
@@ -461,12 +462,12 @@ def summarize(run):
              "output_directory":str(run.resolve())}
     matched={row["case_id"]:row for row in live}
     first=[row for row in offline if row["repeat"]==1 and row["case_id"] in matched]
-    summary["matched_naive"]={"cases":len(first),"correct":sum(row["replay"]["ok"] and type(row["replay"]["actual"]) is int and row["replay"]["actual"]==row["expected"] for row in first),
+    summary["matched_naive"]={"cases":len(first),"correct":sum(row["replay"]["ok"] and output_valid(row["family"],row["replay"]["actual"]) and json_equal(row["replay"]["actual"],row["expected"]) for row in first),
                                "confirmed_false_reuses":sum(row["policies"]["naive"]["accepted_wrong"] and matched[row["case_id"]]["plain"]["correct"] for row in first),
                                "not_accepted":sum(not row["policies"]["naive"]["accepted"] for row in first),
                                "source_ineligible":sum(row["replay"].get("error_type")=="SourceIneligible" for row in first),
                                "replay_exceptions":sum(not row["replay"]["ok"] and row["replay"].get("error_type")!="SourceIneligible" for row in first),
-                               "type_failures":sum(row["replay"]["ok"] and type(row["replay"]["actual"]) is not int for row in first),
+                               "type_failures":sum(row["replay"]["ok"] and not output_valid(row["family"],row["replay"]["actual"]) for row in first),
                                "model_requests":0}
     write_json(run/"summary.json",summary)
     return summary

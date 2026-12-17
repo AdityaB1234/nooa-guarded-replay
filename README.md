@@ -33,6 +33,11 @@ opt-in: declare a task pure, provide a cache and a stable namespace, then apply
 only on its arguments and fixed contract. Do not enable replay for tasks that
 depend on agent history, external state, time, randomness, or side effects.
 
+Run `uv run --locked python demo_guarded_replay.py` for a short integer example
+or `uv run --locked python demo_receivables.py` for a ledger report with partial
+payments, duplicate and pending events, and a revised output contract. Both
+demos make model calls and write traces and a local cache under `results/demo/`.
+
 Replay runs generated code in a separate worker with restricted syntax and
 resource limits. This is not a security sandbox for hostile Python. Strict
 return types and input lineage also cannot catch every type-correct wrong
@@ -40,12 +45,18 @@ answer. Keep expected answers in the evaluation harness, outside the strategy.
 
 ## Current benchmark
 
-The four-family benchmark compares saved programs against offline cases and a
-matched live pilot. It records runs under `results/progress_benchmark/`.
+The five-family benchmark compares saved programs against offline cases and a
+matched live pilot. It includes a ledger-reconciliation task that computes
+outstanding receivables and a per-invoice status report from invoice and payment
+events. Its held-out cases cover duplicate delivery, partial and overpayments,
+unmatched payments, event reordering, large ledgers, and large integer amounts,
+across 18 ledger scenarios, including 75-invoice batches and 100-payment
+histories, alongside the focused input-variation families. It records runs under
+`results/progress_benchmark/`.
 Preparing and capturing a run requires real model calls; offline scoring does
-not. By default, the run captures each family three times, scores 720 offline
-case-program pairs, and runs a 48-case live pilot. Use `--repeats 1` for one
-capture per family and 240 offline pairs. The live pilot size must be a multiple
+not. By default, the run captures each family three times, scores 900 offline
+case-program pairs, and runs a 60-case live pilot. Use `--repeats 1` for one
+capture per family and 300 offline pairs. The live pilot size must be a multiple
 of 12 per family.
 
 ```bash

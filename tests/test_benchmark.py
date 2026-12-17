@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from nooa_guarded_replay.benchmark_data import FAMILIES,make_benchmark,reference,validate_dataset,sha
+from nooa_guarded_replay.benchmark_data import FAMILIES,make_benchmark,output_valid,reference,validate_dataset,sha
 from nooa_guarded_replay.benchmark_runner import POLICIES,FrozenCache,admission_route,prepare,load_run
 from nooa_guarded_replay.benchmark_agent import agent_type
 from nooa_guarded_replay.program_cache import input_guard
@@ -13,8 +13,8 @@ class DatasetTests(unittest.TestCase):
     def test_reproducible_balanced_splits_and_predeclared_pilot(self):
         data=validate_dataset(make_benchmark())
         self.assertEqual(sha(data),sha(make_benchmark()))
-        self.assertEqual(len(data["cases"]),252)
-        self.assertEqual(sum(case["pilot"] for case in data["cases"]),48)
+        self.assertEqual(len(data["cases"]),315)
+        self.assertEqual(sum(case["pilot"] for case in data["cases"]),60)
         for family in FAMILIES:
             rows=[case for case in data["cases"] if case["family"]==family]
             self.assertEqual(sorted(case["capture"] for case in rows if case["split"]=="development"),[1,2,3])
@@ -51,6 +51,19 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(reference("invoice_text","Subtotal: $9.00\n  Total : USD 3.00\n Amount Due: $1.01  "),101)
         self.assertEqual(reference("date_formats","11/07/2032"),20321107)
         self.assertEqual(reference("date_formats","29 February 2032"),20320229)
+
+    def test_receivables_report_deduplicates_and_validates_partial_balances(self):
+        rows=[{"event_id":"I-1","event_type":"invoice","invoice_id":"INV-1","amount_cents":100,"status":"issued"},
+              {"event_id":"P-1","event_type":"payment","invoice_id":"INV-1","amount_cents":40,"status":"posted"},
+              {"event_id":"P-1","event_type":"payment","invoice_id":"INV-1","amount_cents":40,"status":"posted"},
+              {"event_id":"P-2","event_type":"payment","invoice_id":"INV-1","amount_cents":50,"status":"pending"},
+              {"event_id":"P-3","event_type":"payment","invoice_id":"MISSING","amount_cents":900,"status":"posted"}]
+        expected={"total_outstanding_cents":60,"unpaid_invoice_count":1,
+                   "invoices":[{"invoice_id":"INV-1","paid_cents":40,"outstanding_cents":60,"status":"partial"}]}
+        self.assertEqual(reference("receivables",rows),expected)
+        self.assertTrue(output_valid("receivables",expected))
+        expected["unpaid_invoice_count"]=0
+        self.assertFalse(output_valid("receivables",expected))
 
     def test_corrupt_reference_is_rejected(self):
         data=make_benchmark()
@@ -102,7 +115,8 @@ class FrozenProtocolTests(unittest.TestCase):
     def test_plain_and_guarded_factories_have_identical_contracts(self):
         from nooa.strategies import CodeActStrategy
         a,b=agent_type(),agent_type(CodeActStrategy())
-        for name in ("paid_total","invoice_total_cents","normalize_date","total_length_mm"):
+        for name in ("paid_total","invoice_total_cents","normalize_date","total_length_mm",
+                     "outstanding_receivables_cents"):
             self.assertEqual(getattr(a,name).__doc__,getattr(b,name).__doc__)
             self.assertEqual(str(inspect.signature(getattr(a,name))),str(inspect.signature(getattr(b,name))))
 

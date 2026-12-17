@@ -83,10 +83,10 @@ async def main():
             token_count = "unknown" if tokens is None else str(tokens)
 
 
-            print(f"\n\n{name}: actual={actual} expected={expected} route={event['route']} "
+            print(f"\n{name}: actual={actual} expected={expected} route={event['route']} "
                   f"reason={event['reason']} "
                   f"stored={event.get('stored', False)} model_requests={metrics['llm_requests']} "
-                  f"latency={latency:.3f}s tokens={token_count}\n\n", flush=True)
+                  f"latency={latency:.3f}s tokens={token_count}\n", flush=True)
 
             
     finally:

@@ -66,6 +66,30 @@ def agent_type(policy=None):
             empty list. Compute exactly from current records using Python.
             """
             ...
+
+        @strategy(selected)
+        async def outstanding_receivables_cents(self,value:list[dict])->dict:
+            """Build an accounts receivable report from the current ledger events in
+            value. Invoice events have event_type "invoice", status "issued",
+            invoice_id, and amount_cents. Payment events have event_type "payment",
+            invoice_id, amount_cents, event_id, and status. Count only posted
+            payments, count each posted payment event_id once, ignore payments for
+            unknown invoices, and ignore pending or void payments. Subtract posted
+            payments from each invoice separately and cap paid_cents at that
+            invoice's amount. Invoice IDs are unique and input events may appear in
+            any order. Return a dict with total_outstanding_cents,
+            unpaid_invoice_count, and invoices. invoices is sorted by invoice_id
+            and each item has invoice_id, paid_cents, outstanding_cents, and status:
+            open when nothing was paid, partial when some but not all was paid, and
+            paid when the balance is zero. unpaid_invoice_count counts invoices
+            with any positive outstanding_cents, including partial invoices. Ignore
+            extra fields. Use comprehensions to build local lookup tables and reports;
+            do not mutate input rows or containers. Write the calculation directly
+            against value, without wrapping the whole task in a function or passing
+            value to a helper. Do not print or call pprint. Compute in Python using
+            exact integers.
+            """
+            ...
     return BenchmarkAgent
 
 
