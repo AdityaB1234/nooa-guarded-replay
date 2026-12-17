@@ -15,7 +15,12 @@ uv sync --locked
 uv run --locked nooa connect
 ```
 
-Use `nooa connect` to configure a model and credentials for live runs.
+In the guided setup, choose the provider for your model endpoint, enter its
+endpoint URL and exact model ID, and provide the name of the environment
+variable containing your API key (for NVIDIA, commonly `NVIDIA_API_KEY`). For
+the demos, save the model with the alias
+`nemotron-3-ultra-550b-a55b`. The wizard checks the connection and saves the
+profile to `~/.config/nooa/llm_config.yaml` by default.
 
 ## Build
 
